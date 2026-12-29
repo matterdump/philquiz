@@ -98,9 +98,9 @@ summary.big{cursor:pointer;font-size:20px;font-weight:800;min-height:44px;displa
 #pic .pr{position:absolute;font-size:36px;bottom:6px;animation:pop .5s .75s cubic-bezier(.25,1.7,.45,1) backwards}#pic .pr.r{right:0}#pic .pr.l{left:0;animation-delay:.9s}
 .m-peek .pop{clip-path:inset(-10px -10px 25px -10px)}#pic .m-peek .pr{left:0;right:0;bottom:2px;font-size:52px;text-align:center;animation-delay:0s}#pic .m-peek .pr.hat{animation:none;transform:rotate(180deg)}
 .mv .b{position:absolute;inset:0;opacity:0}
-#pic .flip{position:absolute;inset:0;transform-style:preserve-3d;animation:coin 9s 3s ease-in-out infinite}#pic .side{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}#pic .side.back{transform:rotateY(180deg)}
-@keyframes coin{0%{transform:rotateY(0)}9%,45%{transform:rotateY(180deg)}54%,100%{transform:rotateY(360deg)}}
-@media(prefers-reduced-motion:reduce){#pic .flip{animation:none}#pic .flip.over{transform:rotateY(180deg)}}
+#pic .flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s ease-in-out}#pic .flip.over{transform:rotateY(180deg)}
+.ey{transform-origin:200px 176px;transition:transform 70ms}.ey.shut{transform:scaleY(.08)}#pic .side{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}#pic .side.back{transform:rotateY(180deg)}
+@media(prefers-reduced-motion:reduce){#pic .flip{transition:none}}
 #pic .pt{width:138px;height:138px}.p .em.pt{display:inline-block;width:34px;height:34px;vertical-align:middle;margin-right:8px}
 .why{font-size:19px;line-height:1.35;min-height:2.7em;display:grid;align-items:center;text-wrap:balance}.hero .rise{animation:rise .5s .45s ease-out backwards}.hero .why{animation:rise .5s .7s ease-out backwards}.p .em{font-size:19px;margin-right:7px;display:inline-block}
 @keyframes disc{from{transform:scale(0)}}@keyframes burst{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.55);border-width:0}}@keyframes pop{from{transform:translateY(46px) scale(.1) rotate(-24deg);opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
@@ -137,13 +137,13 @@ details:not([open])>summary .ic .mv,details:not([open])>summary .ic .mv>*{animat
 #cmp{border:2px solid var(--ink);border-radius:10px;padding:14px 16px 0;margin-bottom:30px;scroll-margin-top:12px}#cmp .head{margin:0 0 4px;align-items:center;flex-wrap:nowrap}#cmp h2{font-size:22px}#cmpx{flex:none}#cmp details.p{border-top:0}
 </style>
 <section id="end" hidden><div class="in">
-<div class="hero"><p class="soft" id="h0">You're closest to</p><div id="pic" hidden></div><h1 id="h1" tabindex="-1" style="outline:none"></h1><p id="why" class="why" hidden></p><p id="h2" class="soft"></p><p id="crowd" hidden></p><button id="card" hidden>Make your card</button><dialog id="cbox" aria-label="Your results card"><img id="cimg" alt="Your results card"><div id="who" role="group" aria-label="Which philosophers the card shows" hidden><button data-w="major">Major figures</button><button data-w="living">Living</button></div><div id="skins" role="group" aria-label="Card style"></div><div class="row"><button id="cclose">Close</button><button id="csave">Save this card</button></div></dialog><div class="acts"><a class="tomap" id="myprof" target="_blank" rel="noopener" hidden>See their profile on the Philosomap</a><a class="tomap" id="mymap" target="_blank" rel="noopener" hidden>See your matches on the Philosomap</a><button id="copy">Copy my result</button><button id="other"></button><button id="again">Start again</button></div></div>
-<div class="more" id="more"><p id="moret"></p><button id="moreb"></button></div>
+<div class="hero"><p class="soft" id="h0">You're closest to</p><div id="pic" hidden></div><h1 id="h1" tabindex="-1" style="outline:none"></h1><p id="why" class="why" hidden></p><p id="h2" class="soft"></p><p id="crowd" hidden></p><button id="card" hidden>Make your card</button><dialog id="cbox" aria-label="Your results card"><img id="cimg" alt="Your results card"><div id="who" role="group" aria-label="Which philosophers the card shows" hidden><button data-w="major">Major figures</button><button data-w="living">Living</button></div><div id="skins" role="group" aria-label="Card style"></div><div class="row"><button id="cclose">Close</button><button id="csave">Save this card</button></div></dialog><div class="acts"><button id="other"></button><button id="again">Start again</button></div></div>
+<div class="more" id="more"><p id="moret"></p><div class="mbs"><button id="moreb"></button></div></div>
 <div class="cols"><div>
 <section id="cmp" aria-label="Comparison" hidden><div class="head"><h2>Your answers compared</h2><button id="cmpx">Close</button></div><div id="cmpr"></div></section>
 <div class="head"><h2>Your nearest philosophers</h2><div class="seg" id="seg" role="group" aria-label="Which philosophers to show"></div></div>
 <p class="soft" id="hint" style="font-size:15px;margin-bottom:8px"></p>
-<input id="find" type="search" placeholder="Look up a philosopher" aria-label="Look up a philosopher" autocomplete="off"><div id="list"></div></div>
+<input id="find" type="search" placeholder="Look up a philosopher" aria-label="Look up a philosopher" autocomplete="off"><div id="list"></div><a class="tomap" id="mymap" target="_blank" rel="noopener" hidden>See your matches on the Philosomap</a></div>
 <div style="display:grid;gap:34px"><div><h2>Your nearest traditions</h2><p class="soft" style="font-size:15px;margin-top:6px">Where your 40 closest philosophers belong, allowing for the size of each tradition. The number is how many of them are in it. Tap one to see its philosophers.</p><div class="tb" id="tb"></div></div><div><h2 style="margin-bottom:10px">Furthest from you</h2><div id="far"></div></div></div></div>
 <details id="myd"><summary class="big">Your answers</summary><p class="soft" style="margin-bottom:8px">Tap one to change it.</p><ul id="mine"></ul></details>
 <details><summary class="big">How this works, and how far to trust it</summary><div id="about">
@@ -163,7 +163,7 @@ details:not([open])>summary .ic .mv,details:not([open])>summary .ic .mv>*{animat
  --t1:light-dark(#ffe08a,#5a4210);--t2:light-dark(#ffc2d4,#5e2240);--t3:light-dark(#bfe6ff,#17425f);--t4:light-dark(#c4f0d1,#17493a);--t5:light-dark(#ded0ff,#3d2b6e);--t6:light-dark(#ffd3b0,#5f321a)}
 body{font-size:17.5px;background-image:radial-gradient(circle,#ff8fb13d 0 9px,transparent 10px),radial-gradient(circle,#6fc3b83d 0 6px,transparent 7px),radial-gradient(circle,#ffb3473d 0 4px,transparent 5px);background-size:230px 310px,170px 190px,110px 140px;background-position:20px 40px,110px 120px,60px 10px}
 button{border:2px solid var(--line);border-radius:14px}button:active{translate:0 2px}
-.go,#card,#next,.more button,#seg button,.two button{border:2.5px solid var(--edge);box-shadow:0 4px 0 var(--edge)}
+.go,#card,#next,.more button,#end .acts #other,#seg button,.two button{border:2.5px solid var(--edge);box-shadow:0 4px 0 var(--edge)}
 h1{letter-spacing:-.01em}h1,h2{color:var(--ink)}
 #theme{position:absolute;top:10px;right:10px;z-index:7;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:var(--panel);border:2.5px solid var(--edge);box-shadow:0 3px 0 var(--edge);font-size:22px;line-height:1}
 #sky{background:var(--sky);color:var(--ink);border-bottom:3px solid var(--edge)}#cap{color:var(--ink);text-shadow:0 0 5px var(--sky),0 0 5px var(--sky);font-weight:700}
@@ -179,6 +179,10 @@ h1{letter-spacing:-.01em}h1,h2{color:var(--ink)}
 #ops button.pp{background-image:linear-gradient(90deg,#8a6bbd40 var(--p),transparent var(--p))}
 #ops button.pp[aria-pressed=true]{background-color:var(--ink);background-image:linear-gradient(90deg,#a98bd066 var(--p),transparent var(--p))}
 #end .acts button{background:var(--panel)}
+#end .acts #other,.more #moreb{background:var(--gold);color:#17191f;font-weight:800}
+.mbs{display:flex;flex-wrap:wrap;gap:10px}.more #again{background:var(--panel);color:var(--ink)}
+#h1 a{color:inherit;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.12em}
+#mymap{display:block;text-align:center;margin-top:14px;padding:10px 14px}
 #next{background:#ff7a9c;border-color:var(--edge);color:#2b1040;font-weight:800;border-radius:16px;font-size:19px}#back{background:var(--panel)}
 .dbl input{accent-color:#ff5c8a}
 #card{box-shadow:0 5px 0 var(--edge)}
@@ -305,7 +309,7 @@ function face({bg='#4c93cc',skin='l',hair='short',hc='#5a3d2b',beard=null,bc=nul
   if(beard==='thin')s+=P("M186 270Q190 330 200 378Q210 330 214 270Z",bc)+P("M168 250Q150 290 146 322M232 250Q250 290 254 322",'none',bc,7);
   if(beard==='goatee')s+=P("M176 264Q200 254 224 264Q220 300 200 312Q180 300 176 264Z",bc);
   if(beard==='mutton')s+=P(`M${L+2} 170C${L} 240 140 270 162 262C150 240 134 220 ${L+22} 168Z`,bc)+P(`M${R-2} 170C${R} 240 260 270 238 262C250 240 266 220 ${R-22} 168Z`,bc);
-  for(const x of[163,237]){s+=dot?E(x,176,9,11,dot)+C(x,177,4,'#16324a')+C(x+3,172,3,'#fff'):eyes?E(x,176,10,11,'#f4f6f8')+C(x,176,8,eyes)+C(x,176,3.5,'#1c1a1a')+C(x+3,172,2.5,'#fff'):E(x,176,9,11,'#2b2320')+C(x+3,172,3,'#fff');if(fem)s+=P(`M${x-12} 167Q${x} 158 ${x+12} 167`,'none','#2b2320',4)}
+  s+='<g class="ey">';for(const x of[163,237]){s+=dot?E(x,176,9,11,dot)+C(x,177,4,'#16324a')+C(x+3,172,3,'#fff'):eyes?E(x,176,10,11,'#f4f6f8')+C(x,176,8,eyes)+C(x,176,3.5,'#1c1a1a')+C(x+3,172,2.5,'#fff'):E(x,176,9,11,'#2b2320')+C(x+3,172,3,'#fff');if(fem)s+=P(`M${x-12} 167Q${x} 158 ${x+12} 167`,'none','#2b2320',4)}s+='</g>';
   s+=P(mouth==='stern'?"M140 148Q162 148 184 160M216 160Q238 148 260 148":mouth==='wry'?"M140 154Q162 144 184 154M216 146Q238 132 262 150":"M140 156Q162 146 184 156M216 156Q238 146 260 156",'none',br,fem?6:11);
   if(longbrow)for(const k of[-1,1])s+=P(`M${200+k*14} 156Q${200+k*40} 136 ${200+k*66} 146Q${200+k*84} 150 ${200+k*96} 170M${200+k*30} 148Q${200+k*56} 132 ${200+k*88} 146M${200+k*56} 146Q${200+k*78} 150 ${200+k*84} 164`,'none','#f4f3ee',5);
   s+=P("M194 172C192 194 180 204 182 216C188 228 197 220 200 224C207 220 216 228 220 216C222 204 212 194 208 172",shade(sk,.84));
@@ -645,12 +649,15 @@ function pic(p,again){const o=$('pic'),w=$('why');if(!p){picX=null;o.hidden=w.hi
     const portrait=`<i class="dk"></i><span class="pop"><span class="mv pt">${face}</span></span>`;let back='';
     if(p.i){const[e,m,pr]=p.i,[mo,f='']=m.split(' '),[a,b]=e.split('/'),P=pr?[...new Intl.Segmenter().segment(pr)].map(s=>s.segment):[];
       back=`<span class="side back m-${mo}"><i class="dk"></i><span class="pop"><span class="mv em"><span class="a ${f}" style="display:block">${a}</span>${b?`<span class="b">${b}</span>`:''}</span></span>${P.map((x,n)=>`<span class="pr em ${n?'l':'r'}${x==='🎩'?' hat':''}">${x}</span>`).join('')}</span>`}
-    o.innerHTML=`<button style="--c:${COL[p.t]}" aria-label="${esc(p.n)}${back?'. Turn the badge over':''}">${back?`<span class="flip"${again?' style="animation-delay:0s"':''}><span class="side">${portrait}</span>${back}</span>`:portrait}</button>`;rise();return}
+    o.innerHTML=`<button style="--c:${COL[p.t]}" aria-label="${esc(p.n)}${back?'. Turn the badge over':''}"${back?' aria-pressed="false"':''}>${back?`<span class="flip"><span class="side">${portrait}</span>${back}</span>`:portrait}</button>`;rise();return}
   if(!p.i){o.innerHTML=`<button class="non" style="--c:${COL[p.t]}" tabindex="-1" aria-hidden="true"><i class="dk"></i><span class="pop">${initial(p)}</span></button>`;o.hidden=w.hidden=false;w.textContent=TR[p.t]+(p.l?', living':'');return}
   const[e,m,pr,why]=p.i,[mo,f='']=m.split(' '),[a,b]=e.split('/'),P=pr?[...new Intl.Segmenter().segment(pr)].map(s=>s.segment):[];
   o.innerHTML=`<button class="m-${mo}" style="--c:${COL[p.t]}" aria-label="Play the animation again"><i class="dk"></i><span class="pop"><span class="mv em"><span class="a ${f}" style="display:block">${a}</span>${b?`<span class="b">${b}</span>`:''}</span></span>${P.map((x,n)=>`<span class="pr em ${n?'l':'r'}${x==='🎩'?' hat':''}">${x}</span>`).join('')}</button>`;
   o.hidden=w.hidden=false;w.textContent=why;if(!again)for(const x of[$('h1'),w]){x.classList.remove('rise');x.style.animation='none';void x.offsetWidth;x.style.animation='';if(x!==w)x.classList.add('rise')}}
-$('pic').onclick=()=>{const p=PH&&PH[picX],f=$('pic').querySelector('.flip');if(f&&calm.matches)f.classList.toggle('over');else if(p)pic(p,true)};
+$('pic').onclick=()=>{const p=PH&&PH[picX],f=$('pic').querySelector('.flip');if(f)$('pic').firstChild.setAttribute('aria-pressed',f.classList.toggle('over'));else if(p)pic(p,true)};
+// portraits blink, each in its own time, now and then twice running
+const due=new WeakMap(),wink=(e,twice)=>{e.classList.add('shut');setTimeout(()=>{e.classList.remove('shut');if(twice)setTimeout(wink,160,e)},130)};
+setInterval(()=>{if(calm.matches||document.hidden)return;const t=Date.now();for(const e of document.querySelectorAll('.ey')){const d=due.get(e);if(d>t)continue;if(d)wink(e,Math.random()<.15);due.set(e,t+(d?1800+Math.random()**2*7000:Math.random()*4000))}},100);
 // the map's badges: it reads this list from the same site. One for each quiz
 function won(){let have=[];try{have=JSON.parse(localStorage.getItem('philo-badges'))||[]}catch{}const fresh=[isPP(st.mode)?'quizpp':'quiz20'].filter(id=>!have.includes(id));if(!fresh.length)return;try{localStorage.setItem('philo-badges',JSON.stringify([...have,...fresh]))}catch{return}
   const art={quiz20:'<rect x="11" y="8" width="26" height="34" rx="3"/><path d="M19 8V5h10v3"/><path stroke="#8ac9ea" stroke-width="4.5" d="M17 26l5 5 10-11"/>',quizpp:'<path d="M9 14v28h24"/><rect x="15" y="6" width="26" height="30" rx="3"/><path stroke="#8ac9ea" stroke-width="4.5" d="M21 21l5 5 10-11"/>'};
@@ -746,10 +753,11 @@ function end(){if(!PH){$('card').hidden=true;pic(null);$('h0').textContent='';$(
   const l=list(),n=Object.values(st.ans).filter(Boolean).length,b=l[0],T=traditions(res);
   if(!b||n<5){pic(null);$('h0').textContent='';$('h1').textContent=n<5?'Not enough answers yet':'No close match';$('h2').textContent=n<5?'Answer at least five questions to get a match.':'Nobody in this group agrees with you on at least half of the questions you can be compared on.'}
   else{won();const c=l.slice(1,4).filter(r=>b.s-r.s<.05).map(r=>r.p.n);$('h0').textContent={major:'Of the major figures, you’re closest to',all:'Of everyone, you’re closest to',living:'Of living philosophers, you’re closest to'}[view]||`In ${TR[+view.slice(1)]}, you’re closest to`;$('h1').textContent=b.p.n;pic(b.p);$('h2').textContent=`You agree on ${b.yes} of the ${b.of} questions we can compare.`+(c.length?` It’s nearly a tie with ${c.length>1?c.slice(0,-1).join(', ')+' and '+c.at(-1):c[0]}.`:'')}
-  const top=b&&n>=5;$('card').hidden=!top;if(top)shot={l:l.slice(0,5),T,sv,label:$('h0').textContent.replace('you’re','I’m')};const near10=top?l.slice(0,10).map(r=>onMap(r.p)).filter(Boolean):[],one=top&&onMap(b.p);$('myprof').hidden=!one;if(one)$('myprof').href=MAP+'#who='+encodeURIComponent(one);$('mymap').hidden=!near10.length;if(near10.length)$('mymap').href=MAP+'#matches='+near10.map(encodeURIComponent).join('|');
+  const top=b&&n>=5;$('card').hidden=!top;if(top)shot={l:l.slice(0,5),T,sv,label:$('h0').textContent.replace('you’re','I’m')};const near10=top?l.slice(0,10).map(r=>onMap(r.p)).filter(Boolean):[],one=top&&onMap(b.p);if(one)$('h1').innerHTML=`<a href="${MAP}#who=${encodeURIComponent(one)}" target="_blank" rel="noopener">${esc(b.p.n)}</a>`;$('mymap').hidden=!near10.length;if(near10.length)$('mymap').href=MAP+'#matches='+near10.map(encodeURIComponent).join('|');
   const hi=T[0]?.s||1;$('tb').innerHTML=T.slice(0,8).map(t=>`<button data-t="${t.t}" aria-pressed="${view==='t'+t.t}" style="--c:${COL[t.t]}"><span>${esc(TR[t.t])}</span><i style="width:${(100*t.s/hi).toFixed(1)}%"></i><em>${t.k}</em></button>`).join('');$('hint').textContent=view==='living'&&st.mode===20?'Only a few of these 20 questions have living philosophers’ own answers, so take this list loosely. The 50 questions do better.':'Tap a name to see where you agree and differ. Rarer answers count for more, so the order isn’t just the number of agreements.';
   $('far').innerHTML=l.slice(-3).reverse().map((r,k)=>row(r,l.length-k,1)).join('');
   const full=sv?100:50,nx=QS.findIndex((q,j)=>j<full&&!(q[0]in st.ans));$('more').hidden=nx<0;if(nx>=0){const short=st.mode===(sv?40:20);$('moret').textContent=!short?`You have ${QS.filter(q=>!(q[0]in st.ans)).length} questions left. Your result will sharpen as you answer them.`:sv?'The survey asked 100 questions. Sixty more remain, and your answers so far carry over.':'Thirty more questions make the match more exact, especially for living philosophers. Your answers so far carry over.';$('moreb').textContent=short?`Keep going to ${full}`:'Carry on'}
+  document.querySelector(nx<0?'.acts':'.mbs').append($('again'));
   $('mine').innerHTML=QS.slice(0,st.mode).map((q,j)=>q[0]in st.ans?`<li><button data-j="${j}"><span>${esc(q[1])}</span>${esc(said(q,st.ans[q[0]]))+(sv&&st.ans[q[0]]>0?` · ${PPX[q[0]][2][st.ans[q[0]]-1][0]}% of philosophers`:'')}${st.dbl[q[0]]?' (counts double)':''}</button></li>`:'').join('')}
 const begin=m=>{document.querySelectorAll('.won').forEach(e=>e.remove());st.mode=m;use();st.i=0;st.ans={};st.dbl={};st.edit=false;view='major';show('ask');scrollTo(0,0);$('qt').focus({preventScroll:true})};
 // back into a quiz where you left it, or start it
@@ -772,7 +780,6 @@ $('seg').onclick=e=>{const b=e.target.closest('button');if(b)hold($('seg'),()=>{
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches?.('details.p')&&d.open){const b=d.querySelector('.d');if(!b.innerHTML)b.innerHTML=detail(PH[+d.dataset.x])}},true);
 $('mine').onclick=e=>{const b=e.target.closest('button');if(b){st.i=+b.dataset.j;st.edit=true;show('ask');scrollTo(0,0)}};
 let sure=0;$('again').onclick=()=>{if(sure){sure=0;$('again').textContent='Start again';st={v:'start',mode:isPP(st.mode)?40:20,i:0,ans:{},dbl:{},edit:false};view='major';$('find').value='';show('start');scrollTo(0,0)}else{sure=1;$('again').textContent='Clear my answers?';setTimeout(()=>{sure=0;$('again').textContent='Start again'},4000)}};
-$('copy').onclick=async()=>{const l=shown().slice(0,5),T=traditions(res);const t=`My closest philosophers (${isPP(st.mode)?'PhilPapers Survey quiz, ':''}${st.mode} questions):\n${l.map((r,n)=>`${n+1}. ${r.p.i?r.p.i[0].split('/')[0]+' ':''}${r.p.n} (${r.yes} of ${r.of} answers in common)`).join('\n')}\nClosest tradition: ${T[0]?TR[T[0].t]:''}`;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Couldn’t copy'}setTimeout(()=>$('copy').textContent='Copy my result',2000)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cmpX!==null){uncompare();return}if(e.key==='Escape'&&selX!==null){selX=null;pin=false;draw();return}if(st.v!=='ask'||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Enter'&&!e.target.closest('button,input')){e.preventDefault();next();return}const n=+e.key;if(e.key.trim()&&n>=0&&n<=QS[st.i].length-2){e.preventDefault();pick(n)}});
 function start(d){let s=d&&d.ans?d:null;if(!s){let m=20;try{if(localStorage.getItem(LAST)==='pp')m=40}catch{}s=saved(m)}if(s&&s.ans&&['start','ask','end'].includes(s.v))st={...st,...s};use();show(st.v);
   // #who and #pp, from the badges on the Philosomap, go straight into that quiz
