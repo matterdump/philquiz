@@ -73,6 +73,9 @@ summary:hover b{text-decoration:underline;text-underline-offset:3px}
 summary.big{cursor:pointer;font-size:20px;font-weight:800;min-height:44px;display:flex;align-items:center;gap:8px}summary.big::before{content:"+";width:1em}details[open]>summary.big::before{content:"–"}
 .more{background:var(--night);color:#e8eaf0;border-radius:10px;padding:20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.more p{flex:1 1 280px}.more button{background:var(--gold);color:#17191f;border-color:var(--gold);font-weight:800}
 #about{display:grid;gap:10px;max-width:72ch;font-size:16px}
+#seg{width:100%;gap:8px;border:0;border-radius:0;overflow:visible;margin-top:6px}
+#seg button{flex:1 1 0;min-width:104px;min-height:56px;padding:8px 10px;font-size:19px;font-weight:700;line-height:1.2;border:2px solid var(--ink);border-radius:10px}
+#seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17191f}
 </style>
 <style>
 /* each major figure's icon: it pops up with the result, then does its own small movement. Tap to play it again */
