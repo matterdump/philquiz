@@ -43,13 +43,15 @@ body.start #sky{height:clamp(240px,44vh,460px)}body.end #sky{height:clamp(280px,
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--soft)}#qt{font-size:clamp(24px,4.4vw,32px);line-height:1.15;font-weight:800;outline:none;text-wrap:balance}
 #ops{display:grid;gap:8px}#ops button{text-align:left;font-size:18px;line-height:1.25;font-weight:500;min-height:48px;padding:10px 14px}#ops button:active,#ops [aria-pressed=true]{background:var(--gold);color:#17191f;border-color:var(--gold)}
 .foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}.foot button{font-size:16px}.dbl{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px;cursor:pointer}.dbl input{width:22px;height:22px;accent-color:#c99515;margin:0;flex:none}
+#next{background:var(--gold);border-color:var(--gold);color:#17191f;font-weight:700;min-width:120px}#next:disabled{opacity:.4;cursor:default}
+.foot{justify-content:space-between}
 </style>
 <section id="ask" hidden><div class="in">
 <div><div class="top"><span id="no"></span><button id="peek" hidden>See results so far</button></div><div class="bar"><i id="pb"></i></div></div>
 <h2 id="qt" tabindex="-1"></h2>
 <div id="ops"></div>
-<label class="dbl"><input type="checkbox" id="dbl"><span>This one matters a lot to me (tick before you answer; it counts double)</span></label>
-<div class="foot"><button id="back">Back</button><button id="skip">None of these, or not sure</button></div>
+<label class="dbl"><input type="checkbox" id="dbl"><span>This one matters a lot to me (it counts double)</span></label>
+<div class="foot"><button id="back">Back</button><button id="next" disabled>Next</button></div>
 </div></section>
 <style>
 #end .in{display:grid;gap:30px;padding-block:26px 44px}.hero{display:grid;gap:8px;justify-items:center;text-align:center}.hero h1{font-size:clamp(38px,8vw,64px)}.hero p{max-width:60ch}.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
@@ -138,7 +140,7 @@ const QS=[
 ["fw", "Do we have free will?", "Yes, even if everything is determined", "Yes, because not everything is determined", "No"],
 ["X", "What happens when we die?", "Nothing: we end", "The soul lives on", "We're reborn", "We return to the whole", "We can't know"],
 ["S", "What is the self, at bottom?", "An immaterial soul or pure awareness", "A living human body", "A useful fiction, with nothing solid behind it", "Something made by our relationships and society", "Something we make by our own choices"],
-["eat", "Is it all right to eat animals in ordinary life?", "Yes", "Not meat, but eggs and dairy are fine", "No animal products at all"],
+["eat", "Is it all right to eat animals in ordinary life?", "Yes", "Not meat, but eggs and dairy are fine", "No animal products at all", "Only if it causes little suffering, say when the animal can't feel"],
 ["W", "What's the best route to the most important truths?", "Careful reasoning", "Observation and science", "Direct insight, such as meditation or mystical experience", "Scripture, tradition and good teachers", "Living, acting and struggling in the world"],
 ["min", "Is the mind something physical?", "Yes", "No, it's more than the physical"],
 ["R", "Who should hold political power?", "The wise and virtuous", "The people, as equals", "A strong ruler who keeps order", "Those who follow divine law", "Nobody"],
@@ -223,16 +225,17 @@ function place(r){ // angle = tradition, distance = how far down the ranking
 function kick(){if(!raf)raf=requestAnimationFrame(tick)}
 function tick(){raf=0;let mv=false;for(const d of dots){const dx=d.tx-d.x,dy=d.ty-d.y;if(calm.matches||Math.abs(dx)+Math.abs(dy)<.002){d.x=d.tx;d.y=d.ty}else{d.x+=dx*.13;d.y+=dy*.13;mv=true}}draw();if(mv)kick()}
 function draw(){if(!W)return;const end=st.v==='end',X=x=>W/2+x*(W/2-10),Y=y=>H/2+y*(H/2-12);cx.clearRect(0,0,W,H);const in5=new Set(top5.map(t=>t.e.p.x));
-  cx.globalAlpha=end?.42:.92;for(const d of dots){if(in5.has(d.p.x))continue;cx.fillStyle=COL[d.p.t];cx.beginPath();cx.arc(X(d.x),Y(d.y),1.7+(d.p.k||1)*.42,0,7);cx.fill()}const sd=dots.find(d=>d.p.x===selX);if(sd&&!in5.has(selX)){cx.globalAlpha=1;cx.fillStyle=COL[sd.p.t];cx.beginPath();cx.arc(X(sd.x),Y(sd.y),6,0,7);cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke()}cx.globalAlpha=1;tipAt(sd);
+  cx.globalAlpha=end?.42:.92;for(const d of dots){if(in5.has(d.p.x))continue;cx.fillStyle=COL[d.p.t];cx.beginPath();cx.arc(X(d.x),Y(d.y),1.7+(d.p.k||1)*.42,0,7);cx.fill()}const sd=dots.find(d=>d.p.x===selX);if(sd&&!in5.has(selX)){cx.globalAlpha=1;cx.fillStyle=COL[sd.p.t];cx.beginPath();cx.arc(X(sd.x),Y(sd.y),6,0,7);cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke()}cx.globalAlpha=1;tipAt(selX==='you'?YOU:sd);
   cx.font='700 16px "Alegreya Sans",sans-serif';cx.textAlign='center';cx.lineJoin='round';
   for(const t of top5){cx.strokeStyle='#ffd36b';cx.globalAlpha=.75;cx.lineWidth=t.n?1.2:2.6;cx.beginPath();cx.moveTo(X(0),Y(0));cx.lineTo(X(t.x),Y(t.y));cx.stroke();cx.globalAlpha=1}
   for(const t of top5){const x=X(t.x),y=Y(t.y);cx.fillStyle=COL[t.e.p.t];cx.beginPath();cx.arc(x,y,t.n?8:11,0,7);cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke();const n=t.e.p.n,w=cx.measureText(n).width/2+4,lx=Math.max(w,Math.min(W-w,x)),ly=y+(t.n?25:29);cx.lineWidth=5;cx.strokeStyle='#0d1016';cx.strokeText(n,lx,ly);cx.fillStyle=t.n?'#fff':'#ffd36b';cx.fillText(n,lx,ly)}
-  cx.fillStyle='#ffd36b';cx.beginPath();cx.arc(X(0),Y(0),end?9:7,0,7);cx.fill();cx.lineWidth=5;cx.strokeStyle='#0d1016';const uy=Y(0)-(end?14:13);cx.strokeText('You',X(0),uy);cx.fillText('You',X(0),uy)}
+  cx.fillStyle='#ffd36b';cx.beginPath();cx.arc(X(0),Y(0),end?9:7,0,7);cx.fill();cx.lineWidth=5;cx.strokeStyle='#0d1016';const uy=Y(0)-(end?14:13);if(selX==='you'){cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke();cx.lineWidth=5;cx.strokeStyle='#0d1016'}cx.strokeText('You',X(0),uy);cx.fillText('You',X(0),uy)}
 // tap or point at a dot to see who it is; tapping the same spot again steps through dots that sit close together
 const spot=d=>{const q=top5.find(t=>t.e.p.x===d.p.x)||d;return[W/2+q.x*(W/2-10),H/2+q.y*(H/2-12)]};
-const near=(mx,my,max)=>dots.map(d=>{const[x,y]=spot(d);return[Math.hypot(x-mx,y-my),d.p.x]}).filter(e=>e[0]<max).sort((a,b)=>a[0]-b[0]).map(e=>e[1]);
+const YOU={p:{x:'you'},x:0,y:0};
+const near=(mx,my,max)=>[...dots,YOU].map(d=>{const[x,y]=spot(d);return[Math.hypot(x-mx,y-my),d.p.x]}).filter(e=>e[0]<max).sort((a,b)=>a[0]-b[0]).map(e=>e[1]);
 function tipAt(d){const t=$('tip');if(!d){t.hidden=true;return}t.hidden=false;const[x,y]=spot(d),w=t.offsetWidth,h=t.offsetHeight;t.style.transform=`translate(${Math.max(6,Math.min(W-w-6,x-w/2))}px,${Math.max(4,y<H/2?y+13:y-h-13)}px)`}
-function tell(){const d=dots.find(e=>e.p.x===selX);if(d){const p=d.p;let more='';if(st.v==='end'){const l=shown(),n=l.findIndex(r=>r.p.x===selX),r=res.find(r=>r.p.x===selX);more=n<0?'<br>Too few answers in common to rank.':`<br>Number ${n+1} of ${l.length} for you. You agree on ${r.yes} of ${r.of}.`+(pin?'<button id="who">Compare answers</button>':'')}$('tip').innerHTML=`<b>${esc(p.n)}</b>${esc(TR[p.t])}${p.l?', living':''}${more}`}draw()}
+function tell(){const d=dots.find(e=>e.p.x===selX);if(selX==='you')$('tip').innerHTML='<b>You</b>?';if(d){const p=d.p;let more='';if(st.v==='end'){const l=shown(),n=l.findIndex(r=>r.p.x===selX),r=res.find(r=>r.p.x===selX);more=n<0?'<br>Too few answers in common to rank.':`<br>Number ${n+1} of ${l.length} for you. You agree on ${r.yes} of ${r.of}.`+(pin?'<button id="who">Compare answers</button>':'')}$('tip').innerHTML=`<b>${esc(p.n)}</b>${esc(TR[p.t])}${p.l?', living':''}${more}`}draw()}
 const at=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
 cv.addEventListener('click',e=>{const[x,y]=at(e),l=near(x,y,26).slice(0,6);if(!l.length){selX=null;pin=false}else{const again=pin&&tapAt&&Math.hypot(tapAt[0]-x,tapAt[1]-y)<10;selX=again?l[(l.indexOf(selX)+1)%l.length]:l[0];pin=true}tapAt=[x,y];tell()});
 cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||pin)return;const n=near(...at(e),12)[0]??null;if(n!==selX){selX=n;tell()}});
@@ -257,9 +260,11 @@ const shownAll=()=>res.filter(r=>r.of>=Math.min(4,Math.max(1,Object.values(st.an
 const shown=()=>shownAll().filter(r=>fits(r.p));
 function recalc(){if(PH){res=score(PH,st.mode,st.ans,st.dbl);place(res.filter(r=>fits(r.p)))}}
 function show(v){uncompare();st.v=v;document.body.className=v;$('start').hidden=v!=='start';$('ask').hidden=v!=='ask';$('end').hidden=v!=='end';selX=null;pin=false;picX=null;save();if(v==='ask')ask();if(v==='end')end();recalc();if(v==='end')scrollTo(0,0)}
-function ask(focus){const q=QS[st.i],k=q[0];$('no').textContent=st.edit?'Changing an answer':`Question ${st.i+1} of ${st.mode}`;$('pb').style.width=(st.edit?100:st.i/st.mode*100)+'%';$('qt').textContent=q[1];$('ops').innerHTML=q.slice(2).map((o,n)=>`<button data-o="${n+1}" aria-pressed="${st.ans[k]===n+1}">${esc(o)}</button>`).join('');$('dbl').checked=!!st.dbl[k];$('back').textContent=st.edit?'Cancel':'Back';$('peek').hidden=st.edit||Object.values(st.ans).filter(Boolean).length<10;if(focus)$('qt').focus({preventScroll:true})}
-let busy=false;
-function pick(o){if(busy)return;const k=QS[st.i][0];st.ans[k]=o;if($('dbl').checked)st.dbl[k]=1;else delete st.dbl[k];document.querySelectorAll('#ops button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.o===o));recalc();busy=true;save();setTimeout(()=>{busy=false;if(st.edit){st.edit=false;show('end');return}if(st.i+1>=st.mode)show('end');else{st.i++;save();ask(true);if($('ask').getBoundingClientRect().top<0)scrollTo(0,0)}},calm.matches?60:260)}
+function ask(focus){const q=QS[st.i],k=q[0];$('no').textContent=st.edit?'Changing an answer':`Question ${st.i+1} of ${st.mode}`;$('pb').style.width=(st.edit?100:st.i/st.mode*100)+'%';$('qt').textContent=q[1];choice=st.ans[k]??null;$('next').disabled=choice===null;$('ops').innerHTML=[...q.slice(2).map((o,n)=>[n+1,o]),[0,'None of these, or not sure']].map(([v,o])=>`<button data-o="${v}" aria-pressed="${choice===v}">${esc(o)}</button>`).join('');$('dbl').checked=!!st.dbl[k];$('back').textContent=st.edit?'Cancel':'Back';$('peek').hidden=st.edit||Object.values(st.ans).filter(Boolean).length<10;if(focus)$('qt').focus({preventScroll:true})}
+let choice=null;
+function pick(o){choice=o;$('next').disabled=false;document.querySelectorAll('#ops button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.o===o))}
+// nothing moves on until Next, so there's time to say that a question matters
+function next(){if(choice===null)return;const k=QS[st.i][0];st.ans[k]=choice;if($('dbl').checked)st.dbl[k]=1;else delete st.dbl[k];recalc();save();if(st.edit){st.edit=false;show('end');return}if(st.i+1>=st.mode)show('end');else{st.i++;save();ask(true);if($('ask').getBoundingClientRect().top<0)scrollTo(0,0)}}
 function row(r,rank,max){const p=r.p;return`<details class="p" data-x="${p.x}" style="--c:${COL[p.t]}"><summary><span class="r">${rank}</span><b>${icon(p)}${esc(p.n)}</b><span class="ag">${r.yes} of ${r.of}</span><span class="tr">${esc(TR[p.t])}${p.l?', living':''}</span><span class="mb"><i style="width:${Math.max(2,Math.min(100,r.s/max*100)).toFixed(1)}%"></i></span></summary><div class="d"></div></details>`}
 function detail(p){const yes=[],no=[];QS.slice(0,st.mode).forEach((q,j)=>{const u=st.ans[q[0]],v=p.v[j];if(!u||!v)return;const them=v.o.map(o=>q[o+1]).join(' / also: ');if(v.o.includes(u))yes.push([WT[v.c],`<li><span>${esc(q[1])}</span>${esc(them)} <em>(${BASIS[v.c]})</em></li>`]);else no.push([WT[v.c],`<li><span>${esc(q[1])}</span><b style="font-size:inherit">Them:</b> ${esc(them)} <em>(${BASIS[v.c]})</em><br><b style="font-size:inherit">You:</b> ${esc(q[u+1])}</li>`])});const s=a=>a.sort((x,y)=>y[0]-x[0]).map(x=>x[1]).join('');const T=[p.t,...(p.b||[])].map(t=>TR[t]);return`${p.i?`<p>${esc(p.i[3])}</p>`:''}${T.length>1?`<p style="font-size:16px"><b style="font-size:inherit">Traditions:</b> ${esc(T.join(', '))}</p>`:''}${yes.length?`<div><h3>You agree</h3><ul>${s(yes)}</ul></div>`:''}${no.length?`<div><h3>You differ</h3><ul>${s(no)}</ul></div>`:''}${p.p?`<p><a href="https://philpapers.org/profile/${encodeURIComponent(p.p)}/myview.html">Their answers on PhilPapers</a></p>`:''}`}
 function list(){const f=$('find').value.trim().toLowerCase(),l=shown(),B=f?shownAll():l,max=Math.max(.01,l[0]?.s||0),flat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),L=B.map((r,n)=>[r,n+1]);const s=f?L.filter(([r])=>flat(r.p.n).includes(flat(f))).sort((a,b)=>(flat(b[0].p.n)===flat(f))-(flat(a[0].p.n)===flat(f))).slice(0,10):L.slice(0,10);$('list').innerHTML=s.map(([r,n])=>row(r,n,max)).join('')||`<p class="soft" style="padding:10px 0">${f?'Nobody by that name is in this version of the quiz.':'Answer a few more questions to see matches here.'}</p>`;return l}
@@ -289,8 +294,8 @@ function end(){if(!PH){pic(null);$('h0').textContent='';$('h1').textContent=bad?
   $('mine').innerHTML=QS.slice(0,st.mode).map((q,j)=>q[0]in st.ans?`<li><button data-j="${j}"><span>${esc(q[1])}</span>${st.ans[q[0]]?esc(q[st.ans[q[0]]+1]):'Skipped'}${st.dbl[q[0]]?' (counts double)':''}</button></li>`:'').join('')}
 const begin=m=>{document.querySelectorAll('.won').forEach(e=>e.remove());st.mode=m;st.i=0;st.ans={};st.dbl={};st.edit=false;view='major';show('ask');scrollTo(0,0);$('qt').focus({preventScroll:true})};
 $('b20').onclick=()=>begin(20);$('b50').onclick=()=>begin(50);
-$('ops').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.o)};$('skip').onclick=()=>pick(0);
-$('back').onclick=()=>{if(busy)return;if(st.edit){st.edit=false;show('end')}else if(st.i){st.i--;save();ask(true)}else show('start')};
+$('ops').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.o)};$('next').onclick=next;
+$('back').onclick=()=>{if(st.edit){st.edit=false;show('end')}else if(st.i){st.i--;save();ask(true)}else show('start')};
 $('peek').onclick=()=>show('end');
 $('moreb').onclick=()=>{st.mode=50;st.i=Math.max(0,QS.findIndex(q=>!(q[0]in st.ans)));show('ask');scrollTo(0,0)};
 $('seg').onclick=e=>{const b=e.target.closest('button');if(b)hold($('seg'),()=>{view=b.dataset.v;end();recalc()})};$('find').oninput=list;$('tb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v='t'+b.dataset.t;view=view===v?'major':v;$('find').value='';end();recalc();$('seg').scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'})};
@@ -298,7 +303,7 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d.matches?.('details.
 $('mine').onclick=e=>{const b=e.target.closest('button');if(b){st.i=+b.dataset.j;st.edit=true;show('ask');scrollTo(0,0)}};
 let sure=0;$('again').onclick=()=>{if(sure){sure=0;$('again').textContent='Start again';st={v:'start',mode:20,i:0,ans:{},dbl:{},edit:false};view='major';$('find').value='';show('start');scrollTo(0,0)}else{sure=1;$('again').textContent='Clear my answers?';setTimeout(()=>{sure=0;$('again').textContent='Start again'},4000)}};
 $('copy').onclick=async()=>{const l=shown().slice(0,5),T=traditions(res);const t=`My closest philosophers (${st.mode}-question quiz):\n${l.map((r,n)=>`${n+1}. ${r.p.i?r.p.i[0].split('/')[0]+' ':''}${r.p.n} (${r.yes} of ${r.of} answers in common)`).join('\n')}\nClosest tradition: ${T[0]?TR[T[0].t]:''}`;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Couldn’t copy'}setTimeout(()=>$('copy').textContent='Copy my result',2000)};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&cmpX!==null){uncompare();return}if(e.key==='Escape'&&selX!==null){selX=null;pin=false;draw();return}if(st.v!=='ask'||e.ctrlKey||e.metaKey||e.altKey)return;const n=+e.key;if(n&&n<=QS[st.i].length-2){e.preventDefault();pick(n)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cmpX!==null){uncompare();return}if(e.key==='Escape'&&selX!==null){selX=null;pin=false;draw();return}if(st.v!=='ask'||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Enter'&&!e.target.closest('button,input')){e.preventDefault();next();return}const n=+e.key;if(e.key.trim()&&n>=0&&n<=QS[st.i].length-2){e.preventDefault();pick(n)}});
 function start(d){let s=d&&d.ans?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}if(s&&s.ans&&['start','ask','end'].includes(s.v)){st={...st,...s,mode:s.mode===50?50:20,i:Math.min(Math.max(0,s.i|0),49)}}show(st.v);
   fetch('philosophers.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{PH=parse(j);if(st.v==='end')end();recalc()}).catch(()=>{bad=true;if(st.v==='end')end()})}
 const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data??{});
