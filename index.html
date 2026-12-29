@@ -607,7 +607,7 @@ const SKINS={Night:{b:'#17191f',t:'#ffffff',a:'#ffd36b',s:'#c9ccd6',p:'#f3f1eb',
   Ocean:{b:'#0f3b57',t:'#ffffff',a:'#7fe0c3',s:'#bcd8e6',p:'#e9f6f8',pt:'#0f2a3d',ps:'#4b6373',o:['#2f7fa8','#7fe0c3','#ffd36b','#1d5c7d']},
   Marble:{b:'#efe8da',t:'#2a2320',a:'#a4472f',s:'#6b5f52',p:'#fffaf0',pt:'#2a2320',ps:'#776a5c',o:['#d9c7a5','#c98b6b','#9fb3a6','#cdbfa8']}};
 // each card's background has its own picture, one that no single tradition owns: the night sky (wonder), sunrise (seeing clearly),
-// talk (philosophy as conversation), a river (everything changes) and compass-and-straightedge figures (reasoning)
+// butterflies (dreaming and waking: what is real?), a river (everything changes) and compass-and-straightedge figures (reasoning)
 const MOTIF={
   Night(g,o,col,dot){dot(930,150,120,col);dot(882,118,108,SKINS.Night.b);
     const star=(x,y,r,f)=>{g.fillStyle=f;g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,d=i%2?r*.28:r;g[i?'lineTo':'moveTo'](x+d*Math.sin(a),y-d*Math.cos(a))}g.fill()};
@@ -617,12 +617,14 @@ const MOTIF={
       g.beginPath();C.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](x,y));g.stroke();C.forEach(([x,y],i)=>star(x,y,i%2?17:24,o[i%3]))}},
   Sunshine(g,o,col,dot){const x=960,y=130;for(let i=0;i<28;i+=2){g.globalAlpha=i%4?.45:.7;g.fillStyle=o[i%4?0:3];g.beginPath();g.moveTo(x,y);g.arc(x,y,2300,i*Math.PI/14,(i+1)*Math.PI/14);g.fill()}
     g.globalAlpha=1;dot(x,y,250,o[0]);dot(x,y,190,col);
-    for(const[r,f]of[[330,o[1]],[240,o[0]],[150,o[3]]]){g.fillStyle=f;g.beginPath();g.arc(1080,1920,r,Math.PI,Math.PI*1.5);g.lineTo(1080,1920);g.fill()}},
-  Bubblegum(g,o,col){const say=(x,y,w,h,f,s,right)=>{g.fillStyle=f;g.beginPath();g.roundRect?g.roundRect(x,y,w,h,h/2):g.rect(x,y,w,h);g.fill();const t=right?x+w-h*.55:x+h*.55,d=right?1:-1;
-      g.beginPath();g.moveTo(t-d*h*.25,y+h*.86);g.lineTo(t+d*h*.3,y+h*1.3);g.lineTo(t+d*h*.2,y+h*.72);g.fill();
-      g.fillStyle='#2b0b3a';g.textAlign='center';g.textBaseline='middle';g.font=`800 ${h*.6}px "Alegreya Sans",sans-serif`;g.fillText(s,x+w/2,y+h/2)};
-    say(770,45,290,190,col,'',true);say(850,95,200,120,o[1],'?',true);say(30,360,260,140,o[0],'why?',false);say(815,590,240,135,o[2],'but…',true);
-    say(40,640,190,120,o[3],'!',false);say(880,330,170,110,o[3],'hm',true);say(880,1700,185,125,o[0],'so?',true);say(895,1383,140,64,o[2],'yes',true)},
+    for(const[r,f]of[[210,o[1]],[150,o[0]],[90,o[3]]]){g.fillStyle=f;g.beginPath();g.arc(1080,1920,r,Math.PI,Math.PI*1.5);g.lineTo(1080,1920);g.fill()}},
+  Bubblegum(g,o,col,dot){const fly=(x,y,s,turn,f,f2)=>{g.save();g.translate(x,y);g.rotate(turn);g.scale(s,s);
+      for(const k of[-1,1]){g.save();g.scale(k,1);g.fillStyle=f;g.beginPath();g.moveTo(4,-6);g.bezierCurveTo(30,-95,115,-105,108,-42);g.bezierCurveTo(104,-6,50,4,4,4);g.fill();
+        g.beginPath();g.moveTo(4,6);g.bezierCurveTo(62,4,92,30,72,62);g.bezierCurveTo(50,92,12,60,4,14);g.fill();dot(68,-48,17,f2);dot(46,40,11,f2);
+        g.strokeStyle='#2b0b3a';g.lineWidth=5;g.beginPath();g.moveTo(3,-34);g.quadraticCurveTo(14,-66,32,-72);g.stroke();dot(32,-72,6,'#2b0b3a');g.restore()}
+      g.fillStyle='#2b0b3a';g.beginPath();g.ellipse(0,6,9,44,0,0,7);g.fill();dot(0,-36,13,'#2b0b3a');g.restore()};
+    for(const[x,y,s,t,f,f2]of[[915,150,1.35,.35,col,'#fff0f5'],[150,420,1,-.4,o[0],'#fff0f5'],[945,480,.8,.2,o[2],'#fff0f5'],[90,700,.6,.45,o[1],'#fff0f5'],[955,745,.65,-.35,o[3],o[1]],[135,1720,.8,-.25,o[1],'#fff0f5'],[950,1690,.7,.4,o[0],o[3]]])fly(x,y,s,t,f,f2);
+    g.setLineDash([3,18]);g.lineCap='round';g.lineWidth=6;g.strokeStyle='#fff0f5';for(const p of[[780,230,620,300,900,330,935,420],[180,500,260,600,60,590,95,655]]){g.beginPath();g.moveTo(p[0],p[1]);g.bezierCurveTo(...p.slice(2));g.stroke()}},
   Ocean(g,o,col,dot){g.lineWidth=10;for(const[x,y,n,f]of[[975,105,7,o[0]],[75,560,5,o[1]],[1010,620,4,o[2]]])for(let i=1;i<=n;i++){g.globalAlpha=1-i/(n+1);g.strokeStyle=f;g.beginPath();g.arc(x,y,80+i*46,0,7);g.stroke()}
     g.globalAlpha=1;dot(975,105,105,col);
     [[1500,o[3],.55],[1620,o[0],.35],[1740,o[3],.7],[1830,o[0],.3]].forEach(([y,f,a],k)=>{g.globalAlpha=a;g.fillStyle=f;g.beginPath();g.moveTo(0,1920);g.lineTo(0,y);for(let x=0;x<=1080;x+=12)g.lineTo(x,y+28*Math.sin(x/110+k*1.9));g.lineTo(1080,1920);g.fill()})},
@@ -630,25 +632,29 @@ const MOTIF={
     dot(950,135,120,col);ring(950,135,200,o[1]);poly(950,135,200,3,-Math.PI/2,o[1]);poly(950,135,283,4,Math.PI/4,o[0]);ring(950,135,283,o[0]);
     for(let i=0;i<6;i++){const a=i*Math.PI/3;ring(70+105*Math.cos(a),590+105*Math.sin(a),105,o[3])}ring(70,590,105,o[2]);
     poly(1025,610,175,5,-Math.PI/2,o[2]);ring(1025,610,175,o[3]);poly(1025,610,67,5,Math.PI/2,o[2]);
-    poly(960,1760,190,6,0,o[0]);ring(960,1760,165,o[1]);poly(960,1760,165,3,-Math.PI/2,o[2]);poly(960,1760,165,3,Math.PI/2,o[2]);
+    poly(1050,1890,190,6,0,o[0]);ring(1050,1890,165,o[1]);poly(1050,1890,165,3,-Math.PI/2,o[2]);poly(1050,1890,165,3,Math.PI/2,o[2]);
     g.globalAlpha=.5;g.lineWidth=2;for(const y of[330,760,1420,1600]){g.strokeStyle=o[3];g.beginPath();g.moveTo(0,y);g.bezierCurveTo(300,y-90,650,y+120,1080,y-40);g.stroke()}}};
 let shot=null,skin='Night',made=null,turn=0;
 async function card(S){const F='"Alegreya Sans",Optima,Candara,sans-serif';try{await Promise.all([400,800].map(w=>document.fonts.load(w+' 40px "Alegreya Sans"')))}catch{}
-  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),{l,T,label,sv}=pickShot(),b=l[0],col=COL[b.p.t];
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),{l,T,sv}=pickShot(),b=l[0],col=COL[b.p.t];
   const box=(x,y,w,h,r,f)=>{g.fillStyle=f;g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill()},dot=(x,y,r,f)=>{g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
   const text=(s,x,y,size,f,weight=800,max=W-140,align='left')=>{g.fillStyle=f;g.textAlign=align;g.textBaseline='alphabetic';let n=size;do g.font=`${weight} ${n}px ${F}`;while(g.measureText(s).width>max&&(n-=2)>16);g.fillText(s,x,y)};
   const ink=k=>{const[r,g,b]=[1,3,5].map(x=>parseInt(k.slice(x,x+2),16));return r*.3+g*.59+b*.11<125?'#ffffff':'#17191f'};
   box(0,0,W,H,0,S.b);
   g.save();MOTIF[skin](g,S.o,col,dot);g.restore();g.globalAlpha=1;
   text('MY PHILOSOPHY',70,120,70,S.t);text('WRAPPED',70,220,106,S.a);text(sv?'PhilPapers Survey quiz':'Which philosopher are you?',74,272,34,S.s,400);
-  dot(540,480,172,S.a);dot(540,480,158,col);
-  const faces=await Promise.all(l.slice(0,5).map(r=>FACES.img(r.p.n)));if(faces[0]){g.save();g.beginPath();g.arc(540,480,158,0,7);g.clip();g.drawImage(faces[0],382,322,316,316);g.restore()}else{g.textAlign='center';g.textBaseline='middle';const e=b.p.i?b.p.i[0].split('/')[0]:'';g.fillStyle=ink(col);g.font=`800 170px ${F}`;g.fillText(e||[...b.p.n][0],540,490)}
-  text(label,540,708,34,S.s,400,940,'center');text(b.p.n,540,806,104,S.t,800,960,'center');text(`We agree on ${b.yes} of ${b.of} questions`,540,860,36,S.a,800,940,'center');
-  box(50,896,980,476,36,S.p);text('MY TOP FIVE',96,962,38,S.pt);
-  l.slice(0,5).forEach((r,i)=>{const y=1036+i*76;text(String(i+1),104,y-2,38,S.ps,800,44,'center');dot(170,y-16,33,COL[r.p.t]);if(faces[i])g.drawImage(faces[i],139,y-47,62,62);else text(r.p.i?r.p.i[0].split('/')[0]:[...r.p.n][0],170,y-3,36,ink(COL[r.p.t]),800,50,'center');text(r.p.n,224,y,50,S.pt,800,610);text(`${r.yes} of ${r.of}`,984,y,34,S.ps,400,160,'right')});
-  const n=Math.min(T.length,5);if(n)text(`MY TOP ${['','TRADITION','TWO TRADITIONS','THREE TRADITIONS','FOUR TRADITIONS','FIVE TRADITIONS'][n]}`,70,1434,38,S.t);
-  T.slice(0,5).forEach((t,i)=>{const y=1456+i*76;box(70,y,940-i*50,62,31,COL[t.t]);text(`${i+1}. ${TR[t.t]}`,102,y+43,36,ink(COL[t.t]),800,870-i*50)});
-  text('Find yours: matterdump.github.io/philquiz',540,1880,34,S.t,800,940,'center');return c}
+  dot(540,505,202,S.a);dot(540,505,187,col);
+  const faces=await Promise.all(l.slice(0,5).map(r=>FACES.img(r.p.n)));if(faces[0]){g.save();g.beginPath();g.arc(540,505,187,0,7);g.clip();g.drawImage(faces[0],353,318,374,374);g.restore()}else{g.textAlign='center';g.textBaseline='middle';const e=b.p.i?b.p.i[0].split('/')[0]:'';g.fillStyle=ink(col);g.font=`800 200px ${F}`;g.fillText(e||[...b.p.n][0],540,516)}
+  text(b.p.n,540,830,116,S.t,800,960,'center');
+  // a long name takes two lines, so that it stays big in half the width
+  const lines=(s,x,y,size,f,max)=>{g.font=`800 ${size}px ${F}`;const w=s.split(' ');let cut=0;if(g.measureText(s).width>max&&w.length>1){let best=1e9;for(let i=1;i<w.length;i++){const m=Math.max(g.measureText(w.slice(0,i).join(' ')).width,g.measureText(w.slice(i).join(' ')).width);if(m<best){best=m;cut=i}}}
+    if(!cut)return text(s,x,y+size*.35,size,f,800,max);text(w.slice(0,cut).join(' '),x,y-size*.18,size,f,800,max);text(w.slice(cut).join(' '),x,y+size*.86,size,f,800,max)};
+  const n=Math.min(T.length,5),two=n>0,pw=two?482:980;
+  box(50,900,pw,720,36,S.p);text('MY TOP FIVE',80,968,36,S.pt,800,pw-60);
+  l.slice(0,5).forEach((r,i)=>{const y=1062+i*120;dot(122,y,43,COL[r.p.t]);if(faces[i])g.drawImage(faces[i],81,y-41,82,82);else text(r.p.i?r.p.i[0].split('/')[0]:[...r.p.n][0],122,y+15,42,ink(COL[r.p.t]),800,60,'center');lines(r.p.n,184,y,44,S.pt,pw-158)});
+  if(two){box(548,900,482,720,36,S.p);text('MY TRADITIONS',578,968,36,S.pt,800,422);
+    T.slice(0,5).forEach((t,i)=>{const y=1062+i*120;box(568,y-52,442,104,30,COL[t.t]);lines(TR[t.t],592,y,36,ink(COL[t.t]),394)})}
+  text('Take the quiz at',540,1730,60,S.t,800,940,'center');text('matterdump.github.io/philquiz',540,1808,60,S.a,800,980,'center');return c}
 // the survey quiz's card comes in two versions; the other quiz's follows the list you're looking at
 let who='major';
 function pickShot(){if(!shot.sv)return shot;const r=comparable().filter(r=>r.yes*2>=r.of&&(who==='living'?r.p.l:r.p.g===1));
