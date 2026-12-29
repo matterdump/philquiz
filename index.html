@@ -657,10 +657,10 @@ async function card(S){const F='"Alegreya Sans",Optima,Candara,sans-serif';try{a
   if(two){box(548,766,482,590,36,S.p);text('MY TRADITIONS',578,830,36,S.pt,800,422);
     T.slice(0,5).forEach((t,i)=>{const y=908+i*97;box(568,y-43,442,86,28,COL[t.t]);lines(TR[t.t],592,y,33,ink(COL[t.t]),394)})}
   // the hottest take: of the answers you gave, the one the fewest philosophers in the survey share
-  g.restore();const hot=sv&&hottest();if(hot){box(50,1380,980,290,36,S.p);text('MY HOTTEST TAKE',80,1442,36,S.pt,800,920);const used=g.measureText('MY HOTTEST TAKE').width;text(hot.topic,1000,1442,34,S.ps,400,880-used,'right');
+  g.restore();const hot=sv&&hottest();if(hot){box(50,1400,980,240,36,S.p);text('MY HOTTEST TAKE',80,1464,36,S.pt,800,920);const used=g.measureText('MY HOTTEST TAKE').width;text(hot.topic,80+used+28,1464,34,S.ps,400,892-used);
     let size=50,out;do{g.font=`800 ${size}px ${F}`;out=[''];for(const w of hot.said.split(' ')){const t=(out.at(-1)+' '+w).trim();if(g.measureText(t).width>900&&out.at(-1))out.push(w);else out[out.length-1]=t}}while(out.length>2&&(size-=3)>26);
-    out.forEach((t,i)=>text(t,540,(out.length>1?1526:1556)+i*size*1.08,size,S.pt,800,900,'center'));
-    text(`${hot.pct<50?'Only ':''}${hot.pct}% of philosophers agree`,540,1636,32,S.ps,800,920,'center')}
+    out.forEach((t,i)=>text(t,540,(out.length>1?1518:1540)+i*size*1.08,size,S.pt,800,900,'center'));
+    text(`${hot.pct<50?'Only ':''}${hot.pct}% of philosophers agree`,540,1612,32,S.ps,800,920,'center')}
   text('Take the quiz at',540,1752,60,S.t,800,940,'center');text('matterdump.github.io/philquiz',540,1830,60,S.a,800,980,'center');return c}
 // the survey's question names that are too long to sit beside the heading
 const TOPIC={eat:'Eating animals',ans:'Analytic/synthetic',hard:'Hard problem',grnd:'Intentionality',args:'Theist arguments',fine:'Fine-tuning',psr:'Sufficient reason',hge:'Gene engineering',polm:'Political method',hist:'History of philosophy',found:'Foundations of maths',skep:'Skepticism'};
