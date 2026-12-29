@@ -170,7 +170,7 @@ let QS=[
 ["kno", "Where does our deepest knowledge come from?", "Experience", "Reason"],
 ["D", "What should we do with our desires?", "Let go of them", "Keep them under reason's control", "Train them through habit and good company", "Enjoy and affirm them", "Ask who put them there"],
 ["tel", "A machine destroys your body and builds an exact copy elsewhere. Do you survive?", "Yes", "No"],
-["mea", "Does life have a meaning?", "Yes, the one we give it", "Yes, whatever we think of it", "No"],
+["mea", "Does life have a meaning?", "Yes, the one we give it", "Yes, an objective one, whether or not we see it", "No"],
 ["env", "Does nature matter apart from its value to people?", "No, it matters because of us", "Yes, for its own sake"],
 ["V", "Whom should we care about most?", "Everyone equally", "Family and those close to us first", "No one in particular: just don't harm others"],
 ["cns", "What is consciousness?", "Something over and above the physical", "An illusion", "What a brain does, its function", "The brain itself", "A basic feature of everything"],
@@ -209,7 +209,7 @@ const PQS=[
 ["exp","Would you plug into a machine that gave you a perfect simulated life?","Yes","No"],
 ["tel","A machine destroys your body and builds an exact copy elsewhere. Do you survive?","Yes","No"],
 ["pid","What makes you the same person over time?","Your living body","Your memories and personality","Something further, like a soul"],
-["mea","Does life have a meaning?","Yes, the one we give it","Yes, whatever we think of it","No"],
+["mea","Does life have a meaning?","Yes, the one we give it","Yes, an objective one, whether or not we see it","No"],
 ["eat","Is it all right to eat animals and animal products in ordinary life?","Yes, both","No meat, but eggs and dairy are fine","Neither"],
 ["ext","Is there a world outside our minds that we can know?","No, reality is mental","We can't know","Yes"],
 ["kno","Where does our deepest knowledge come from?","Experience","Reason"],
@@ -415,7 +415,7 @@ $('pic').onclick=()=>{const p=PH&&PH[picX];if(p)pic(p,true)};
 // the map's badges: it reads this list from the same site. One for each quiz
 function won(){let have=[];try{have=JSON.parse(localStorage.getItem('philo-badges'))||[]}catch{}const fresh=[isPP(st.mode)?'quizpp':'quiz20'].filter(id=>!have.includes(id));if(!fresh.length)return;try{localStorage.setItem('philo-badges',JSON.stringify([...have,...fresh]))}catch{return}
   const art={quiz20:'<rect x="11" y="8" width="26" height="34" rx="3"/><path d="M19 8V5h10v3"/><path stroke="#8ac9ea" stroke-width="4.5" d="M17 26l5 5 10-11"/>',quizpp:'<path d="M9 14v28h24"/><rect x="15" y="6" width="26" height="30" rx="3"/><path stroke="#8ac9ea" stroke-width="4.5" d="M21 21l5 5 10-11"/>'};
-  for(const id of [...fresh].reverse()){const n=document.createElement('div');n.className='won';n.setAttribute('role','status');n.innerHTML=`<span><svg viewBox="0 0 48 48" aria-hidden="true">${art[id]}</svg></span><div><small>Badge unlocked</small><b>${id==='quiz20'?'Which philosopher are you?':'PhilPapers Survey quiz'}</b></div>`;$('end').prepend(n)}}
+  for(const id of [...fresh].reverse()){const n=document.createElement('div');n.className='won';n.setAttribute('role','status');n.innerHTML=`<span><svg viewBox="0 0 48 48" aria-hidden="true">${art[id]}</svg></span><div><small>Badge unlocked</small><b>${id==='quiz20'?'Which philosopher are you?':'PhilPapers Survey quiz'}</b></div>`;$('more').before(n)}}
 function end(){if(!PH){pic(null);$('h0').textContent='';$('h1').textContent=bad?'The philosophers didn’t load':'One moment…';$('h2').textContent=bad?'Your answers are saved. Reload the page to see your result.':'';for(const s of document.querySelectorAll('.cols,#more'))s.hidden=true;return}
   for(const s of document.querySelectorAll('.cols,#more'))s.hidden=false;res=score(PH,st.mode,st.ans,st.dbl);
   $('seg').innerHTML=[['major','Major figures'],['all','Everyone'],['living','Living'],...(view[0]==='t'?[[view,TR[+view.slice(1)]]]:[])].map(([k,t])=>`<button data-v="${k}" aria-pressed="${view===k}">${t}</button>`).join('');
