@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap">
+<script>try{const t=localStorage.getItem('philo-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#15171c);--ink:light-dark(#17191f,#f1efe9);--soft:light-dark(#565b66,#b0b4be);--line:light-dark(#c9cdd5,#434956);--red:light-dark(#b3122a,#ff8088);--gold:#ffd36b;--night:#0d1016}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -35,7 +36,7 @@ body.start #sky{height:clamp(240px,44vh,460px)}body.end #sky{height:clamp(280px,
 @media(min-width:900px){body.ask main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:100vh}body.ask #sky{height:100%;min-height:100vh}body.ask #ask{align-self:center;width:100%}}
 </style>
 <main>
-<div id="sky"><canvas id="cv" role="img" aria-label="Philosophers shown as dots around you. Closer dots agree with you more."></canvas><p id="cap">Closer means you agree. Tap a dot to see who.</p><div id="tip" role="status" hidden></div></div>
+<div id="sky"><button id="theme" type="button"></button><canvas id="cv" role="img" aria-label="Philosophers shown as dots around you. Closer dots agree with you more."></canvas><p id="cap">Closer means you agree. Tap a dot to see who.</p><div id="tip" role="status" hidden></div></div>
 <style>
 #start .in{display:grid;gap:14px;text-align:center;justify-items:center}#start p{max-width:56ch}#start #intro{max-width:none;text-wrap:balance}#sample{margin:6px 0 0;display:grid;gap:6px;justify-items:center;perspective:900px}#sample button{padding:0;border:0;background:none;border-radius:16px;width:min(250px,70vw)}#sample img{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:16px;box-shadow:0 8px 26px #0006;transition:transform .32s ease-in}#sample figcaption{font-size:14px;color:var(--soft)}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,330px));grid-auto-rows:1fr;gap:10px;justify-content:center;width:100%}.two button{padding:12px 16px;line-height:1.25}.two .st{display:block;font-weight:800;margin-top:4px}.two b{display:block;font-size:20px;font-weight:800}.two span{font-size:15px;font-weight:500}
 </style>
@@ -62,6 +63,7 @@ body.start #sky{height:clamp(240px,44vh,460px)}body.end #sky{height:clamp(280px,
 <section id="ask" hidden><div class="in">
 <div><div class="top"><span id="no"></span><button id="peek" hidden>See results so far</button></div><div class="bar"><i id="pb"></i></div></div>
 <h2 id="qt" tabindex="-1"></h2>
+<canvas id="art" role="img" hidden></canvas>
 <div id="ops"></div>
 <p id="pp" hidden></p>
 <label class="dbl"><input type="checkbox" id="dbl"><span>This one matters a lot to me (it counts double)</span></label>
@@ -155,7 +157,47 @@ details:not([open])>summary .ic .mv,details:not([open])>summary .ic .mv>*{animat
 <p><b>Portraits:</b> Claude drew each major figure and living philosopher, nearly all from memory, so a likeness can be well off. Each also has an emoji, on the other side of the badge. They are cartoons, and where nobody recorded what someone looked like, the face is conventional or invented. The line under your match is a paraphrase, not a quotation, unless it's in quotation marks. Everyone else shows an initial until theirs is added.</p>
 <p>Your answers stay in this browser.</p></div></details>
 </div></section>
+<style>
+/* the bright look of the results cards, in light and in dark */
+:root{--bg:light-dark(#fff6e2,#1c1130);--panel:light-dark(#fff,#2b1c49);--ink:light-dark(#2b1040,#fff3dc);--soft:light-dark(#66507a,#c3b2da);--line:light-dark(#2b104033,#fff3dc33);--edge:light-dark(#2b1040,#0b0614);--red:light-dark(#b3125a,#ff8fb1);--sky:light-dark(#ffe1a1,#150b26);
+ --t1:light-dark(#ffe08a,#5a4210);--t2:light-dark(#ffc2d4,#5e2240);--t3:light-dark(#bfe6ff,#17425f);--t4:light-dark(#c4f0d1,#17493a);--t5:light-dark(#ded0ff,#3d2b6e);--t6:light-dark(#ffd3b0,#5f321a)}
+body{font-size:17.5px;background-image:radial-gradient(circle,#ff8fb13d 0 9px,transparent 10px),radial-gradient(circle,#6fc3b83d 0 6px,transparent 7px),radial-gradient(circle,#ffb3473d 0 4px,transparent 5px);background-size:230px 310px,170px 190px,110px 140px;background-position:20px 40px,110px 120px,60px 10px}
+button{border:2px solid var(--line);border-radius:14px}button:active{translate:0 2px}
+.go,#card,#next,.more button,#seg button,.two button{border:2.5px solid var(--edge);box-shadow:0 4px 0 var(--edge)}
+h1{letter-spacing:-.01em}h1,h2{color:var(--ink)}
+#theme{position:absolute;top:10px;right:10px;z-index:7;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:var(--panel);border:2.5px solid var(--edge);box-shadow:0 3px 0 var(--edge);font-size:22px;line-height:1}
+#sky{background:var(--sky);color:var(--ink);border-bottom:3px solid var(--edge)}#cap{color:var(--ink);text-shadow:0 0 5px var(--sky),0 0 5px var(--sky);font-weight:700}
+#start h1{font-size:clamp(36px,8vw,62px)}
+.two button{border-radius:22px;color:#2b1040;background:#ffd36b}.two #bpp{background:#ff8fb1}.two button b{font-size:23px}.two button:hover{filter:brightness(1.06);border-color:var(--edge)}
+#sample button{box-shadow:none}#sample img{border:3px solid var(--edge)}
+.bar{height:12px;border-radius:8px;background:var(--panel);border:2px solid var(--edge)}.bar i{background:linear-gradient(90deg,#ff7a9c,#ff9d5c,#ffd36b)}
+#art{display:block;width:100%;aspect-ratio:640/264;border-radius:20px;border:3px solid var(--edge);position:sticky;top:8px;z-index:3;background:var(--t1)}
+#ops{gap:10px}#ops button{border:2.5px solid var(--edge);border-radius:16px;box-shadow:0 3px 0 var(--edge);background-color:var(--t1);color:var(--ink);font-weight:700}
+#ops button:nth-child(6n+2){background-color:var(--t2)}#ops button:nth-child(6n+3){background-color:var(--t3)}#ops button:nth-child(6n+4){background-color:var(--t4)}#ops button:nth-child(6n+5){background-color:var(--t5)}#ops button:nth-child(6n){background-color:var(--t6)}
+#ops button:hover{filter:brightness(1.05)}
+#ops button[aria-pressed=true],#ops button:active{background-color:var(--ink);color:var(--bg);border-color:var(--edge)}
+#ops button.pp{background-image:linear-gradient(90deg,#8a6bbd40 var(--p),transparent var(--p))}
+#ops button.pp[aria-pressed=true]{background-color:var(--ink);background-image:linear-gradient(90deg,#a98bd066 var(--p),transparent var(--p))}
+#end .acts button{background:var(--panel)}
+#next{background:#ff7a9c;border-color:var(--edge);color:#2b1040;font-weight:800;border-radius:16px;font-size:19px}#back{background:var(--panel)}
+.dbl input{accent-color:#ff5c8a}
+#card{box-shadow:0 5px 0 var(--edge)}
+.cols>div,#myd,#about,#end details:not(.p){min-width:0}
+.cols>div>section,.cols>div>.head{min-width:0}
+.cols>div:first-child,.cols>div:last-child>div{background:var(--panel);border:2.5px solid var(--edge);border-radius:22px;padding:16px;box-shadow:0 5px 0 var(--edge)}
+.cols>div:first-child{align-self:start}
+#find{border:2.5px solid var(--edge);border-radius:14px;background:var(--bg)}
+#seg button{border:2.5px solid var(--edge);border-radius:14px;background:var(--t3)}#seg button[aria-pressed=true]{background:#ffd36b;border-color:var(--edge);color:#2b1040}
+a.tomap{border:2.5px solid var(--edge);border-radius:14px;background:#6fe0c3;color:#2b1040;box-shadow:0 3px 0 var(--edge);font-weight:800}a.tomap:hover{text-decoration:none;filter:brightness(1.07)}#seqlink{background:var(--t5);color:var(--ink)}
+.more{background:#6b1f7c;color:#fff6e2;border:2.5px solid var(--edge);border-radius:22px}
+#cmp{border-radius:22px;background:var(--panel)}
+/* who's that dot */
+#tip{z-index:6;background:var(--panel);color:var(--ink);border:2.5px solid var(--edge);border-radius:18px;padding:10px 12px;max-width:min(300px,92vw);pointer-events:auto;box-shadow:0 5px 0 var(--edge);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center}
+#tip .face{width:62px;height:62px;display:block;border-radius:50%}#tip .face svg{display:block;width:100%;height:100%}#tip i.face{display:grid;place-items:center;font:800 30px/1 "Alegreya Sans",sans-serif;color:#2b1040;border:2.5px solid var(--edge)}
+#tip>a.tomap,#tip>button{grid-column:1/-1;text-align:center;margin-top:4px}#tip a.tomap{margin-top:4px}#tip>button{background:var(--ink);color:var(--bg);border-color:var(--edge)}
+</style>
 </main>
+<script src="art.js?v=1"></script>
 <script>
 {
 // Portraits of the major figures, flat colour, drawn from a short description of each. Faces of people nobody
@@ -518,22 +560,32 @@ function place(r){ // angle = tradition, distance = how far down the ranking
   kick()}
 function kick(){if(!raf)raf=requestAnimationFrame(tick)}
 function tick(){raf=0;let mv=false;for(const d of dots){const dx=d.tx-d.x,dy=d.ty-d.y;if(calm.matches||Math.abs(dx)+Math.abs(dy)<.002){d.x=d.tx;d.y=d.ty}else{d.x+=dx*.13;d.y+=dy*.13;mv=true}}draw();if(mv)kick()}
-function draw(){if(!W)return;const end=st.v==='end',X=x=>W/2+x*(W/2-10),Y=y=>H/2+y*(H/2-12);cx.clearRect(0,0,W,H);const in5=new Set(top5.map(t=>t.e.p.x));
-  cx.globalAlpha=end?.42:.92;for(const d of dots){if(in5.has(d.p.x))continue;cx.fillStyle=COL[d.p.t];cx.beginPath();cx.arc(X(d.x),Y(d.y),1.7+(d.p.k||1)*.42,0,7);cx.fill()}const sd=dots.find(d=>d.p.x===selX);if(sd&&!in5.has(selX)){cx.globalAlpha=1;cx.fillStyle=COL[sd.p.t];cx.beginPath();cx.arc(X(sd.x),Y(sd.y),6,0,7);cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke()}cx.globalAlpha=1;tipAt(selX==='you'?YOU:sd);
+const night=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+function draw(){if(!W)return;const N=night(),ring=N?'#fff':'#2b1040',halo=N?'#150b26':'#ffe1a1',gold=N?'#ffd36b':'#d6336c',ink=N?'#fff':'#2b1040';const end=st.v==='end',X=x=>W/2+x*(W/2-10),Y=y=>H/2+y*(H/2-12);cx.clearRect(0,0,W,H);const in5=new Set(top5.map(t=>t.e.p.x));
+  cx.globalAlpha=end?.42:.92;cx.lineWidth=.9;cx.strokeStyle='#2b104099';for(const d of dots){if(in5.has(d.p.x))continue;cx.fillStyle=COL[d.p.t];cx.beginPath();cx.arc(X(d.x),Y(d.y),1.9+(d.p.k||1)*.44,0,7);cx.fill();if(!N)cx.stroke()}const sd=dots.find(d=>d.p.x===selX);if(sd&&!in5.has(selX)){cx.globalAlpha=1;cx.fillStyle=COL[sd.p.t];cx.beginPath();cx.arc(X(sd.x),Y(sd.y),6,0,7);cx.fill();cx.lineWidth=2;cx.strokeStyle=ring;cx.stroke()}cx.globalAlpha=1;tipAt(selX==='you'?YOU:sd);
   cx.font='700 16px "Alegreya Sans",sans-serif';cx.textAlign='center';cx.lineJoin='round';
-  for(const t of top5){cx.strokeStyle='#ffd36b';cx.globalAlpha=.75;cx.lineWidth=t.n?1.2:2.6;cx.beginPath();cx.moveTo(X(0),Y(0));cx.lineTo(X(t.x),Y(t.y));cx.stroke();cx.globalAlpha=1}
-  for(const t of top5){const x=X(t.x),y=Y(t.y);cx.fillStyle=COL[t.e.p.t];cx.beginPath();cx.arc(x,y,t.n?8:11,0,7);cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke();const n=t.e.p.n,w=cx.measureText(n).width/2+4,lx=Math.max(w,Math.min(W-w,x)),ly=y+(t.n?25:29);cx.lineWidth=5;cx.strokeStyle='#0d1016';cx.strokeText(n,lx,ly);cx.fillStyle=t.n?'#fff':'#ffd36b';cx.fillText(n,lx,ly)}
-  cx.fillStyle='#ffd36b';cx.beginPath();cx.arc(X(0),Y(0),end?9:7,0,7);cx.fill();cx.lineWidth=5;cx.strokeStyle='#0d1016';const uy=Y(0)-(end?14:13);if(selX==='you'){cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke();cx.lineWidth=5;cx.strokeStyle='#0d1016'}cx.strokeText('You',X(0),uy);cx.fillText('You',X(0),uy)}
+  for(const t of top5){cx.strokeStyle=gold;cx.globalAlpha=.75;cx.lineWidth=t.n?1.2:2.6;cx.beginPath();cx.moveTo(X(0),Y(0));cx.lineTo(X(t.x),Y(t.y));cx.stroke();cx.globalAlpha=1}
+  for(const t of top5){const x=X(t.x),y=Y(t.y);cx.fillStyle=COL[t.e.p.t];cx.beginPath();cx.arc(x,y,t.n?8:11,0,7);cx.fill();cx.lineWidth=2;cx.strokeStyle=ring;cx.stroke();const n=t.e.p.n,w=cx.measureText(n).width/2+4,lx=Math.max(w,Math.min(W-w,x)),ly=y+(t.n?25:29);cx.lineWidth=5;cx.strokeStyle=halo;cx.strokeText(n,lx,ly);cx.fillStyle=t.n?ink:gold;cx.fillText(n,lx,ly)}
+  cx.fillStyle=gold;cx.beginPath();cx.arc(X(0),Y(0),end?9:7,0,7);cx.fill();cx.lineWidth=5;cx.strokeStyle=halo;const uy=Y(0)-(end?14:13);if(selX==='you'){cx.lineWidth=2;cx.strokeStyle=ring;cx.stroke();cx.lineWidth=5;cx.strokeStyle=halo}cx.strokeText('You',X(0),uy);cx.fillText('You',X(0),uy)}
 // tap or point at a dot to see who it is; tapping the same spot again steps through dots that sit close together
 const spot=d=>{const q=top5.find(t=>t.e.p.x===d.p.x)||d;return[W/2+q.x*(W/2-10),H/2+q.y*(H/2-12)]};
 const YOU={p:{x:'you'},x:0,y:0};
-const near=(mx,my,max)=>[...dots,YOU].map(d=>{const[x,y]=spot(d);return[Math.hypot(x-mx,y-my),d.p.x]}).filter(e=>e[0]<max).sort((a,b)=>a[0]-b[0]).map(e=>e[1]);
+const near=(mx,my,max)=>!W?[]:[...dots,YOU].map(d=>{const[x,y]=spot(d);return[Math.hypot(x-mx,y-my),d.p.x]}).filter(e=>e[0]<max).sort((a,b)=>a[0]-b[0]).map(e=>e[1]);
 function tipAt(d){const t=$('tip');if(!d){t.hidden=true;return}t.hidden=false;const[x,y]=spot(d),w=t.offsetWidth,h=t.offsetHeight;t.style.transform=`translate(${Math.max(6,Math.min(W-w-6,x-w/2))}px,${Math.max(4,y<H/2?y+13:y-h-13)}px)`}
-function tell(){const d=dots.find(e=>e.p.x===selX);if(selX==='you')$('tip').innerHTML='<b>You</b>'+(st.v==='end'?'You agree on everything.':'');if(d){const p=d.p;let more='';if(st.v==='end'){const l=shown(),n=l.findIndex(r=>r.p.x===selX),r=res.find(r=>r.p.x===selX);more=n<0?`<br>Not ranked. ${r&&r.of?`You agree on ${r.yes} of ${r.of}.`:'No answers in common.'}`:`<br>Number ${n+1} of ${l.length} for you. You agree on ${r.yes} of ${r.of}.`+(pin?'<button id="who">Compare answers</button>':'')}$('tip').innerHTML=`<b>${esc(p.n)}</b>${esc(TR[p.t])}${p.l?', living':''}${more}${pin?mapLink(p):''}`}draw()}
+function tell(){const d=dots.find(e=>e.p.x===selX);if(selX==='you')$('tip').innerHTML='<i class="face" style="background:#ffd36b">🙂</i><span><b>You</b>'+(st.v==='end'?'You agree on everything.':'')+'</span>';if(d){const p=d.p;let more='';if(st.v==='end'){const l=shown(),n=l.findIndex(r=>r.p.x===selX),r=res.find(r=>r.p.x===selX);more=n<0?`<br>Not ranked. ${r&&r.of?`You agree on ${r.yes} of ${r.of}.`:'No answers in common.'}`:`<br>Number ${n+1} of ${l.length} for you. You agree on ${r.yes} of ${r.of}.`}const face=FACES.svg(p.n),btn=st.v==='end'&&pin&&shown().some(r=>r.p.x===selX)?'<button id="who">Compare answers</button>':'';$('tip').innerHTML=`${face?`<span class="face" aria-hidden="true">${face}</span>`:`<i class="face" style="background:${COL[p.t]}" aria-hidden="true">${initial(p)}</i>`}<span><b>${esc(p.n)}</b>${esc(TR[p.t])}${p.l?', living':''}${more}</span>${btn}${mapLink(p)}`}draw()}
 const at=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
 cv.addEventListener('click',e=>{const[x,y]=at(e),l=near(x,y,26).slice(0,6);if(!l.length){selX=null;pin=false}else{const again=pin&&tapAt&&Math.hypot(tapAt[0]-x,tapAt[1]-y)<10;selX=again?l[(l.indexOf(selX)+1)%l.length]:l[0];pin=true}tapAt=[x,y];tell()});
-cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||pin)return;const n=near(...at(e),12)[0]??null;if(n!==selX){selX=n;tell()}});
-cv.addEventListener('pointerleave',()=>{if(!pin&&selX!==null){selX=null;draw()}});
+// with a mouse, the card waits a moment before changing, so there's time to reach its button
+let hov=0;const settle=()=>{clearTimeout(hov);hov=0};
+const hover=n=>{settle();if(n===selX)return;if(selX===null){selX=n;tell();return}hov=setTimeout(()=>{if(pin)return;selX=n;n===null?draw():tell()},320)};
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||pin)return;hover(near(...at(e),12)[0]??null)});
+cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pin&&selX!==null&&!$('tip').contains(e.relatedTarget))hover(null)});
+$('tip').addEventListener('pointerenter',settle);
+$('tip').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pin&&e.relatedTarget!==cv)hover(null)});
+// light or dark
+{const b=$('theme'),mark=()=>{const n=night();b.textContent=n?'☀️':'🌙';b.setAttribute('aria-label',n?'Switch to light mode':'Switch to dark mode');b.title=b.getAttribute('aria-label')};mark();
+ b.onclick=()=>{const t=night()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('philo-theme',t)}catch{}mark();draw()};
+ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{mark();draw()})}
 $('tip').onclick=e=>{if(e.target.closest('#who'))compare(selX)};
 // "Compare answers" opens one philosopher above the list and scrolls there; a click anywhere else puts it away
 let cmpX=null;
@@ -555,10 +607,10 @@ const comparable=()=>res.filter(r=>r.of>=Math.min(4,Math.max(1,Object.values(st.
 const shownAll=()=>comparable().filter(r=>r.yes*2>=r.of);
 const shown=()=>shownAll().filter(r=>fits(r.p));
 function recalc(){if(PH){res=score(PH,st.mode,st.ans,st.dbl);place(res.filter(r=>fits(r.p)))}}
-function show(v){uncompare();$('ask').style.minHeight='';st.v=v;document.body.className=v;$('start').hidden=v!=='start';$('ask').hidden=v!=='ask';$('end').hidden=v!=='end';selX=null;pin=false;picX=null;save();if(v==='start')marks();if(v==='ask')ask();if(v==='end')end();recalc();if(v==='end')scrollTo(0,0)}
+function show(v){window.ART?.stop();uncompare();$('ask').style.minHeight='';st.v=v;document.body.className=v;$('start').hidden=v!=='start';$('ask').hidden=v!=='ask';$('end').hidden=v!=='end';selX=null;pin=false;picX=null;save();if(v==='start')marks();if(v==='ask')ask();if(v==='end')end();recalc();if(v==='end')scrollTo(0,0)}
 // questions that have a sequence of thought experiments on the Philosomap: question, then the sequence's key there
 const SEQ={tro:'trolley',foot:'trolley',exp:'experience',tel:'teleport',upl:'teleport',pid:'bodyswap',fw:'black',vag:'heap',newc:'newcomb',chin:'room',abo:'violinist',anl:'barns',cns:'mary',hard:'mary',comp:'ship',sleep:'beauty',V:'pond'};
-function ask(focus){const q=QS[st.i],k=q[0];$('seqlink').hidden=!SEQ[k];if(SEQ[k])$('seqlink').href=MAP+'#seq='+SEQ[k];$('no').textContent=st.edit?'Changing an answer':`Question ${st.i+1} of ${st.mode}`;$('pb').style.width=(st.edit?100:st.i/st.mode*100)+'%';$('qt').textContent=q[1];choice=st.ans[k]??null;$('next').disabled=choice===null;$('ops').innerHTML=[...q.slice(2).map((o,n)=>[n+1,o]),[0,'None of these, or not sure']].map(([v,o])=>`<button data-o="${v}" aria-pressed="${choice===v}">${esc(o)}</button>`).join('');survey();$('dbl').checked=!!st.dbl[k];$('back').textContent=st.edit?'Cancel':'Back';$('peek').hidden=st.edit||Object.values(st.ans).filter(Boolean).length<10;if(focus)$('qt').focus({preventScroll:true})}
+function ask(focus){const q=QS[st.i],k=q[0];$('seqlink').hidden=!SEQ[k];if(SEQ[k])$('seqlink').href=MAP+'#seq='+SEQ[k];$('no').textContent=st.edit?'Changing an answer':`Question ${st.i+1} of ${st.mode}`;$('pb').style.width=(st.edit?100:st.i/st.mode*100)+'%';$('qt').textContent=q[1];choice=st.ans[k]??null;draws();$('next').disabled=choice===null;$('ops').innerHTML=[...q.slice(2).map((o,n)=>[n+1,o]),[0,'None of these, or not sure']].map(([v,o])=>`<button data-o="${v}" aria-pressed="${choice===v}">${esc(o)}</button>`).join('');survey();$('dbl').checked=!!st.dbl[k];$('back').textContent=st.edit?'Cancel':'Back';$('peek').hidden=st.edit||Object.values(st.ans).filter(Boolean).length<10;if(focus)$('qt').focus({preventScroll:true})}
 // what philosophers said in the 2020 PhilPapers Survey: people, its own wording, then each answer's share and name, in the order of the options above
 const PP={"fw":[1758,"Free will: compatibilism, libertarianism, or no free will?",[[59,"compatibilism"],[19,"libertarianism"],[11,"no free will"]]],"eat":[1764,"Eating animals and animal products (is it permissible to eat animals and/or animal products in ordinary circumstances?): omnivorism, vegetarianism, or veganism?",[[48,"omnivorism (yes and yes)"],[26,"vegetarianism (no and yes)"],[18,"veganism (no and no)"]]],"min":[1733,"Mind: physicalism or non-physicalism?",[[52,"physicalism"],[32,"non-physicalism"]]],"god":[1770,"God: theism or atheism?",[[19,"theism"],[67,"atheism"]]],"met":[1719,"Meta-ethics: moral realism or moral anti-realism?",[[62,"moral realism"],[26,"moral anti-realism"]]],"nor":[1741,"Normative ethics: deontology, consequentialism, or virtue ethics?",[[32,"deontology"],[31,"consequentialism"],[37,"virtue ethics"]]],"cs":[1094,"Politics: capitalism or socialism?",[[30,"capitalism"],[53,"socialism"]]],"tro":[1736,"Trolley problem (five straight ahead, one on side track, turn requires switching, what ought one do?): switch or don’t switch?",[[63,"switch"],[13,"don’t switch"]]],"kno":[1722,"Knowledge: empiricism or rationalism?",[[44,"empiricism"],[34,"rationalism"]]],"tel":[1575,"Teletransporter (new matter): survival or death?",[[35,"survival"],[40,"death"]]],"mea":[1725,"Meaning of life: subjective, objective, or nonexistent?",[[33,"subjective"],[32,"objective"],[16,"nonexistent"]]],"env":[890,"Environmental ethics: anthropocentric or non-anthropocentric?",[[42,"anthropocentric"],[51,"non-anthropocentric"]]],"cns":[1020,"Consciousness: dualism, eliminativism, functionalism, identity theory, or panpsychism?",[[22,"dualism"],[5,"eliminativism"],[33,"functionalism"],[13,"identity theory"],[8,"panpsychism"]]],"sci":[1689,"Science: scientific realism or scientific anti-realism?",[[72,"scientific realism"],[15,"scientific anti-realism"]]],"wel":[967,"Well-being: hedonism/experientialism, desire satisfaction, or objective list?",[[13,"hedonism/experientialism"],[19,"desire satisfaction"],[53,"objective list"]]],"exp":[1642,"Experience machine (would you enter?): yes or no?",[[13,"yes"],[77,"no"]]],"pid":[1615,"Personal identity: biological view, psychological view, or further-fact view?",[[19,"biological view"],[44,"psychological view"],[15,"further-fact view"]]],"ext":[1764,"External world: idealism, skepticism, or non-skeptical realism?",[[7,"idealism"],[5,"skepticism"],[80,"non-skeptical realism"]]],"cap":[1122,"Capital punishment: permissible or impermissible?",[[18,"permissible"],[75,"impermissible"]]],"tru":[1643,"Truth: correspondence, deflationary, or epistemic?",[[51,"correspondence"],[25,"deflationary"],[10,"epistemic"]]],"aim":[1771,"Aim of philosophy (which is most important?): truth/knowledge, understanding, wisdom, happiness, or goodness/justice?",[[42,"truth/knowledge"],[56,"understanding"],[31,"wisdom"],[13,"happiness"],[23,"goodness/justice"]]],"psr":[936,"Principle of sufficient reason: true or false?",[[36,"true"],[46,"false"]]],"abo":[1122,"Abortion (first trimester, no special circumstances): permissible or impermissible?",[[82,"permissible"],[13,"impermissible"]]],"imm":[1113,"Immortality (would you choose it?): yes or no?",[[45,"yes"],[41,"no"]]],"log":[1415,"Logic: classical or non-classical?",[[54,"classical"],[26,"non-classical"]]],"pol":[1537,"Political philosophy: communitarianism, egalitarianism, or libertarianism?",[[27,"communitarianism"],[44,"egalitarianism"],[13,"libertarianism"]]],"cpt":[858,"Concepts: nativism or empiricism?",[[28,"nativism"],[50,"empiricism"]]],"gct":[983,"Gender categories: preserve, revise, or eliminate?",[[20,"preserve"],[51,"revise"],[16,"eliminate"]]],"mph":[1549,"Metaphilosophy: naturalism or non-naturalism?",[[50,"naturalism"],[31,"non-naturalism"]]],"val":[961,"Values in science (is ideal scientific reasoning necessarily sensitive or insensitive to non-epistemic values?): necessarily value-free, necessarily value-laden, or can be either?",[[18,"necessarily value-free"],[44,"necessarily value-laden"],[31,"can be either"]]],"ton":[734,"Temporal ontology: presentism, eternalism, or growing block?",[[18,"presentism"],[40,"eternalism"],[17,"growing block"]]],"dis":[995,"Rational disagreement (can two people with the same evidence rationally disagree?): non-permissivism or permissivism?",[[19,"non-permissivism"],[70,"permissivism"]]],"prg":[1775,"Philosophical progress (is there any?): none, a little, or a lot?",[[4,"none"],[47,"a little"],[42,"a lot"]]],"phk":[1110,"Philosophical knowledge (is there any?): none, a little, or a lot?",[[4,"none"],[33,"a little"],[56,"a lot"]]]};
 // shown once you've chosen, so the numbers don't steer the choice
@@ -567,7 +619,10 @@ function survey(){const r=PPX[QS[st.i][0]],box=$('pp'),B=[...document.querySelec
   const o=isPP(st.mode)?OTHER[QS[st.i][0]]:undefined,n=B[B.length-1];if(o!==undefined&&!n.classList.contains('pp')){n.classList.add('pp');n.style.setProperty('--p',o+'%');n.innerHTML=`<span>${n.innerHTML}<small>“other”: undecided, unclear, another view…</small></span><em>${o}%</em>`}
   box.innerHTML=`<a href="https://survey2020.philpeople.org/survey/results/all" target="_blank" rel="noopener">PhilPapers Survey of 2020</a>, ${r[0].toLocaleString('en')} philosophers. It asked: “${esc(r[1])}”${r[2].reduce((a,o)=>a+o[0],0)>103?' Some chose more than one answer.':''}`}
 let choice=null;
-function pick(o){choice=o;$('next').disabled=false;document.querySelectorAll('#ops button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.o===o));survey()}
+// an animated picture for each answer, on the 20 main questions and the survey's main 40
+function draws(){const cv=$('art'),list=isPP(st.mode)?'pp':'q',main=st.i<(isPP(st.mode)?40:20),on=main&&!!window.ART;cv.hidden=!on;if(!on){window.ART?.stop();return}
+  cv.setAttribute('aria-label',choice?'Animated picture for: '+QS[st.i][choice+1]:choice===0?'Animated picture: not sure':'An animated picture appears here when you choose an answer');ART.play(cv,list,QS[st.i][0],choice,st.i)}
+function pick(o){choice=o;draws();$('next').disabled=false;document.querySelectorAll('#ops button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.o===o));survey()}
 // nothing moves on until Next, so there's time to say that a question matters
 // a new question can be shorter than the last: hold the height so the page doesn't slide under your thumb
 function steady(f){const A=$('ask');A.style.minHeight=A.offsetHeight+'px';f();if($('qt').getBoundingClientRect().top<0)$('no').scrollIntoView()}
