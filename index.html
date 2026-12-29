@@ -16,6 +16,10 @@ a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(-
 .in{max-width:1120px;margin:auto;padding:22px max(16px,4vw)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .won{text-decoration:none;display:flex;align-items:center;gap:14px;margin:12px auto;max-width:420px;padding:10px 14px;border:1px solid #ffd36b;border-radius:12px;background:#17191f;color:#f3f1eb;text-align:left}
+#cbox{border:0;border-radius:18px;padding:12px;width:min(92vw,420px);max-height:96vh;background:var(--bg);color:var(--ink)}#cbox::backdrop{background:#000b}
+#cimg{display:block;height:min(68vh,660px);aspect-ratio:9/16;max-width:100%;margin:0 auto;border-radius:12px;object-fit:contain}
+#skins{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}#skins button{border:2px solid var(--line);border-bottom:6px solid var(--a);border-radius:10px;padding:6px 9px;font:700 14px "Alegreya Sans",sans-serif;cursor:pointer}#skins button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+#cbox .row{display:flex;gap:10px}#cbox .row button{padding:12px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit;font:700 17px "Alegreya Sans",sans-serif;cursor:pointer}#csave{flex:1;background:#ffd36b!important;color:#17191f!important;border-color:#ffd36b!important}
 #card{display:block;width:100%;max-width:420px;margin:16px auto;padding:16px;border:0;border-radius:40px;background:linear-gradient(100deg,#ffd36b,#ff9d7a,#ff7a9c);color:#17191f;font:800 21px/1.2 "Alegreya Sans",Optima,Candara,sans-serif;cursor:pointer}#card[hidden]{display:none}
 .won span{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:2px solid #ffd36b;background:#ffd36b1f;animation:won 1.6s ease-in-out infinite}
 .won svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
@@ -125,7 +129,7 @@ details:not([open])>summary .ic .mv,details:not([open])>summary .ic .mv>*{animat
 #cmp{border:2px solid var(--ink);border-radius:10px;padding:14px 16px 0;margin-bottom:30px;scroll-margin-top:12px}#cmp .head{margin:0 0 4px;align-items:center;flex-wrap:nowrap}#cmp h2{font-size:22px}#cmpx{flex:none}#cmp details.p{border-top:0}
 </style>
 <section id="end" hidden><div class="in">
-<div class="hero"><p class="soft" id="h0">You're closest to</p><div id="pic" hidden></div><h1 id="h1" tabindex="-1" style="outline:none"></h1><p id="why" class="why" hidden></p><p id="h2" class="soft"></p><p id="crowd" hidden></p><button id="card" hidden>Download your card</button><div class="acts"><a class="tomap" id="myprof" target="_blank" rel="noopener" hidden>See their profile on the Philosomap</a><a class="tomap" id="mymap" target="_blank" rel="noopener" hidden>See your matches on the Philosomap</a><button id="copy">Copy my result</button><button id="other"></button><button id="again">Start again</button></div></div>
+<div class="hero"><p class="soft" id="h0">You're closest to</p><div id="pic" hidden></div><h1 id="h1" tabindex="-1" style="outline:none"></h1><p id="why" class="why" hidden></p><p id="h2" class="soft"></p><p id="crowd" hidden></p><button id="card" hidden>Make your card</button><dialog id="cbox" aria-label="Your results card"><img id="cimg" alt="Your results card"><div id="skins" role="group" aria-label="Card style"></div><div class="row"><button id="cclose">Close</button><button id="csave">Save this card</button></div></dialog><div class="acts"><a class="tomap" id="myprof" target="_blank" rel="noopener" hidden>See their profile on the Philosomap</a><a class="tomap" id="mymap" target="_blank" rel="noopener" hidden>See your matches on the Philosomap</a><button id="copy">Copy my result</button><button id="other"></button><button id="again">Start again</button></div></div>
 <div class="more" id="more"><p id="moret"></p><button id="moreb"></button></div>
 <div class="cols"><div>
 <section id="cmp" aria-label="Comparison" hidden><div class="head"><h2>Your answers compared</h2><button id="cmpx">Close</button></div><div id="cmpr"></div></section>
@@ -426,27 +430,39 @@ $('pic').onclick=()=>{const p=PH&&PH[picX];if(p)pic(p,true)};
 function won(){let have=[];try{have=JSON.parse(localStorage.getItem('philo-badges'))||[]}catch{}const fresh=[isPP(st.mode)?'quizpp':'quiz20'].filter(id=>!have.includes(id));if(!fresh.length)return;try{localStorage.setItem('philo-badges',JSON.stringify([...have,...fresh]))}catch{return}
   const art={quiz20:'<rect x="11" y="8" width="26" height="34" rx="3"/><path d="M19 8V5h10v3"/><path stroke="#8ac9ea" stroke-width="4.5" d="M17 26l5 5 10-11"/>',quizpp:'<path d="M9 14v28h24"/><rect x="15" y="6" width="26" height="30" rx="3"/><path stroke="#8ac9ea" stroke-width="4.5" d="M21 21l5 5 10-11"/>'};
   for(const id of [...fresh].reverse()){const n=document.createElement('a');n.className='won';n.href=MAP+'#badges';n.target='_blank';n.rel='noopener';n.setAttribute('role','status');n.innerHTML=`<span><svg viewBox="0 0 48 48" aria-hidden="true">${art[id]}</svg></span><div><small>Badge unlocked · see your badges</small><b>${id==='quiz20'?'Which philosopher are you?':'PhilPapers Survey quiz'}</b></div>`;$('more').before(n)}}
-// the results card: a tall picture to save or send, drawn here in the browser
-let shot=null;
-async function card(){const F='"Alegreya Sans",Optima,Candara,sans-serif';try{await Promise.all([400,800].map(w=>document.fonts.load(w+' 40px "Alegreya Sans"')))}catch{}
+// the results card: a tall picture to save or send, drawn here in the browser, in a choice of colours
+// b: background, t: text on it, a: accent, s: soft text, p and pt: the list panel and its text, ps: its soft text, o: circles
+const SKINS={Night:{b:'#17191f',t:'#ffffff',a:'#ffd36b',s:'#c9ccd6',p:'#f3f1eb',pt:'#17191f',ps:'#555b6b',o:['#ffd36b','#ff7a9c','#8ac9ea','#9be08f']},
+  Sunshine:{b:'#ffd36b',t:'#17191f',a:'#6b1f7c',s:'#4a3d20',p:'#fff8e6',pt:'#17191f',ps:'#6a5f45',o:['#ff9d5c','#ff7a9c','#6fc3b8','#fff0bd']},
+  Bubblegum:{b:'#ff8fb1',t:'#2b0b3a',a:'#2b0b3a',s:'#4d1f45',p:'#fff0f5',pt:'#2b0b3a',ps:'#74506c',o:['#ffd36b','#b69cff','#8ae0d2','#ffc2d4']},
+  Ocean:{b:'#0f3b57',t:'#ffffff',a:'#7fe0c3',s:'#bcd8e6',p:'#e9f6f8',pt:'#0f2a3d',ps:'#4b6373',o:['#2f7fa8','#7fe0c3','#ffd36b','#1d5c7d']},
+  Marble:{b:'#efe8da',t:'#2a2320',a:'#a4472f',s:'#6b5f52',p:'#fffaf0',pt:'#2a2320',ps:'#776a5c',o:['#d9c7a5','#c98b6b','#9fb3a6','#cdbfa8']}};
+let shot=null,skin='Night',made=null,turn=0;
+async function card(S){const F='"Alegreya Sans",Optima,Candara,sans-serif';try{await Promise.all([400,800].map(w=>document.fonts.load(w+' 40px "Alegreya Sans"')))}catch{}
   const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),{l,T,label,sv}=shot,b=l[0],col=COL[b.p.t];
   const box=(x,y,w,h,r,f)=>{g.fillStyle=f;g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill()},dot=(x,y,r,f)=>{g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
-  const text=(s,x,y,size,f,weight=800,max=W-160,align='left')=>{g.fillStyle=f;g.textAlign=align;g.textBaseline='alphabetic';let n=size;do g.font=`${weight} ${n}px ${F}`;while(g.measureText(s).width>max&&(n-=2)>16);g.fillText(s,x,y)};
-  box(0,0,W,H,0,'#17191f');
-  dot(980,120,330,col);dot(1030,90,190,'#ffd36b');dot(-60,1010,250,'#ff7a9c');dot(1090,1500,190,'#8ac9ea');dot(90,1880,210,'#9be08f');
-  g.strokeStyle='#ffffff14';g.lineWidth=3;for(let r=360;r<900;r+=90){g.beginPath();g.arc(980,120,r,0,7);g.stroke()}
-  text('MY PHILOSOPHY',70,130,76,'#ffffff');text('WRAPPED',70,232,112,'#ffd36b');text(sv?'PhilPapers Survey quiz':'Which philosopher are you?',74,292,36,'#c9ccd6',400);
-  dot(540,560,210,'#ffd36b');dot(540,560,194,col);
-  const e=b.p.i?b.p.i[0].split('/')[0]:'';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.font=e?`200px ${F}`:`800 210px ${F}`;g.fillText(e||[...b.p.n][0],540,572);
-  text(label,540,840,38,'#c9ccd6',400,940,'center');text(b.p.n,540,950,112,'#ffffff',800,960,'center');text(`We agree on ${b.yes} of ${b.of} questions`,540,1018,40,'#ffd36b',800,940,'center');
-  box(50,1070,980,420,36,'#f3f1eb');text('NEXT CLOSEST',96,1140,38,'#17191f');
-  l.slice(1,5).forEach((r,i)=>{const y=1220+i*78;dot(122,y-16,30,COL[r.p.t]);text(String(i+2),122,y-3,36,'#17191f',800,60,'center');text(r.p.n,178,y,50,'#17191f',800,650);text(`${r.yes} of ${r.of}`,984,y,36,'#555b6b',400,160,'right')});
-  text('MY TRADITIONS',70,1570,38,'#ffffff');
-  T.slice(0,3).forEach((t,i)=>{const y=1600+i*76;box(70,y,[940,820,700][i],62,31,COL[t.t]);text(`${i+1}. ${TR[t.t]}`,102,y+44,38,'#17191f',800,[870,750,630][i])});
-  text('Find yours: matterdump.github.io/philquiz',540,1878,34,'#ffffff',800,940,'center');return c}
-$('card').onclick=async()=>{const B=$('card');B.disabled=true;try{const c=await card(),blob=await new Promise(r=>c.toBlob(r,'image/png')),name='philosophy-wrapped.png',file=new File([blob],name,{type:'image/png'});
+  const text=(s,x,y,size,f,weight=800,max=W-140,align='left')=>{g.fillStyle=f;g.textAlign=align;g.textBaseline='alphabetic';let n=size;do g.font=`${weight} ${n}px ${F}`;while(g.measureText(s).width>max&&(n-=2)>16);g.fillText(s,x,y)};
+  const ink=k=>{const[r,g,b]=[1,3,5].map(x=>parseInt(k.slice(x,x+2),16));return r*.3+g*.59+b*.11<125?'#ffffff':'#17191f'};
+  box(0,0,W,H,0,S.b);
+  dot(980,110,300,col);dot(1030,80,170,S.o[0]);dot(-70,720,220,S.o[1]);dot(1100,880,170,S.o[2]);dot(40,1900,170,S.o[3]);
+  text('MY PHILOSOPHY',70,120,70,S.t);text('WRAPPED',70,220,106,S.a);text(sv?'PhilPapers Survey quiz':'Which philosopher are you?',74,272,34,S.s,400);
+  dot(540,480,172,S.a);dot(540,480,158,col);
+  const e=b.p.i?b.p.i[0].split('/')[0]:'';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.font=e?`165px ${F}`:`800 170px ${F}`;g.fillText(e||[...b.p.n][0],540,490);
+  text(label,540,708,34,S.s,400,940,'center');text(b.p.n,540,806,104,S.t,800,960,'center');text(`We agree on ${b.yes} of ${b.of} questions`,540,860,36,S.a,800,940,'center');
+  box(50,896,980,476,36,S.p);text('MY TOP FIVE',96,962,38,S.pt);
+  l.slice(0,5).forEach((r,i)=>{const y=1036+i*76;dot(122,y-16,29,COL[r.p.t]);text(String(i+1),122,y-3,36,ink(COL[r.p.t]),800,60,'center');text(r.p.n,178,y,50,S.pt,800,650);text(`${r.yes} of ${r.of}`,984,y,34,S.ps,400,160,'right')});
+  const n=Math.min(T.length,5);if(n)text(`MY TOP ${['','TRADITION','TWO TRADITIONS','THREE TRADITIONS','FOUR TRADITIONS','FIVE TRADITIONS'][n]}`,70,1434,38,S.t);
+  T.slice(0,5).forEach((t,i)=>{const y=1456+i*76;box(70,y,940-i*50,62,31,COL[t.t]);text(`${i+1}. ${TR[t.t]}`,102,y+43,36,ink(COL[t.t]),800,870-i*50)});
+  text('Find yours: matterdump.github.io/philquiz',540,1880,34,S.t,800,940,'center');return c}
+// drawn as soon as a colour is picked, so that Save can hand it to the share sheet at once
+async function paint(name){skin=name;made=null;const me=++turn;$('csave').disabled=true;for(const b of $('skins').children)b.setAttribute('aria-pressed',b.textContent===name);
+  const c=await card(SKINS[name]),blob=await new Promise(r=>c.toBlob(r,'image/png'));if(me!==turn)return;made=blob;URL.revokeObjectURL($('cimg').src);$('cimg').src=URL.createObjectURL(blob);$('csave').disabled=false}
+$('skins').innerHTML=Object.entries(SKINS).map(([k,S])=>`<button style="background:${S.b};color:${S.t};--a:${S.a}">${k}</button>`).join('');
+$('skins').onclick=e=>{const b=e.target.closest('button');if(b)paint(b.textContent)};
+$('card').onclick=()=>{$('cbox').showModal();paint(skin)};$('cclose').onclick=()=>$('cbox').close();
+$('csave').onclick=async()=>{if(!made)return;const name=`philosophy-wrapped-${skin.toLowerCase()}.png`,file=new File([made],name,{type:'image/png'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}finally{B.disabled=false}};
+  const a=document.createElement('a');a.href=URL.createObjectURL(made);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
 function end(){if(!PH){$('card').hidden=true;pic(null);$('h0').textContent='';$('h1').textContent=bad?'The philosophers didn’t load':'One moment…';$('h2').textContent=bad?'Your answers are saved. Reload the page to see your result.':'';for(const s of document.querySelectorAll('.cols,#more'))s.hidden=true;return}
   for(const s of document.querySelectorAll('.cols,#more'))s.hidden=false;res=score(PH,st.mode,st.ans,st.dbl);
   $('seg').innerHTML=[['major','Major figures'],['all','Everyone'],['living','Living'],...(view[0]==='t'?[[view,TR[+view.slice(1)]]]:[])].map(([k,t])=>`<button data-v="${k}" aria-pressed="${view===k}">${t}</button>`).join('');
