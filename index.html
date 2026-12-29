@@ -642,7 +642,7 @@ async function card(S){const F='"Alegreya Sans",Optima,Candara,sans-serif';try{a
   const ink=k=>{const[r,g,b]=[1,3,5].map(x=>parseInt(k.slice(x,x+2),16));return r*.3+g*.59+b*.11<125?'#ffffff':'#17191f'};
   box(0,0,W,H,0,S.b);
   g.save();MOTIF[skin](g,S.o,col,dot);g.restore();g.globalAlpha=1;
-  text('MY PHILSURVEY',70,148,100,S.t,800,720);text(sv?'PhilPapers Survey quiz':'Which philosopher are you?',73,222,52,S.a,800,700);
+  if(sv){text('MY PHILPAPERS SURVEY',70,128,72,S.t,800,750);text('WRAPPED',70,232,106,S.a)}else{text('MY PHILSURVEY',70,148,100,S.t,800,720);text('Which philosopher are you?',73,222,52,S.a,800,700)}
   // only the survey card has a hottest take; without one, the rest sits lower to fill the space
   g.save();g.translate(0,sv?0:140);
   dot(540,455,168,S.a);dot(540,455,155,col);
