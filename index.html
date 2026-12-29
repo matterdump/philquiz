@@ -643,18 +643,24 @@ async function card(S){const F='"Alegreya Sans",Optima,Candara,sans-serif';try{a
   box(0,0,W,H,0,S.b);
   g.save();MOTIF[skin](g,S.o,col,dot);g.restore();g.globalAlpha=1;
   text('MY PHILOSOPHY',70,120,70,S.t);text('WRAPPED',70,220,106,S.a);text(sv?'PhilPapers Survey quiz':'Which philosopher are you?',74,272,34,S.s,400);
-  dot(540,505,202,S.a);dot(540,505,187,col);
-  const faces=await Promise.all(l.slice(0,5).map(r=>FACES.img(r.p.n)));if(faces[0]){g.save();g.beginPath();g.arc(540,505,187,0,7);g.clip();g.drawImage(faces[0],353,318,374,374);g.restore()}else{g.textAlign='center';g.textBaseline='middle';const e=b.p.i?b.p.i[0].split('/')[0]:'';g.fillStyle=ink(col);g.font=`800 200px ${F}`;g.fillText(e||[...b.p.n][0],540,516)}
-  text(b.p.n,540,830,116,S.t,800,960,'center');
+  dot(540,455,168,S.a);dot(540,455,155,col);
+  const faces=await Promise.all(l.slice(0,5).map(r=>FACES.img(r.p.n)));if(faces[0]){g.save();g.beginPath();g.arc(540,455,155,0,7);g.clip();g.drawImage(faces[0],385,300,310,310);g.restore()}else{g.textAlign='center';g.textBaseline='middle';const e=b.p.i?b.p.i[0].split('/')[0]:'';g.fillStyle=ink(col);g.font=`800 170px ${F}`;g.fillText(e||[...b.p.n][0],540,465)}
+  text(b.p.n,540,724,104,S.t,800,960,'center');
   // a long name takes two lines, so that it stays big in half the width
   const lines=(s,x,y,size,f,max)=>{g.font=`800 ${size}px ${F}`;const w=s.split(' ');let cut=0;if(g.measureText(s).width>max&&w.length>1){let best=1e9;for(let i=1;i<w.length;i++){const m=Math.max(g.measureText(w.slice(0,i).join(' ')).width,g.measureText(w.slice(i).join(' ')).width);if(m<best){best=m;cut=i}}}
     if(!cut)return text(s,x,y+size*.35,size,f,800,max);text(w.slice(0,cut).join(' '),x,y-size*.18,size,f,800,max);text(w.slice(cut).join(' '),x,y+size*.86,size,f,800,max)};
   const n=Math.min(T.length,5),two=n>0,pw=two?482:980;
-  box(50,900,pw,720,36,S.p);text('MY TOP FIVE',80,968,36,S.pt,800,pw-60);
-  l.slice(0,5).forEach((r,i)=>{const y=1062+i*120;dot(122,y,43,COL[r.p.t]);if(faces[i])g.drawImage(faces[i],81,y-41,82,82);else text(r.p.i?r.p.i[0].split('/')[0]:[...r.p.n][0],122,y+15,42,ink(COL[r.p.t]),800,60,'center');lines(r.p.n,184,y,44,S.pt,pw-158)});
-  if(two){box(548,900,482,720,36,S.p);text('MY TRADITIONS',578,968,36,S.pt,800,422);
-    T.slice(0,5).forEach((t,i)=>{const y=1062+i*120;box(568,y-52,442,104,30,COL[t.t]);lines(TR[t.t],592,y,36,ink(COL[t.t]),394)})}
-  text('Take the quiz at',540,1730,60,S.t,800,940,'center');text('matterdump.github.io/philquiz',540,1808,60,S.a,800,980,'center');return c}
+  box(50,766,pw,590,36,S.p);text('MY TOP FIVE',80,830,36,S.pt,800,pw-60);
+  l.slice(0,5).forEach((r,i)=>{const y=908+i*97;dot(122,y,40,COL[r.p.t]);if(faces[i])g.drawImage(faces[i],84,y-38,76,76);else text(r.p.i?r.p.i[0].split('/')[0]:[...r.p.n][0],122,y+15,42,ink(COL[r.p.t]),800,60,'center');lines(r.p.n,184,y,44,S.pt,pw-158)});
+  if(two){box(548,766,482,590,36,S.p);text('MY TRADITIONS',578,830,36,S.pt,800,422);
+    T.slice(0,5).forEach((t,i)=>{const y=908+i*97;box(568,y-43,442,86,28,COL[t.t]);lines(TR[t.t],592,y,33,ink(COL[t.t]),394)})}
+  // the hottest take: of the answers you gave, the one the fewest philosophers in the survey share
+  const hot=hottest();if(hot){box(50,1380,980,290,36,S.p);text('MY HOTTEST TAKE',80,1442,36,S.pt,800,920);text(hot.topic,80,1488,32,S.ps,400,920);
+    let size=50,out;do{g.font=`800 ${size}px ${F}`;out=[''];for(const w of hot.said.split(' ')){const t=(out.at(-1)+' '+w).trim();if(g.measureText(t).width>920&&out.at(-1))out.push(w);else out[out.length-1]=t}}while(out.length>2&&(size-=3)>26);
+    out.forEach((t,i)=>text(t,80,(out.length>1?1542:1564)+i*size*1.08,size,S.pt,800,920));
+    text(`${hot.pct<50?'Only ':''}${hot.pct}% of philosophers agree`,80,1644,32,S.ps,800,920)}
+  text('Take the quiz at',540,1752,60,S.t,800,940,'center');text('matterdump.github.io/philquiz',540,1830,60,S.a,800,980,'center');return c}
+function hottest(){let best=null;for(const q of QS.slice(0,st.mode)){const u=st.ans[q[0]],r=PPX[q[0]],o=u>0&&r&&r[2][u-1];if(o&&(!best||o[0]<best.pct))best={pct:o[0],topic:r[1].split(/[:(?]/)[0].trim(),said:q[u+1]}}return best}
 // the survey quiz's card comes in two versions; the other quiz's follows the list you're looking at
 let who='major';
 function pickShot(){if(!shot.sv)return shot;const r=comparable().filter(r=>r.yes*2>=r.of&&(who==='living'?r.p.l:r.p.g===1));
