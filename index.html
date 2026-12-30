@@ -743,7 +743,7 @@ function traditions(res){ // which schools your closest philosophers belong to, 
 let PH=null,bad=false,st={v:'start',mode:20,i:0,ans:{},dbl:{},edit:false},view='major',res=[];
 const KEY='closest-philosopher-1';
 // mode 50 is the long quiz: it now asks 40, leaving these ten out. Their places are kept so that everyone's answers still line up
-const DROP=new Set(['log','ton','ext','tru','mph','val','dis','aim','phk','C']);
+const DROP=new Set(['log','ext','tru','dis','aim','phk','C','cpt','psr','pid']);
 const skipQ=i=>st.mode===50&&DROP.has(QS[i]?.[0]),qCount=()=>st.mode===50?40:st.mode,stepQ=(i,d)=>{do i+=d;while(skipQ(i));return i},nthQ=i=>{let n=0;for(let j=0;j<=i;j++)if(!skipQ(j))n++;return n};
 const isPP=m=>m===40||m===100,keyOf=m=>isPP(m)?KEY+'-pp':KEY,LAST=KEY+'-last',QS0=QS;let PH0=null,PHPP=null,PPX={};
 // what an answer reads as: -1 and -2 are both sides and neither, which no philosopher here is matched on
