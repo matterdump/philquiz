@@ -46,7 +46,7 @@ body.start #sky{height:clamp(240px,44vh,460px)}body.end #sky{height:clamp(280px,
 <section id="start"><div class="in">
 <h1>Which philosopher are you?</h1>
 <p id="intro">Answer as yourself. There are no right answers, and you can skip any question.</p>
-<div class="two"><button class="go" id="bwho"><b>Which philosopher are you?</b><span>20 questions, with the option to take the full 50.</span><span class="st" hidden></span></button><button class="go" id="bpp"><b>PhilPapers Survey quiz</b><span>40 questions, with the option of the full 100. See how you compare with today’s philosophers.</span><span class="st" hidden></span></button></div>
+<div class="two"><button class="go" id="bwho"><b>Which philosopher are you?</b><span>20 questions<small>or take the full 50</small></span><span class="st" hidden></span></button><button class="go" id="bpp"><b>PhilPapers Survey quiz</b><span>40 questions<small>or take the full 100</small><small>See how you compare with today’s philosophers.</small></span><span class="st" hidden></span></button></div>
 <figure id="sample"><button type="button" aria-label="Show another sample card"><img src="samples/confucius.webp" width="540" height="960" alt="A sample results card: closest to Confucius"></button><figcaption>Sample cards. Yours is made from your answers.</figcaption></figure>
 </div></section>
 <style>
@@ -169,8 +169,10 @@ details:not([open])>summary .ic .mv,details:not([open])>summary .ic .mv>*{animat
 body{font-size:17.5px;background-image:radial-gradient(circle,#ff8fb13d 0 9px,transparent 10px),radial-gradient(circle,#6fc3b83d 0 6px,transparent 7px),radial-gradient(circle,#ffb3473d 0 4px,transparent 5px);background-size:230px 310px,170px 190px,110px 140px;background-position:20px 40px,110px 120px,60px 10px}
 button{border:2px solid var(--line);border-radius:14px}button:active{translate:0 2px}
 .go,#card,#next,.more button,#end .acts #other,#seg button,.two button{border:2.5px solid var(--edge);box-shadow:0 4px 0 var(--edge)}
-h1{letter-spacing:-.01em}h1,h2{color:var(--ink)}
+h1{letter-spacing:-.01em}.two span small{display:block;font-size:.8em;font-weight:500;opacity:.85;margin-top:2px}
+h1,h2{color:var(--ink)}
 #theme{position:absolute;top:10px;right:10px;z-index:7;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:var(--panel);border:2.5px solid var(--edge);box-shadow:0 3px 0 var(--edge);font-size:22px;line-height:1}
+@media(max-width:899px),(pointer:coarse){#theme{position:fixed;top:max(10px,env(safe-area-inset-top))}}
 #sky{background:var(--sky);color:var(--ink);border-bottom:3px solid var(--edge)}#cap{color:var(--ink);text-shadow:0 0 5px var(--sky),0 0 5px var(--sky);font-weight:700}
 #start h1{font-size:clamp(36px,8vw,62px)}
 .two button{border-radius:22px;color:#2b1040;background:#ffd36b}.two #bpp{background:#ff8fb1}.two button b{font-size:23px}.two button:hover{filter:brightness(1.06);border-color:var(--edge)}
