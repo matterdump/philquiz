@@ -141,7 +141,7 @@ details:not([open])>summary .ic .mv,details:not([open])>summary .ic .mv>*{animat
 #cmp{border:2px solid var(--ink);border-radius:10px;padding:14px 16px 0;margin-bottom:30px;scroll-margin-top:12px}#cmp .head{margin:0 0 4px;align-items:center;flex-wrap:nowrap}#cmp h2{font-size:22px}#cmpx{flex:none}#cmp details.p{border-top:0}
 </style>
 <section id="end" hidden><div class="in">
-<div class="hero"><p class="soft" id="h0">You're closest to</p><div id="pic" hidden></div><h1 id="h1" tabindex="-1" style="outline:none"></h1><p id="why" class="why" hidden></p><p id="h2" class="soft"></p><p id="crowd" hidden></p><button id="card" hidden>Make your card</button><dialog id="cbox" aria-label="Your results card"><img id="cimg" alt="Your results card"><div id="who" role="group" aria-label="Which philosophers the card shows" hidden><button data-w="major">Major figures</button><button data-w="living">Living</button></div><div id="skins" role="group" aria-label="Card style"></div><div class="row"><button id="cclose">Close</button><button id="csave">Save this card</button></div></dialog><div class="acts"><button id="other"></button><button id="again">Start again</button></div></div>
+<div class="hero"><p class="soft" id="h0">You're closest to</p><div id="pic" hidden></div><h1 id="h1" tabindex="-1" style="outline:none"></h1><p id="why" class="why" hidden></p><p id="h2" class="soft"></p><p id="crowd" hidden></p><button id="card" hidden>Make your card</button><dialog id="cbox" aria-label="Your results card"><img id="cimg" alt="Your results card"><div id="who" role="group" aria-label="Which philosophers the card shows" hidden><button data-w="major">Major figures</button><button data-w="living">Living</button></div><div id="skins" role="group" aria-label="Card style"></div><div class="row"><button id="cclose">Close</button><button id="cshare" hidden>Share</button><button id="csave">Save this card</button></div></dialog><div class="acts"><button id="other"></button><button id="again">Start again</button></div></div>
 <div class="more" id="more"><p id="moret"></p><div class="mbs"><button id="moreb"></button></div></div>
 <div class="cols"><div>
 <section id="cmp" aria-label="Comparison" hidden><div class="head"><h2>Your answers compared</h2><button id="cmpx">Close</button></div><div id="cmpr"></div></section>
@@ -679,12 +679,15 @@ function pic(p,again){const o=$('pic'),w=$('why');if(!p){picX=null;o.hidden=w.hi
     const portrait=`<i class="dk"></i><span class="pop"><span class="mv pt">${face}</span></span>`;let back='';
     if(p.i){const[e,m,pr]=p.i,[mo,f='']=m.split(' '),[a,b]=e.split('/'),P=pr?[...new Intl.Segmenter().segment(pr)].map(s=>s.segment):[];
       back=`<span class="side back m-${mo}"><i class="dk"></i><span class="pop"><span class="mv em"><span class="a ${f}" style="display:block">${a}</span>${b?`<span class="b">${b}</span>`:''}</span></span>${P.map((x,n)=>`<span class="pr em ${n?'l':'r'}${x==='🎩'?' hat':''}">${x}</span>`).join('')}</span>`}
-    o.innerHTML=`<button style="--c:${COL[p.t]}" aria-label="${esc(p.n)}${back?'. Turn the badge over':''}"${back?' aria-pressed="false"':''}>${back?`<span class="flip"><span class="side">${portrait}</span>${back}</span>`:portrait}</button>`;rise();return}
+    o.innerHTML=`<button style="--c:${COL[p.t]}" aria-label="${esc(p.n)}${back?'. Turn the badge over':''}"${back?' aria-pressed="false"':''}>${back?`<span class="flip"><span class="side">${portrait}</span>${back}</span>`:portrait}</button>`;rise();turning();return}
   if(!p.i){o.innerHTML=`<button class="non" style="--c:${COL[p.t]}" tabindex="-1" aria-hidden="true"><i class="dk"></i><span class="pop">${initial(p)}</span></button>`;o.hidden=w.hidden=false;w.textContent=TR[p.t]+(p.l?', living':'');return}
   const[e,m,pr,why]=p.i,[mo,f='']=m.split(' '),[a,b]=e.split('/'),P=pr?[...new Intl.Segmenter().segment(pr)].map(s=>s.segment):[];
   o.innerHTML=`<button class="m-${mo}" style="--c:${COL[p.t]}" aria-label="Play the animation again"><i class="dk"></i><span class="pop"><span class="mv em"><span class="a ${f}" style="display:block">${a}</span>${b?`<span class="b">${b}</span>`:''}</span></span>${P.map((x,n)=>`<span class="pr em ${n?'l':'r'}${x==='🎩'?' hat':''}">${x}</span>`).join('')}</button>`;
   o.hidden=w.hidden=false;w.textContent=why;if(!again)for(const x of[$('h1'),w]){x.classList.remove('rise');x.style.animation='none';void x.offsetWidth;x.style.animation='';if(x!==w)x.classList.add('rise')}}
-$('pic').onclick=()=>{const p=PH&&PH[picX],f=$('pic').querySelector('.flip');if(f)$('pic').firstChild.setAttribute('aria-pressed',f.classList.toggle('over'));else if(p)pic(p,true)};
+// it turns by itself every few seconds while it's in view, and a tap starts the wait again
+let turnT=0;const turnOver=()=>{const f=$('pic').querySelector('.flip');if(f)$('pic').firstChild.setAttribute('aria-pressed',f.classList.toggle('over'));return!!f};
+function turning(){clearInterval(turnT);turnT=setInterval(()=>{if(calm.matches||document.hidden||st.v!=='end'||$('pic').hidden||$('cbox').open)return;const r=$('pic').getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)turnOver()},4000)}
+$('pic').onclick=()=>{const p=PH&&PH[picX];if(!turnOver()&&p)pic(p,true);turning()};
 // portraits blink, each in its own time, now and then twice running
 const due=new WeakMap(),wink=(e,twice)=>{e.classList.add('shut');setTimeout(()=>{e.classList.remove('shut');if(twice)setTimeout(wink,160,e)},130)};
 setInterval(()=>{if(calm.matches||document.hidden)return;const t=Date.now();for(const e of document.querySelectorAll('.ey')){const d=due.get(e);if(d>t)continue;if(d)wink(e,Math.random()<.15);due.set(e,t+(d?1800+Math.random()**2*7000:Math.random()*4000))}},100);
@@ -777,9 +780,13 @@ $('card').onclick=()=>{who=view==='living'?'living':'major';$('who').hidden=!sho
 $('cbox').addEventListener('close',()=>{try{if(history.state?.q?.c)history.back()}catch{}});
 const mark=()=>{for(const b of $('who').children)b.setAttribute('aria-pressed',b.dataset.w===who)};
 $('who').onclick=e=>{const b=e.target.closest('button');if(b){who=b.dataset.w;mark();paint(skin)}};$('cclose').onclick=()=>$('cbox').close();
-$('csave').onclick=async()=>{if(!made)return;const name=`my-philsurvey-${skin.toLowerCase()}.png`,file=new File([made],name,{type:'image/png'});
-  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(made);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
+// Android's share sheet has nowhere to save a picture, so Save downloads it there; an iPhone's sheet does ("Save Image")
+const cardFile=()=>new File([made],`my-philsurvey-${skin.toLowerCase()}.png`,{type:'image/png'}),apple=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const canShare=()=>{try{return matchMedia('(pointer:coarse)').matches&&!!navigator.canShare?.({files:[new File([''],'a.png',{type:'image/png'})]})}catch{return false}};
+$('cshare').hidden=!canShare()||apple;$('cshare').onclick=()=>{if(made)navigator.share({files:[cardFile()]}).catch(()=>{})};
+$('csave').onclick=async()=>{if(!made)return;const file=cardFile();
+  if(apple&&canShare()){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(made);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);$('csave').textContent='Check your downloads';setTimeout(()=>$('csave').textContent='Save this card',3000)};
 function end(){if(!PH){$('card').hidden=true;pic(null);$('h0').textContent='';$('h1').textContent=bad?'The philosophers didn’t load':'One moment…';$('h2').textContent=bad?'Your answers are saved. Reload the page to see your result.':'';for(const s of document.querySelectorAll('.cols,#more'))s.hidden=true;return}
   for(const s of document.querySelectorAll('.cols,#more'))s.hidden=false;res=score(PH,st.mode,st.ans,st.dbl);
   if(isPP(st.mode)&&view==='all')view='major';
