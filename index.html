@@ -147,6 +147,7 @@ details:not([open])>summary .ic .mv,details:not([open])>summary .ic .mv>*{animat
 </style>
 <section id="end" hidden><div class="in">
 <div class="hero"><p class="soft" id="h0">You're closest to</p><div id="pic" hidden></div><h1 id="h1" tabindex="-1" style="outline:none"></h1><p id="why" class="why" hidden></p><p id="h2" class="soft"></p><p id="crowd" hidden></p><button id="card" hidden>Make your card</button><dialog id="cbox" aria-label="Your results card"><img id="cimg" alt="Your results card"><div id="who" role="group" aria-label="Which philosophers the card shows" hidden><button data-w="major">Major figures</button><button data-w="living">Living</button></div><div id="skins" role="group" aria-label="Card style"></div><div class="row"><button id="cclose">Close</button><button id="cshare" hidden>Share</button><button id="csave">Save this card</button></div></dialog><div class="acts"><button id="other"></button><button id="again">Start again</button></div></div>
+<div class="more" id="tie" hidden></div>
 <div class="more" id="more"><p id="moret"></p><div class="mbs"><button id="moreb"></button></div></div>
 <div class="cols"><div>
 <section id="cmp" aria-label="Comparison" hidden><div class="head"><h2>Your answers compared</h2><button id="cmpx">Close</button></div><div id="cmpr"></div></section>
@@ -205,6 +206,8 @@ h1,h2{color:var(--ink)}
 #find{border:2.5px solid var(--edge);border-radius:14px;background:var(--bg)}
 #seg button{border:2.5px solid var(--edge);border-radius:14px;background:var(--t3)}#seg button[aria-pressed=true]{background:#ffd36b;border-color:var(--edge);color:#2b1040}
 a.tomap{border:2.5px solid var(--edge);border-radius:14px;background:#6fe0c3;color:#2b1040;box-shadow:0 3px 0 var(--edge);font-weight:800}a.tomap:hover{text-decoration:none;filter:brightness(1.07)}#seqlink{background:var(--t5);color:var(--ink)}
+.more#tie{flex-direction:column;align-items:stretch;gap:8px}#tie p{flex:none}#tie .q{margin-top:10px;font-weight:700}#tie .soft{font-size:14px;color:inherit;opacity:.8}
+.more#tie button{background:#fff;color:#2b0b3a;border-color:var(--edge);text-align:left;font-size:17px;font-weight:600}.more#tie button[aria-pressed=true]{background:var(--gold);font-weight:800}
 .more{background:#6b1f7c;color:#fff6e2;border:2.5px solid var(--edge);border-radius:22px}
 #cmp{border-radius:22px;background:var(--panel)}
 /* who's that dot */
@@ -748,8 +751,18 @@ const APART={fw:'12:.4 13:1 23:1',X:'12:1 13:.8 14:.7 15:.5 23:.5 24:.5 25:.5 34
   racec:'12:.5 13:1 23:.5',zom:'12:.5 13:1 23:.5',contra:'12:.4 13:1 23:.6',worlds:'12:.6 13:.8 23:1',comp:'12:.5 13:1 23:.5',
   metao:'12:.5 13:1 23:.5',sem:'12:.5 13:1 23:.5'};
 function apart(q,a,b){if(a===b)return 0;const m=APART[q[0]]?.match(new RegExp('(?:^| )'+Math.min(a,b)+Math.max(a,b)+':([0-9.]+)'));return m?+m[1]:q.length===4?1:.6}
+// a short extra round to tell the utilitarians apart. Each philosopher's answers are in the order of TIEQ (0: not known); they are Claude's reading, unchecked
+const TIEQ=[['u_pl','Are some pleasures better than others, or only bigger?','Some kinds are higher than others','Only how much there is counts','Pleasure isn’t the only thing that counts'],
+  ['u_most','Must you always do whatever brings about the most good?','Yes, anything less is wrong','No: more good is better, but there’s no line you must reach','Mostly, follow the rules that do the most good'],
+  ['u_sec','If most people would do more harm by knowing the true moral theory, should it be kept from them?','Yes, perhaps it should','No, morality has to be something everyone can know']];
+const TIE={'Bentham':[2,1,2],'J. S. Mill':[1,0,2],'Sidgwick':[2,1,1],'Peter Singer':[2,1,1],'James Mill':[0,0,2],'Alastair Norcross':[2,2,0],'Torbjörn Tännsjö':[2,1,0],
+  'John Broome':[3,0,0],'Nick Bostrom':[3,0,0],'Robert Goodin':[3,3,2],'Julian Savulescu':[3,0,0],'Julia Driver':[3,0,0]};
+function tieOrder(l,ans){ // the answers above reorder these people among the places they already hold; nobody else moves
+  if(!TIEQ.some(q=>ans[q[0]]>0))return l;const at=[],m=[];l.forEach((r,i)=>{if(TIE[r.p.n]){at.push(i);m.push(r)}});const places=m.map(r=>r.s);
+  m.map(r=>[r.s+.04*TIEQ.reduce((t,q,j)=>{const u=ans[q[0]],v=TIE[r.p.n][j];return t+(u>0&&v?(u===v?1:-1):0)},0),r]).sort((a,b)=>b[0]-a[0]).forEach(([,r],i)=>l[at[i]]={...r,s:places[i]});return l}
 function score(PH,mode,ans,dbl){const pool=poolOf(PH,mode),B=base(pool,mode);
-  return pool.map(p=>{let s=0,w=0,yes=0,of=0,far=0;for(let j=0;j<mode;j++){const u=as(QS[j][0],ans[QS[j][0]]),v=p.v[j];if(!(u>0)||!v)continue;const k=WT[v.c]*(dbl[QS[j][0]]?2:1),g=v.o.includes(u)?1/v.o.length:0;s+=k*(g-B[j][u]);const d=o=>apart(QS[j],u,o);far+=k*(v.o.reduce((t,o)=>t+d(o),0)/v.o.length-B[j].reduce((t,z,o)=>t+(o?z*d(o):0),0));w+=k;of++;if(g)yes++}return{p,s:s/(w+SHRINK)+(p.k||0)*.001,far:far/(w+SHRINK),yes,of}}).sort((a,b)=>b.s-a.s||a.p.x-b.p.x)}
+  const ranked=pool.map(p=>{let s=0,w=0,yes=0,of=0,far=0;for(let j=0;j<mode;j++){const u=as(QS[j][0],ans[QS[j][0]]),v=p.v[j];if(!(u>0)||!v)continue;const k=WT[v.c]*(dbl[QS[j][0]]?2:1),g=v.o.includes(u)?1/v.o.length:0;s+=k*(g-B[j][u]);const d=o=>apart(QS[j],u,o);far+=k*(v.o.reduce((t,o)=>t+d(o),0)/v.o.length-B[j].reduce((t,z,o)=>t+(o?z*d(o):0),0));w+=k;of++;if(g)yes++}return{p,s:s/(w+SHRINK)+(p.k||0)*.001,far:far/(w+SHRINK),yes,of}}).sort((a,b)=>b.s-a.s||a.p.x-b.p.x);
+  return mode===40||mode===100?ranked:tieOrder(ranked,ans)}
 function traditions(res){ // which schools your closest philosophers belong to, allowing for the size of each school
   const n=TOPN,c={},all={};res.filter(r=>!r.p.u).forEach((r,x)=>{for(const t of[r.p.t,...(r.p.b||[])]){all[t]=(all[t]||0)+1;if(x<n){c[t]??={k:0,w:0};c[t].k++;c[t].w+=(n-x)/n}}});
   return Object.entries(c).filter(([t])=>all[t]>3).map(([t,o])=>({t:+t,k:o.k,of:all[t],s:o.w/Math.pow(all[t]+PAD,POW)})).sort((a,b)=>b.s-a.s)}
@@ -999,6 +1012,7 @@ $('who').onclick=e=>{const b=e.target.closest('button');if(b){who=b.dataset.w;ma
 const cardFile=()=>new File([made],`my-philsurvey-${skin.toLowerCase()}.png`,{type:'image/png'}),apple=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const canShare=()=>{try{return matchMedia('(pointer:coarse)').matches&&!!navigator.canShare?.({files:[new File([''],'a.png',{type:'image/png'})]})}catch{return false}};
 $('cshare').hidden=!canShare()||apple;$('cshare').onclick=()=>{if(made)navigator.share({files:[cardFile()]}).catch(()=>{})};
+$('tie').onclick=e=>{const x=e.target.closest('button');if(!x)return;st.ans[x.dataset.k]=+x.dataset.o;save();end();recalc()};
 $('csave').onclick=async()=>{if(!made)return;const file=cardFile();
   if(apple&&canShare()){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
   const a=document.createElement('a');a.href=URL.createObjectURL(made);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);$('csave').textContent='Check your downloads';setTimeout(()=>$('csave').textContent='Save this card',3000)};
@@ -1010,8 +1024,11 @@ function end(){if(!PH){$('card').hidden=true;pic(null);$('h0').textContent='';$(
   let same=0,out=0;if(sv)for(const q of QS.slice(0,st.mode)){const u=st.ans[q[0]],r=PPX[q[0]];if(!(u>0)||r[2].length<2)continue;out++;if(r[2][u-1][0]===Math.max(...r[2].map(o=>o[0])))same++}
   $('crowd').hidden=!out;$('crowd').textContent=out?`Compared with the philosophers surveyed: you chose their most common answer on ${same} of ${out} questions.`:'';
   const l=list(),n=Object.values(st.ans).filter(Boolean).length,b=l[0],T=traditions(res);
+  // offered when your nearest major or living figure is in the group, or two of the nearest five are
+  const close=!sv&&(TIEQ.some(q=>st.ans[q[0]]>0)||(a=>!!TIE[a[0]?.p.n]||a.filter(r=>TIE[r.p.n]).length>=2)(res.filter(r=>r.p.g===1||r.p.l).slice(0,5)));$('tie').hidden=!close;
+  if(close)$('tie').innerHTML='<p><b>Which utilitarian?</b> You’re close to several. Three more questions help tell them apart.</p>'+TIEQ.map(([k,q,...o])=>`<p class="q">${q}</p>`+o.map((t,i)=>`<button data-k="${k}" data-o="${i+1}" aria-pressed="${st.ans[k]===i+1}">${t}</button>`).join('')).join('')+'<p class="soft">The philosophers’ answers to these are Claude’s reading of them, not checked.</p>';
   if(!b||n<5){pic(null);$('h0').textContent='';$('h1').textContent=n<5?'Not enough answers yet':'No close match';$('h2').textContent=n<5?'Answer at least five questions to get a match.':'Nobody in this group agrees with you on at least half of the questions you can be compared on.'}
-  else{won();const c=l.slice(1,4).filter(r=>b.s-r.s<.05).map(r=>nm(r.p));$('h0').textContent={major:'Of the major figures, you’re closest to',all:'Of everyone, you’re closest to',living:'Of living philosophers, you’re closest to'}[view]||`In ${TR[+view.slice(1)]}, you’re closest to`;$('h1').textContent=nm(b.p);pic(b.p);$('h2').textContent=`You agree on ${b.yes} of the ${b.of} questions we can compare.`+(c.length?` It’s nearly a tie with ${c.length>1?c.slice(0,-1).join(', ')+' and '+c.at(-1):c[0]}.`:'')+(b.p.u?' Their answers are mostly Claude’s guesses.':'')}
+  else{won();const done3=TIE[b.p.n]&&TIEQ.every(q=>st.ans[q[0]]>0),c=l.slice(1,4).filter(r=>b.s-r.s<.05&&!(done3&&TIE[r.p.n])).map(r=>nm(r.p));$('h0').textContent={major:'Of the major figures, you’re closest to',all:'Of everyone, you’re closest to',living:'Of living philosophers, you’re closest to'}[view]||`In ${TR[+view.slice(1)]}, you’re closest to`;$('h1').textContent=nm(b.p);pic(b.p);$('h2').textContent=`You agree on ${b.yes} of the ${b.of} questions we can compare.`+(c.length?` It’s nearly a tie with ${c.length>1?c.slice(0,-1).join(', ')+' and '+c.at(-1):c[0]}.`:'')+(b.p.u?' Their answers are mostly Claude’s guesses.':'')}
   const top=b&&n>=5;$('card').hidden=!top;if(top)shot={l:l.slice(0,5),T,sv,label:$('h0').textContent.replace('you’re','I’m')};const near10=top?l.slice(0,10).map(r=>onMap(r.p)).filter(Boolean):[],one=top&&onMap(b.p);if(one)$('h1').innerHTML=`<a href="${MAP}#who=${encodeURIComponent(one)}" target="_blank" rel="noopener">${esc(nm(b.p))}</a>`;$('mymap').hidden=!near10.length;if(near10.length)$('mymap').href=MAP+'#matches='+near10.map(encodeURIComponent).join('|');
   const hi=T[0]?.s||1;$('tb').innerHTML=T.slice(0,8).map(t=>`<button data-t="${t.t}" aria-pressed="${view==='t'+t.t}" style="--c:${COL[t.t]}"><span>${esc(TR[t.t])}</span><i style="width:${(100*t.s/hi).toFixed(1)}%"></i><em>${t.k}</em></button>`).join('');$('hint').textContent=view==='living'?'Living philosophers’ answers are highly uncertain. Many are Claude’s guesses, marked “mostly guesses”, so treat these matches as very rough. For a more accurate list, answer more questions.':'Tap a name to see where you agree and differ. Rarer answers count for more, so the order isn’t just the number of agreements.';
   const every=comparable().filter(r=>fits(r.p));const enough=Math.min(8,Math.ceil(n/3));$('far').innerHTML=every.filter(r=>!r.p.u&&r.of>=enough).sort((a,b)=>b.far-a.far||a.s-b.s).slice(0,3).map((r,i)=>row(r,every.length-i,1)).join('');
