@@ -34,7 +34,7 @@ Before changing anything, run `python3 mkjs.py` and then `python3 cmp.py`. It mu
 3. **New hair, hats, beards or clothes** are lines like `if(hair==='boole')s+=P("M…",hc)`. The face is a 400 × 400 drawing with the eyes near y=170 and the chin near y=283. Add hair above `if(hair==='thinslick')`, clothes above `if(wear==='rousseau')`, beards above `if(beard==='brush')` and hats above `if(hat==='panama')`.
 4. **Look at it** with `mkjs.py` and then `sheet.py`, and fix what's off.
 
-Options: `bg`, `skin` (l m t d n k e f, light to dark, not in strict order), `hair`/`hc`, `beard`/`bc`, `hat`/`hatc`, `wear`/`wc`, `shirt`, `cravat`, `tiep` (stripe, dots, leaf, open, bow), `tex` (tweed), `specs` (round, rect, oval, thin) with `wire` and `frame`, `o1` (rimless, pince, aviator, oversize, brow, low), `eyes`, `look`, `brow`, `thick`, `lids`, `aged` (1 or 2), `rosy`, `stick` (big ears), `long`, `wide`, `square`, `fem`, `mouth` (flat, smile, thin, wry, stern, pout, teeth, full), `smoke`, `extra`, `halo`, `hl` (a colour for the lines on dark hair, for the `quiff`, `colling`, `comte`, `bradh` and `cooperh` hair).
+Options: `bg`, `skin` (l m t d n k e f, light to dark, not in strict order), `hair`/`hc`, `beard`/`bc`, `hat`/`hatc`, `wear`/`wc`, `shirt`, `cravat`, `tiep` (stripe, dots, leaf, open, bow), `tex` (tweed), `specs` (round, rect, oval, thin) with `wire` and `frame`, `o1` (rimless, pince, aviator, oversize, brow, low), `eyes`, `look`, `brow`, `thick`, `lids`, `aged` (1 or 2), `rosy`, `stick` (big ears), `long`, `wide`, `square`, `fem`, `mouth` (flat, smile, thin, wry, stern, pout, teeth, full), `smoke`, `extra`, `halo`, `hl` (a colour for the lines on dark hair, for the `quiff`, `colling`, `comte`, `bradh`, `cooperh`, `chis`, `kelsen` and `hayek` hair).
 
 Traps: `two()` draws a shape and its mirror image, so give it absolute coordinates only. Lower-case path letters leave stray lines. `shade(dark colour, more than 1.3)` comes out nearly white, so use a plain colour instead.
 
@@ -56,4 +56,4 @@ If the live page stays on an old version after a merge, push an empty commit.
 - **Suhrawardī** is invented, because Wikipedia has no portrait of him.
 - **al-Kindī and Democritus:** the pictures they were drawn from may not be of them.
 - **Mary Astell** still has her first drawing. Wikipedia's picture for her is an engraving from another book, not a portrait of her.
-- About 210 major figures still have their first drawing. They're in `still-to-redraw.txt`. Many ancient and medieval ones have no real portrait.
+- About 190 major figures still have their first drawing. They're in `still-to-redraw.txt`. Many ancient and medieval ones have no real portrait.
