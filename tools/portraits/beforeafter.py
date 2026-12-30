@@ -15,7 +15,7 @@ import sys
 TITLE=sys.argv[1];ch=sys.argv[2].split("|")
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page();g.set_content('<body>');first={}
-    C=['cdbc502','0876a96','1bd7329','7cf4eec','effae2a','409ee62','e71237e']
+    C=['cdbc502','0876a96','1bd7329','7cf4eec','effae2a','409ee62','e71237e','bd115e8']
     names=list(full);born={}
     for c in C+['NEW']:
         g=b.new_page();g.set_content('<body>');g.add_script_tag(content=js(c))
