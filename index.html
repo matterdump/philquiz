@@ -147,7 +147,7 @@ details:not([open])>summary .ic .mv,details:not([open])>summary .ic .mv>*{animat
 #cmp{border:2px solid var(--ink);border-radius:10px;padding:14px 16px 0;margin-bottom:30px;scroll-margin-top:12px}#cmp .head{margin:0 0 4px;align-items:center;flex-wrap:nowrap}#cmp h2{font-size:22px}#cmpx{flex:none}#cmp details.p{border-top:0}
 </style>
 <section id="end" hidden><div class="in">
-<div class="hero"><p class="soft" id="h0">You're closest to</p><div id="pic" hidden></div><h1 id="h1" tabindex="-1" style="outline:none"></h1><p id="why" class="why" hidden></p><p id="h2" class="soft"></p><p id="crowd" hidden></p><button id="card" hidden>Make your card</button><dialog id="cbox" aria-label="Your results card"><img id="cimg" alt="Your results card"><div id="who" role="group" aria-label="Which philosophers the card shows" hidden><button data-w="major">Major figures</button><button data-w="living">Living</button></div><div id="skins" role="group" aria-label="Card style"></div><div class="row"><button id="cclose">Close</button><button id="cshare" hidden>Share</button><button id="csave">Save this card</button></div></dialog><div class="acts"><button id="other"></button><button id="again">Start again</button></div></div>
+<div class="hero"><p class="soft" id="h0">You're closest to</p><div id="pic" hidden></div><h1 id="h1" tabindex="-1" style="outline:none"></h1><p id="why" class="why" hidden></p><p id="h2" class="soft"></p><p id="crowd" hidden></p><button id="card" hidden>Make your card</button><dialog id="cbox" aria-label="Your results card"><img id="cimg" alt="Your results card"><div id="who" role="group" aria-label="Which philosophers the card shows" hidden><button data-w="major">Major figures</button><button data-w="living">Living</button><button data-w="all">Everyone</button></div><div id="skins" role="group" aria-label="Card style"></div><div class="row"><button id="cclose">Close</button><button id="cshare" hidden>Share</button><button id="csave">Save this card</button></div></dialog><div class="acts"><button id="other"></button><button id="again">Start again</button></div></div>
 <div class="more" id="more"><p id="moret"></p><div class="mbs"><button id="moreb"></button></div></div>
 <div class="cols"><div>
 <section id="cmp" aria-label="Comparison" hidden><div class="head"><h2>Your answers compared</h2><button id="cmpx">Close</button></div><div id="cmpr"></div></section>
@@ -1151,16 +1151,16 @@ async function card(S){const F='"Alegreya Sans",Optima,Candara,sans-serif';try{a
 // the survey's question names that are too long to sit beside the heading
 const TOPIC={eat:'Eating animals',ans:'Analytic/synthetic',hard:'Hard problem',grnd:'Intentionality',args:'Theist arguments',fine:'Fine-tuning',psr:'Sufficient reason',hge:'Gene engineering',polm:'Political method',hist:'History of philosophy',found:'Foundations of maths',skep:'Skepticism'};
 function hottest(){let best=null;for(const q of QS.slice(0,st.mode)){const u=st.ans[q[0]],r=PPX[q[0]],o=u>0&&r&&r[2][u-1];if(o&&(!best||o[0]<best.pct))best={pct:o[0],topic:TOPIC[q[0]]||r[1].split(/[:(?]/)[0].trim(),said:o[1]}}return best}
-// the survey quiz's card comes in two versions; the other quiz's follows the list you're looking at
+// the survey quiz's card comes in three versions; the other quiz's follows the list you're looking at
 let who='major';
-function pickShot(){if(!shot.sv)return shot;const r=comparable().filter(r=>r.yes*2>=r.of&&(who==='living'?r.p.l:r.p.g===1));
-  return{sv:true,l:r.slice(0,5),T:traditions(res.filter(r=>who==='living'?r.p.l:r.p.g===1)),label:who==='living'?'Of living philosophers, I’m closest to':'Of the major figures, I’m closest to'}}
+function pickShot(){if(!shot.sv)return shot;const inn=p=>who==='all'||(who==='living'?p.l:p.g===1),r=shownAll().filter(r=>inn(r.p));
+  return{sv:true,l:r.slice(0,5),T:traditions(res.filter(r=>inn(r.p))),label:{living:'Of living philosophers, I’m closest to',all:'Of everyone, I’m closest to'}[who]||'Of the major figures, I’m closest to'}}
 // drawn as soon as a colour is picked, so that Save can hand it to the share sheet at once
 async function paint(name){skin=name;made=null;const me=++turn;$('csave').disabled=true;for(const b of $('skins').children)b.setAttribute('aria-pressed',b.textContent===name);
   const c=await card(SKINS[name]),blob=await new Promise(r=>c.toBlob(r,'image/png'));if(me!==turn)return false;const old=$('cimg').src;made=blob;$('cimg').src=URL.createObjectURL(blob);URL.revokeObjectURL(old);await $('cimg').decode().catch(()=>{});if(me!==turn)return false;$('csave').disabled=false;return true}
 $('skins').innerHTML=Object.entries(SKINS).map(([k,S])=>`<button style="background:${S.b};color:${S.t};--a:${S.a}">${k}</button>`).join('');
 $('skins').onclick=e=>{const b=e.target.closest('button');if(b)paint(b.textContent)};
-$('card').onclick=()=>{who=view==='living'?'living':'major';$('who').hidden=!shot.sv;mark();
+$('card').onclick=()=>{who=view==='living'||view==='all'?view:'major';$('who').hidden=!shot.sv;mark();
   // the box opens once the new card is drawn, so the last one is never seen in it
   paint(skin).then(ok=>{if(ok&&st.v==='end'&&!$('cbox').open){$('cbox').showModal();step({c:true})}})};
 $('cbox').addEventListener('close',()=>{try{if(history.state?.q?.c)history.back()}catch{}});
@@ -1177,8 +1177,7 @@ $('csave').onclick=async()=>{if(!made)return;const file=cardFile();
 const fit=()=>{const c=$('card');if(st.v==='end'&&!c.hidden)$('sky').style.setProperty('--need',Math.ceil(c.getBoundingClientRect().bottom-$('sky').getBoundingClientRect().bottom+14)+'px')};new ResizeObserver(fit).observe(document.querySelector('.hero'));
 function end(){if(!PH){$('card').hidden=true;pic(null);$('h0').textContent='';$('h1').textContent=bad?'The philosophers didn’t load':'One moment…';$('h2').textContent=bad?'Your answers are saved. Reload the page to see your result.':'';for(const s of document.querySelectorAll('.cols,#more'))s.hidden=true;return}
   for(const s of document.querySelectorAll('.cols,#more'))s.hidden=false;res=score(PH,st.mode,st.ans,st.dbl);
-  if(isPP(st.mode)&&view==='all')view='major';
-  $('seg').innerHTML=[['major','Major figures'],['living','Living'],...(isPP(st.mode)?[]:[['all','Everyone']]),...(view[0]==='t'?[[view,TR[+view.slice(1)]]]:[])].map(([k,t])=>`<button data-v="${k}" aria-pressed="${view===k}">${t}</button>`).join('');
+  $('seg').innerHTML=[['major','Major figures'],['living','Living'],['all','Everyone'],...(view[0]==='t'?[[view,TR[+view.slice(1)]]]:[])].map(([k,t])=>`<button data-v="${k}" aria-pressed="${view===k}">${t}</button>`).join('');
   const sv=isPP(st.mode);$('other').textContent=sv?'Try “Which philosopher are you?”':'Try the PhilPapers Survey quiz';
   let same=0,out=0;if(sv)for(const q of QS.slice(0,st.mode)){const u=st.ans[q[0]],r=PPX[q[0]];if(!(u>0)||r[2].length<2)continue;out++;if(r[2][u-1][0]===Math.max(...r[2].map(o=>o[0])))same++}
   $('crowd').hidden=!out;$('crowd').textContent=out?`Compared with the philosophers surveyed: you chose their most common answer on ${same} of ${out} questions.`:'';
