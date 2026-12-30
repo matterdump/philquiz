@@ -204,7 +204,7 @@ a.tomap{border:2.5px solid var(--edge);border-radius:14px;background:#6fe0c3;col
 #tip>a.tomap,#tip>button{grid-column:1/-1;text-align:center;margin-top:4px}#tip a.tomap{margin-top:4px}#tip>button{background:var(--ink);color:var(--bg);border-color:var(--edge)}
 </style>
 </main>
-<script src="art.js?v=1"></script>
+<!-- answer animations are switched off for now: to bring them back, restore <script src="art.js?v=1"></script> here -->
 <script>
 {
 // Portraits of the major figures, flat colour, drawn from a short description of each. Faces of people nobody
@@ -530,6 +530,8 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const BASIS={a:'their school’s usual view',b:'inferred',c:'stated in their work',d:'their own public answer'};
 /*CORE*/
 const TOPN=40,PAD=4,POW=.7;
+// in the first quiz, eating animals "only if it causes little suffering" counts as veganism
+const as=(k,u)=>k==='eat'&&u===4?3:u;
 const WT={a:.45,b:.8,c:1,d:1},SHRINK=8,MINW=3,baseOf={};
 function parse(rows){return rows.map((r,x)=>({...r,x,v:r.a.split(' ').map(s=>s==='-'?null:{o:[...s.slice(0,-1)].map(Number),c:s.slice(-1)})}))}
 const heft=(p,mode)=>{let w=0;for(let j=0;j<mode;j++)if(p.v[j])w+=WT[p.v[j].c];return w},poolIn={};
@@ -538,7 +540,7 @@ function base(pool,mode){ // how common each answer is, so that a rare shared vi
   if(baseOf[mode])return baseOf[mode];
   return baseOf[mode]=QS.slice(0,mode).map((q,j)=>{const b=Array(q.length-1).fill(2);b[0]=0;for(const p of pool){const v=p.v[j];if(v)for(const o of v.o)b[o]+=WT[v.c]/v.o.length}const t=b.reduce((a,c)=>a+c,0);return b.map(z=>z/t)})}
 function score(PH,mode,ans,dbl){const pool=poolOf(PH,mode),B=base(pool,mode);
-  return pool.map(p=>{let s=0,w=0,yes=0,of=0;for(let j=0;j<mode;j++){const u=ans[QS[j][0]],v=p.v[j];if(!(u>0)||!v)continue;const k=WT[v.c]*(dbl[QS[j][0]]?2:1),g=v.o.includes(u)?1/v.o.length:0;s+=k*(g-B[j][u]);w+=k;of++;if(g)yes++}return{p,s:s/(w+SHRINK)+(p.k||0)*.001,yes,of}}).sort((a,b)=>b.s-a.s||a.p.x-b.p.x)}
+  return pool.map(p=>{let s=0,w=0,yes=0,of=0;for(let j=0;j<mode;j++){const u=as(QS[j][0],ans[QS[j][0]]),v=p.v[j];if(!(u>0)||!v)continue;const k=WT[v.c]*(dbl[QS[j][0]]?2:1),g=v.o.includes(u)?1/v.o.length:0;s+=k*(g-B[j][u]);w+=k;of++;if(g)yes++}return{p,s:s/(w+SHRINK)+(p.k||0)*.001,yes,of}}).sort((a,b)=>b.s-a.s||a.p.x-b.p.x)}
 function traditions(res){ // which schools your closest philosophers belong to, allowing for the size of each school
   const n=TOPN,c={},all={};res.forEach((r,x)=>{for(const t of[r.p.t,...(r.p.b||[])]){all[t]=(all[t]||0)+1;if(x<n){c[t]??={k:0,w:0};c[t].k++;c[t].w+=(n-x)/n}}});
   return Object.entries(c).filter(([t])=>all[t]>3).map(([t,o])=>({t:+t,k:o.k,of:all[t],s:o.w/Math.pow(all[t]+PAD,POW)})).sort((a,b)=>b.s-a.s)}
@@ -623,6 +625,7 @@ const PP={"fw":[1758,"Free will: compatibilism, libertarianism, or no free will?
 // shown once you've chosen, so the numbers don't steer the choice
 function survey(){const r=PPX[QS[st.i][0]],box=$('pp'),B=[...document.querySelectorAll('#ops button')],on=!!r&&choice!==null;box.hidden=!on;if(!on)return;
   r[2].forEach(([p,name],i)=>{const b=B[i];if(!b||b.classList.contains('pp'))return;b.classList.add('pp');b.style.setProperty('--p',p+'%');b.innerHTML=`<span>${b.innerHTML}<small>${esc(name)}</small></span><em>${p}%</em>`});
+  if(QS[st.i][0]==='eat'&&!isPP(st.mode)&&!B[3].classList.contains('pp')){const b=B[3],p=r[2][2][0];b.classList.add('pp');b.style.setProperty('--p',p+'%');b.innerHTML=`<span>${b.innerHTML}<small>counted as veganism</small></span><em>${p}%</em>`}
   const o=isPP(st.mode)?OTHER[QS[st.i][0]]:undefined,n=B[B.length-1];if(o!==undefined&&!n.classList.contains('pp')){n.classList.add('pp');n.style.setProperty('--p',o+'%');n.innerHTML=`<span>${n.innerHTML}<small>“other”: undecided, unclear, another view…</small></span><em>${o}%</em>`}
   box.innerHTML=`<a href="https://survey2020.philpeople.org/survey/results/all" target="_blank" rel="noopener">PhilPapers Survey of 2020</a>, ${r[0].toLocaleString('en')} philosophers. It asked: “${esc(r[1])}”${r[2].reduce((a,o)=>a+o[0],0)>103?' Some chose more than one answer.':''}`}
 let choice=null;
@@ -639,7 +642,7 @@ const MAP='https://matterdump.github.io/philosomap/',ALIAS={"Paul Grice": "Grice
 const onMap=p=>OFF.has(p.n)?null:ALIAS[p.n]||p.n;
 const mapLink=(p,cls)=>onMap(p)?`<a class="${cls||'tomap'}" href="${MAP}#who=${encodeURIComponent(onMap(p))}" target="_blank" rel="noopener">See their profile on the Philosomap</a>`:'';
 function row(r,rank,max){const p=r.p;return`<details class="p" data-x="${p.x}" style="--c:${COL[p.t]}"><summary><span class="r">${rank}</span><b>${icon(p)}${esc(p.n)}</b><span class="ag">${r.yes} of ${r.of}</span><span class="tr">${esc(TR[p.t])}${p.l?', living':''}</span><span class="mb"><i style="width:${Math.max(2,Math.min(100,r.s/max*100)).toFixed(1)}%"></i></span></summary><div class="d"></div></details>`}
-function detail(p){const yes=[],no=[];QS.slice(0,st.mode).forEach((q,j)=>{const u=st.ans[q[0]],v=p.v[j];if(!(u>0)||!v)return;const them=v.o.map(o=>q[o+1]).join(' / also: ');if(v.o.includes(u))yes.push([WT[v.c],`<li><span>${esc(q[1])}</span>${esc(them)} <em>(${BASIS[v.c]})</em></li>`]);else no.push([WT[v.c],`<li><span>${esc(q[1])}</span><b style="font-size:inherit">Them:</b> ${esc(them)} <em>(${BASIS[v.c]})</em><br><b style="font-size:inherit">You:</b> ${esc(q[u+1])}</li>`])});const s=a=>a.sort((x,y)=>y[0]-x[0]).map(x=>x[1]).join('');const T=[p.t,...(p.b||[])].map(t=>TR[t]);return`${mapLink(p)?`<p>${mapLink(p)}</p>`:''}${p.i?`<p>${esc(p.i[3])}</p>`:''}${T.length>1?`<p style="font-size:16px"><b style="font-size:inherit">Traditions:</b> ${esc(T.join(', '))}</p>`:''}${yes.length?`<div><h3>You agree</h3><ul>${s(yes)}</ul></div>`:''}${no.length?`<div><h3>You differ</h3><ul>${s(no)}</ul></div>`:''}${p.p?`<p><a href="https://philpapers.org/profile/${encodeURIComponent(p.p)}/myview.html">Their answers on PhilPapers</a></p>`:''}`}
+function detail(p){const yes=[],no=[];QS.slice(0,st.mode).forEach((q,j)=>{const u=st.ans[q[0]],v=p.v[j];if(!(u>0)||!v)return;const them=v.o.map(o=>q[o+1]).join(' / also: ');if(v.o.includes(as(q[0],u)))yes.push([WT[v.c],`<li><span>${esc(q[1])}</span>${esc(them)} <em>(${BASIS[v.c]})</em></li>`]);else no.push([WT[v.c],`<li><span>${esc(q[1])}</span><b style="font-size:inherit">Them:</b> ${esc(them)} <em>(${BASIS[v.c]})</em><br><b style="font-size:inherit">You:</b> ${esc(q[u+1])}</li>`])});const s=a=>a.sort((x,y)=>y[0]-x[0]).map(x=>x[1]).join('');const T=[p.t,...(p.b||[])].map(t=>TR[t]);return`${mapLink(p)?`<p>${mapLink(p)}</p>`:''}${p.i?`<p>${esc(p.i[3])}</p>`:''}${T.length>1?`<p style="font-size:16px"><b style="font-size:inherit">Traditions:</b> ${esc(T.join(', '))}</p>`:''}${yes.length?`<div><h3>You agree</h3><ul>${s(yes)}</ul></div>`:''}${no.length?`<div><h3>You differ</h3><ul>${s(no)}</ul></div>`:''}${p.p?`<p><a href="https://philpapers.org/profile/${encodeURIComponent(p.p)}/myview.html">Their answers on PhilPapers</a></p>`:''}`}
 function list(){const f=$('find').value.trim().toLowerCase(),l=shown(),B=f?comparable():l,max=Math.max(.01,l[0]?.s||0),flat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),R=f?shownAll():l,L=B.map(r=>[r,R.indexOf(r)+1||'–']);const s=f?L.filter(([r])=>flat(r.p.n).includes(flat(f))).sort((a,b)=>(flat(b[0].p.n)===flat(f))-(flat(a[0].p.n)===flat(f))).slice(0,10):L.slice(0,10);$('list').innerHTML=s.map(([r,n])=>row(r,n,max)).join('')||`<p class="soft" style="padding:10px 0">${f?'Nobody by that name is in this version of the quiz.':'Answer a few more questions to see matches here.'}</p>`;return l}
 // the icon that stands for a philosopher's thought: [emoji, movement, extras beside it, why]
 let picX=null;
