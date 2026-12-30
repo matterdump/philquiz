@@ -1,0 +1,4 @@
+# Hits from scan-sensitive.sh that are fine to publish, as file:text.
+# The credit line, written by the author on purpose:
+README.md:Brendan
+tools/portraits/fonts/OFL.txt:the user

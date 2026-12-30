@@ -1,0 +1,6 @@
+# made by the portrait tools; never commit them
+tools/portraits/faces.js
+tools/portraits/*.png
+tools/portraits/*.pdf
+tools/portraits/smp/
+__pycache__/
