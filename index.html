@@ -39,6 +39,9 @@ body.start #sky{height:clamp(240px,44vh,460px)}body.end #sky{height:clamp(280px,
 <div id="sky"><button id="theme" type="button"></button><canvas id="cv" role="img" aria-label="Philosophers shown as dots around you. Closer dots agree with you more."></canvas><p id="cap">Closer means you agree. Tap a dot to see who.</p><div id="tip" role="status" hidden></div></div>
 <style>
 #start .in{display:grid;gap:14px;text-align:center;justify-items:center}#start p{max-width:56ch}#start #intro{max-width:none;text-wrap:balance}#sample{margin:6px 0 0;display:grid;gap:6px;justify-items:center;perspective:900px}#sample button{padding:0;border:0;background:none;border-radius:16px;width:min(250px,70vw)}#sample img{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:16px;box-shadow:0 8px 26px #0006;transition:transform .32s ease-in}#sample figcaption{font-size:14px;color:var(--soft)}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,330px));grid-auto-rows:1fr;gap:10px;justify-content:center;width:100%}.two button{padding:12px 16px;line-height:1.25}.two .st{display:block;font-weight:800;margin-top:4px}.two b{display:block;font-size:20px;font-weight:800}.two span{font-size:15px;font-weight:500}
+/* on a wide screen the sample card has the right side of the page, top to bottom, and the dots and the start page share the left */
+@media(min-width:900px){body.start{--card:min(calc((100vh - 200px)*.5625),34vw)}body.start main{position:relative;box-sizing:border-box;min-height:100vh;padding-right:calc(var(--card) + 40px)}
+#sample{position:absolute;top:0;bottom:0;right:0;width:calc(var(--card) + 40px);margin:0;box-sizing:border-box;align-content:center;border-left:3px solid var(--edge)}#sample button{width:var(--card)}}
 </style>
 <section id="start"><div class="in">
 <h1>Which philosopher are you?</h1>
