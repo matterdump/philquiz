@@ -56,4 +56,4 @@ If the live page stays on an old version after a merge, push an empty commit.
 - **Suhrawardī** is invented, because Wikipedia has no portrait of him.
 - **al-Kindī and Democritus:** the pictures they were drawn from may not be of them.
 - **Mary Astell** still has her first drawing. Wikipedia's picture for her is an engraving from another book, not a portrait of her.
-- About 170 major figures still have their first drawing. They're in `still-to-redraw.txt`. Many ancient and medieval ones have no real portrait.
+- About 150 major figures still have their first drawing. They're in `still-to-redraw.txt`. Many ancient and medieval ones have no real portrait.

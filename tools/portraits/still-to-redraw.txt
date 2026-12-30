@@ -1,6 +1,5 @@
-171 major figures not yet redrawn from a picture (many ancient and medieval ones have no real portrait):
+151 major figures not yet redrawn from a picture (many ancient and medieval ones have no real portrait):
 
-Wang Yangming
 Mozi
 Xunzi
 Han Fei
@@ -9,21 +8,14 @@ Wang Bi
 Zhang Zai
 Cheng Yi
 Lu Jiuyuan
-Wang Fuzhi
-T’oegye
-Ogyū Sorai
 Shang Yang
-Li Zhi
 Shao Yong
-Kang Youwei
 Gongsun Long
 Wang Chong
 Guo Xiang
 Zhou Dunyi
-Huang Zongxi
 Cheng Hao
 Yulgok
-Itō Jinsai
 Zhiyi
 Xuanzang
 Fazang
@@ -44,7 +36,6 @@ Buddhaghosa
 Jizang
 Zongmi
 Longchenpa
-Hakuin Ekaku
 Bhāviveka
 Chinul
 Śāntarakṣita
@@ -135,24 +126,14 @@ Meister Eckhart
 John Buridan
 Christine de Pizan
 Nicholas of Cusa
-Francisco Suárez
 Luis de Molina
 Peter Lombard
 Henry of Ghent
 Robert Grosseteste
 Ramon Llull
 Marsilius of Padua
-Francisco de Vitoria
 Marsilio Ficino
-Pierre Gassendi
-Nicolas Malebranche
-Pierre Bayle
-Étienne Bonnot de Condillac
-Julien Offray de La Mettrie
-Jean Bodin
-Antoine Arnauld
 Hans Blumenberg
-Christian Wolff
 Alexander Baumgarten
 Samuel Pufendorf
 T. M. Scanlon
@@ -169,5 +150,4 @@ Sylvia Wynter
 Kwame Gyekye
 Alexis Kagame
 Henry Odera Oruka
-Bartolomé de las Casas
 Nezahualcóyotl
