@@ -87,8 +87,8 @@ summary:hover b{text-decoration:underline;text-underline-offset:3px}
 summary.big{cursor:pointer;font-size:20px;font-weight:800;min-height:44px;display:flex;align-items:center;gap:8px}summary.big::before{content:"+";width:1em}details[open]>summary.big::before{content:"–"}
 .more{background:var(--night);color:#e8eaf0;border-radius:10px;padding:20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.more p{flex:1 1 280px}.more button{background:var(--gold);color:#17191f;border-color:var(--gold);font-weight:800}
 #about{display:grid;gap:10px;max-width:72ch;font-size:16px}
-#seg{width:100%;gap:8px;border:0;border-radius:0;overflow:visible;margin-top:6px}
-#seg button{flex:1 1 0;min-width:104px;min-height:56px;padding:8px 10px;font-size:19px;font-weight:700;line-height:1.2;border:2px solid var(--ink);border-radius:10px}
+#seg{width:100%;max-width:560px;gap:8px;border:0;border-radius:0;overflow:visible;margin-top:12px}#seg:empty{display:none}
+#seg button{flex:1 1 0;min-width:96px;min-height:54px;padding:6px 6px;font-size:clamp(16px,4.6vw,19px);font-weight:700;line-height:1.2;border:2px solid var(--ink);border-radius:10px}
 #seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17191f}
 </style>
 <style>
@@ -140,11 +140,11 @@ details:not([open])>summary .ic .mv,details:not([open])>summary .ic .mv>*{animat
 #cmp{border:2px solid var(--ink);border-radius:10px;padding:14px 16px 0;margin-bottom:30px;scroll-margin-top:12px}#cmp .head{margin:0 0 4px;align-items:center;flex-wrap:nowrap}#cmp h2{font-size:22px}#cmpx{flex:none}#cmp details.p{border-top:0}
 </style>
 <section id="end" hidden><div class="in">
-<div class="hero"><p class="soft" id="h0">You're closest to</p><div id="pic" hidden></div><h1 id="h1" tabindex="-1" style="outline:none"></h1><p id="why" class="why" hidden></p><p id="h2" class="soft"></p><p id="crowd" hidden></p><button id="card" hidden>Make your card</button><dialog id="cbox" aria-label="Your results card"><img id="cimg" alt="Your results card"><div id="who" role="group" aria-label="Which philosophers the card shows" hidden><button data-w="major">Major figures</button><button data-w="living">Living</button></div><div id="skins" role="group" aria-label="Card style"></div><div class="row"><button id="cclose">Close</button><button id="cshare" hidden>Share</button><button id="csave">Save this card</button></div></dialog><div class="acts"><button id="other"></button><button id="again">Start again</button></div></div>
+<div class="hero"><p class="soft" id="h0">You're closest to</p><div id="pic" hidden></div><h1 id="h1" tabindex="-1" style="outline:none"></h1><p id="why" class="why" hidden></p><p id="h2" class="soft"></p><p id="crowd" hidden></p><div class="seg" id="seg" role="group" aria-label="Which philosophers to show"></div><button id="card" hidden>Make your card</button><dialog id="cbox" aria-label="Your results card"><img id="cimg" alt="Your results card"><div id="who" role="group" aria-label="Which philosophers the card shows" hidden><button data-w="major">Major figures</button><button data-w="living">Living</button></div><div id="skins" role="group" aria-label="Card style"></div><div class="row"><button id="cclose">Close</button><button id="cshare" hidden>Share</button><button id="csave">Save this card</button></div></dialog><div class="acts"><button id="other"></button><button id="again">Start again</button></div></div>
 <div class="more" id="more"><p id="moret"></p><div class="mbs"><button id="moreb"></button></div></div>
 <div class="cols"><div>
 <section id="cmp" aria-label="Comparison" hidden><div class="head"><h2>Your answers compared</h2><button id="cmpx">Close</button></div><div id="cmpr"></div></section>
-<div class="head"><h2>Your nearest philosophers</h2><div class="seg" id="seg" role="group" aria-label="Which philosophers to show"></div></div>
+<div class="head" id="lh"><h2 id="lt">Your nearest philosophers</h2></div>
 <p class="soft" id="hint" style="font-size:15px;margin-bottom:8px"></p>
 <input id="find" type="search" placeholder="Look up a philosopher" aria-label="Look up a philosopher" autocomplete="off"><div id="list"></div><a class="tomap" id="mymap" target="_blank" rel="noopener" hidden>See your matches on the Philosomap</a></div>
 <div style="display:grid;gap:34px"><div><h2>Your nearest traditions</h2><p class="soft" style="font-size:15px;margin-top:6px">Where your 40 closest philosophers belong, allowing for the size of each tradition. The number is how many of them are in it. Tap one to see its philosophers.</p><div class="tb" id="tb"></div></div><div><h2 style="margin-bottom:10px">Furthest from you</h2><div id="far"></div></div></div></div>
@@ -615,7 +615,7 @@ function hold(el,f){const R=document.documentElement,y=el.getBoundingClientRect(
 document.addEventListener('click',e=>{if(cmpX===null)return;const c=$('cmp'),t=e.target;if(c.contains(t)&&!t.closest('#cmpx,summary'))return;
   if(c.contains(t))e.preventDefault();
   if(c.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING&&!c.contains(t))hold(t,uncompare);
-  else{const up=c.getBoundingClientRect().top<0;uncompare();if(up)$('seg').parentNode.scrollIntoView({block:'start'})}},true);
+  else{const up=c.getBoundingClientRect().top<0;uncompare();if(up)$('lh').scrollIntoView({block:'start'})}},true);
 const ro=new ResizeObserver(()=>{const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);draw()});ro.observe(cv);
 document.fonts?.ready.then(()=>draw());
 
@@ -792,6 +792,7 @@ function end(){if(!PH){$('card').hidden=true;pic(null);$('h0').textContent='';$(
   for(const s of document.querySelectorAll('.cols,#more'))s.hidden=false;res=score(PH,st.mode,st.ans,st.dbl);
   if(isPP(st.mode)&&view==='all')view='major';
   $('seg').innerHTML=[['major','Major figures'],...(isPP(st.mode)?[]:[['all','Everyone']]),['living','Living'],...(view[0]==='t'?[[view,TR[+view.slice(1)]]]:[])].map(([k,t])=>`<button data-v="${k}" aria-pressed="${view===k}">${t}</button>`).join('');
+  $('lt').textContent={major:'Your nearest major figures',all:'Your nearest philosophers',living:'Your nearest living philosophers'}[view]||`Your nearest in ${TR[+view.slice(1)]}`;
   const sv=isPP(st.mode);$('other').textContent=sv?'Try “Which philosopher are you?”':'Try the PhilPapers Survey quiz';
   let same=0,out=0;if(sv)for(const q of QS.slice(0,st.mode)){const u=st.ans[q[0]],r=PPX[q[0]];if(!(u>0)||r[2].length<2)continue;out++;if(r[2][u-1][0]===Math.max(...r[2].map(o=>o[0])))same++}
   $('crowd').hidden=!out;$('crowd').textContent=out?`Compared with the philosophers surveyed: you chose their most common answer on ${same} of ${out} questions.`:'';
