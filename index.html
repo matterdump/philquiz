@@ -374,7 +374,7 @@ return{svg:n=>{const s=get(n);return s&&`<svg viewBox="0 0 400 400" aria-hidden=
   img:n=>new Promise(done=>{const s=get(n);if(!s)return done(null);const i=new Image;i.onload=()=>done(i);i.onerror=()=>done(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">${s}</svg>`)})}})();
 let QS=[
 ["G", "Which matters most in a good life?", "Good character", "Pleasure or peace of mind", "Liberation, salvation or union with something higher", "Freedom to make yourself", "Justice and service to others"],
-["fw", "Do we have free will?", "Yes, even if everything is determined", "Yes, because not everything is determined", "No"],
+["fw", "Do we have free will?", "Yes, even if past causes settle what we do", "Yes, because nothing settles what we do in advance", "No, our choices aren’t really free"],
 ["X", "What happens when we die?", "Nothing: we end", "The soul lives on", "We're reborn", "We return to the whole", "We can't know"],
 ["S", "What is the self, at bottom?", "An immaterial soul or pure awareness", "A living human body", "A useful fiction, with nothing solid behind it", "Something made by our relationships and society", "Something we make by our own choices"],
 ["eat", "Is it all right to eat animals in ordinary life?", "Yes", "Not meat, but eggs and dairy are fine", "No animal products at all", "Only if it causes little suffering, say when the animal can't feel"],
@@ -427,7 +427,7 @@ let QS=[
 // the PhilPapers Survey quiz: its 40 main questions, then the other 60, in plain words; figures as in PP
 const PQS=[
 ["god","Is there a God?","Yes","No"],
-["fw","Do we have free will?","Yes, even if everything is determined","Yes, because not everything is determined","No"],
+["fw","Do we have free will?","Yes, even if past causes settle what we do","Yes, because nothing settles what we do in advance", "No, our choices aren’t really free"],
 ["min","Is the mind something physical?","Yes","No, it's more than the physical"],
 ["met","Are some things right or wrong whatever anyone thinks?","Yes, morality is objective","No, it depends on us"],
 ["nor","What makes an action right?","Following duties and rules","Bringing about the most good","Being what a good person would do"],
