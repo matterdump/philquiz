@@ -8,6 +8,10 @@ This repository is the only up-to-date copy of the quiz. Make every change here.
 - **Suggest a change.** Fork the repository, make the change, and open a pull request. Say what changed and why, and add a picture if it changes how anything looks.
 - **Work on it directly.** If you've been added as a collaborator, pull first, then push to a branch and open a pull request. Anything on `main` is public within a minute or two.
 
+**What the quiz needs most is better answers.** For the 497 major figures, on the 40 questions asked, about 27% of the answers come from the person's own work, 33% are only their school's usual view, and 40% are blank.
+
+Whatever you send is shared under the same licences as the rest: MIT for code, and CC BY-NC-SA 4.0 for words, drawings and data (see [LICENSE.md](LICENSE.md)). Only send work that's yours to share.
+
 If you use an AI tool, point it at this file first. Check what it writes, because it can be confidently wrong about philosophers.
 
 ## Before you send a change
@@ -37,7 +41,7 @@ If you use an AI tool, point it at this file first. Check what it writes, becaus
 - `t` is their main tradition, numbered from 0 in the list of traditions. `b` lists any others.
 - `g` is 1 for major figures. `l` means living. `u` means nobody has confirmed their answers.
 - `i` is their emoji, how it moves, any extras, and the line under a match.
-- `a` is their answers, one for each of the 50 entries in `QS`, in the same order. **Never reorder or delete a question,** or everyone's answers will be read wrongly. Ten are hidden from the quiz but keep their places.
+- `a` is their answers, one for each of the 50 entries in `QS`, in the same order. **Never reorder or delete a question,** or everyone's answers will be read wrongly. Ten are hidden from the quiz but keep their places (see below).
 
 Each answer is the number of the option, then a letter for where it came from. `-` means no answer, and `12c` means both 1 and 2.
 
@@ -57,11 +61,26 @@ Each answer is the number of the option, then a letter for where it came from. `
 - People with unconfirmed answers (`u`) count for much less in the matching and stay out of the traditions. Remove the `u` only when their answers have sources.
 - Don't collect PhilPapers profile pages in bulk. That needs the editors' written permission.
 
+- `tools/answers/sources.md` lists 363 answers with their sources. Only the 106 marked "Checked" were compared with the Stanford Encyclopedia. The rest are from what an AI knows of the books, so check those first.
+
+## Rules for questions
+
+- Good questions split people, including some that philosophers fight over. The first to go should be ones that are too specialised, or that nearly everyone answers the same way.
+- The first quiz asks 20 questions, then 20 more. Ten others are hidden and listed in `const DROP`: whether classical logic is the one correct logic, whether we can know the outside world, what truth is, reasonable disagreement, the aim of philosophy, how much philosophers know, change and permanence, innate ideas, whether everything has a reason, and what makes you the same person over time.
+
+## Rules for the matching
+
+- **Closest to you:** the score is halfway between plain weighted agreement and a version that treats every answer as odds. A school's usual view counts as likely, not certain, and a blank is filled by how the person's school tends to answer.
+- **Don't blank out the answers that are only a school's view.** When that was tried in a simulation, thinly documented philosophers almost never came up.
+- **Furthest from you:** ranks people by how opposed their answers are (`const APART`). How far apart two answers are is an AI's judgement, so corrections are welcome.
+- Run `python3 tools/answers/test-matching.py` before and after any change to the matching, and put both results in the pull request.
+
 ## Rules for how it behaves
 
 - It moves on only when you press Next. Back and "None of these, or not sure" are always there, and swiping back goes to the last question.
 - Survey results show only after you've answered, so they don't steer you.
 - You can't swap your match. Getting who you get is part of the fun.
+- On the results page, the buttons go Major figures, Living, Everyone.
 - Keep "How this works" honest and up to date with any change to the matching or the answers.
 
 ## Rules for the results card
@@ -70,6 +89,10 @@ Each answer is the number of the option, then a letter for where it came from. `
 - No words in the backgrounds, and no scores.
 - The closest philosopher goes at the top, then the top five and the traditions, then the quiz's address in large type.
 - The survey card is called "My PhilPapers Survey Wrapped" and has "My hottest take", the answer that the fewest philosophers share.
+
+## Rules for emoji
+
+An emoji stands for the person's idea and shouldn't insult them. Two that look rude are deliberate: Frankfurt's, because he wrote *On Bullshit*, and Shiffrin's, because she writes about lying.
 
 ## Rules for portraits
 

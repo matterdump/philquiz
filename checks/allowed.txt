@@ -2,3 +2,6 @@
 # The credit line, written by the author on purpose:
 README.md:Brendan
 tools/portraits/fonts/OFL.txt:the user
+# The copyright holder's name in the licences:
+LICENSE.md:Brendan
+LICENSES/MIT.txt:Brendan

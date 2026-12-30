@@ -35,7 +35,9 @@ The quiz page says more under "How this works, and how far to trust it". The qui
 | `samples/` | The sample results cards on the start page. |
 | `art.js` | Animated pictures for the answers. Switched off for now. |
 | `tools/portraits/` | The scripts that draw the portraits. See its README. |
+| `tools/answers/` | The sources for the answers that have been looked up, and a test of the matching. |
 | `checks/` | `scan-sensitive.sh`. Run it before every commit. |
+| `LICENSE.md`, `LICENSES/` | What others may do with the quiz. |
 
 There's nothing to install or build. To try it on your own computer, run `python3 -m http.server 8765 --bind 127.0.0.1` in this folder and open http://127.0.0.1:8765/. Opening `index.html` directly won't work, because the page has to load the two data files.
 
@@ -47,4 +49,6 @@ Brendan Lin, with Claude, an AI. Questions or corrections: [matterdump.substack.
 
 Many of the questions come from the [2020 PhilPapers Survey](https://survey2020.philpeople.org/) by David Bourget and David Chalmers, reworded.
 
-No licence has been chosen for the quiz yet, so please ask before reusing it somewhere else. The Alegreya Sans font files in `tools/portraits/fonts/` have their own licence, in `OFL.txt` beside them.
+## Licence
+
+The code is under the [MIT licence](LICENSES/MIT.txt). The words, drawings and data are under [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt): share and adapt them with credit, not commercially, and under the same licence. [LICENSE.md](LICENSE.md) has the details and what isn't covered.
