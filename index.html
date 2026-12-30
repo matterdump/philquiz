@@ -754,10 +754,12 @@ function pickShot(){if(!shot.sv)return shot;const r=comparable().filter(r=>r.yes
   return{sv:true,l:r.slice(0,5),T:traditions(res.filter(r=>who==='living'?r.p.l:r.p.g===1)),label:who==='living'?'Of living philosophers, I’m closest to':'Of the major figures, I’m closest to'}}
 // drawn as soon as a colour is picked, so that Save can hand it to the share sheet at once
 async function paint(name){skin=name;made=null;const me=++turn;$('csave').disabled=true;for(const b of $('skins').children)b.setAttribute('aria-pressed',b.textContent===name);
-  const c=await card(SKINS[name]),blob=await new Promise(r=>c.toBlob(r,'image/png'));if(me!==turn)return;made=blob;URL.revokeObjectURL($('cimg').src);$('cimg').src=URL.createObjectURL(blob);$('csave').disabled=false}
+  const c=await card(SKINS[name]),blob=await new Promise(r=>c.toBlob(r,'image/png'));if(me!==turn)return false;const old=$('cimg').src;made=blob;$('cimg').src=URL.createObjectURL(blob);URL.revokeObjectURL(old);await $('cimg').decode().catch(()=>{});if(me!==turn)return false;$('csave').disabled=false;return true}
 $('skins').innerHTML=Object.entries(SKINS).map(([k,S])=>`<button style="background:${S.b};color:${S.t};--a:${S.a}">${k}</button>`).join('');
 $('skins').onclick=e=>{const b=e.target.closest('button');if(b)paint(b.textContent)};
-$('card').onclick=()=>{who=view==='living'?'living':'major';$('who').hidden=!shot.sv;mark();$('cbox').showModal();paint(skin)};
+$('card').onclick=()=>{who=view==='living'?'living':'major';$('who').hidden=!shot.sv;mark();
+  // the box opens once the new card is drawn, so the last one is never seen in it
+  paint(skin).then(ok=>{if(ok&&st.v==='end'&&!$('cbox').open)$('cbox').showModal()})};
 const mark=()=>{for(const b of $('who').children)b.setAttribute('aria-pressed',b.dataset.w===who)};
 $('who').onclick=e=>{const b=e.target.closest('button');if(b){who=b.dataset.w;mark();paint(skin)}};$('cclose').onclick=()=>$('cbox').close();
 $('csave').onclick=async()=>{if(!made)return;const name=`my-philsurvey-${skin.toLowerCase()}.png`,file=new File([made],name,{type:'image/png'});
