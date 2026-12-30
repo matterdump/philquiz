@@ -71,6 +71,7 @@ Each answer is the number of the option, then a letter for where it came from. `
 
 - Good questions split people, including some that philosophers fight over. The first to go should be ones that are too specialised, or that nearly everyone answers the same way.
 - The first quiz asks 20 questions, then 20 more. Ten others are hidden and listed in `const DROP`: whether classical logic is the one correct logic, whether we can know the outside world, what truth is, reasonable disagreement, the aim of philosophy, how much philosophers know, change and permanence, innate ideas, whether everything has a reason, and what makes you the same person over time.
+- Everyone gets the same questions in the same order. Choosing each question from the earlier answers was considered and dropped.
 - No extra rounds to tell apart people in the same school. One was tried for the utilitarians, added little, and was taken out.
 
 ## Rules for the matching
@@ -93,6 +94,7 @@ Each answer is the number of the option, then a letter for where it came from. `
 - Five styles, each with its own background: Night (constellations), Sunshine (sunrise), Bubblegum (the philosopher's emoji), Ocean (ripples) and Marble (geometry). Bubblegum is the default.
 - No words in the backgrounds, and no scores.
 - The closest philosopher goes at the top, then the top five and the traditions, then the quiz's address in large type.
+- The first quiz's card is called "My Philosophy Wrapped".
 - The survey card is called "My PhilPapers Survey Wrapped" and has "My hottest take", the answer that the fewest philosophers share.
 
 ## Rules for emoji
