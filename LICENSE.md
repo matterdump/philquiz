@@ -28,5 +28,6 @@ For a commercial use, or anything else that these licences don't allow, ask firs
 Some things here belong to other people and keep their own terms:
 
 - **The PhilPapers Survey's** questions and results belong to its authors. Many of the quiz's questions are reworded from it.
+- **Answers that living philosophers made public** (marked `d` in the data files) are their own. These licences give you no rights over them.
 - **The Alegreya Sans font** in `tools/portraits/fonts/` is under the SIL Open Font License, in `OFL.txt` beside it.
 - **Quotations,** and anything linked to, belong to their authors.

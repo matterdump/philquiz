@@ -10,9 +10,13 @@ This repository is the only up-to-date copy of the quiz. Make every change here.
 
 **What the quiz needs most is better answers.** For the 497 major figures, on the 40 questions asked, about 27% of the answers come from the person's own work, 33% are only their school's usual view, and 40% are blank.
 
-Whatever you send is shared under the same licences as the rest: MIT for code, and CC BY-NC-SA 4.0 for words, drawings and data (see [LICENSE.md](LICENSE.md)). Only send work that's yours to share.
-
 If you use an AI tool, point it at this file first. Check what it writes, because it can be confidently wrong about philosophers.
+
+## Your rights and ours
+
+- Whatever you send is shared under the same licences as the rest: MIT for code, and CC BY-NC-SA 4.0 for words, drawings and data (see [LICENSE.md](LICENSE.md)).
+- **You keep the rights to your work.** By sending it, you also give the owner, Brendan Lin, permanent permission to use it commercially, for example in a paid version or a poster for sale, and to release it under a different licence later, without asking you again.
+- Only send work that's yours to share.
 
 ## Before you send a change
 
@@ -67,6 +71,7 @@ Each answer is the number of the option, then a letter for where it came from. `
 
 - Good questions split people, including some that philosophers fight over. The first to go should be ones that are too specialised, or that nearly everyone answers the same way.
 - The first quiz asks 20 questions, then 20 more. Ten others are hidden and listed in `const DROP`: whether classical logic is the one correct logic, whether we can know the outside world, what truth is, reasonable disagreement, the aim of philosophy, how much philosophers know, change and permanence, innate ideas, whether everything has a reason, and what makes you the same person over time.
+- No extra rounds to tell apart people in the same school. One was tried for the utilitarians, added little, and was taken out.
 
 ## Rules for the matching
 
