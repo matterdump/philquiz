@@ -697,7 +697,11 @@ const MOTIF={
   Sunshine(g,o,col,dot){const x=960,y=130;for(let i=0;i<28;i+=2){g.globalAlpha=i%4?.45:.7;g.fillStyle=o[i%4?0:3];g.beginPath();g.moveTo(x,y);g.arc(x,y,2300,i*Math.PI/14,(i+1)*Math.PI/14);g.fill()}
     g.globalAlpha=1;dot(x,y,250,o[0]);dot(x,y,190,col);
     for(const[r,f]of[[210,o[1]],[150,o[0]],[90,o[3]]]){g.fillStyle=f;g.beginPath();g.arc(1080,1920,r,Math.PI,Math.PI*1.5);g.lineTo(1080,1920);g.fill()}},
-  Bubblegum(g,o,col,dot){const fly=(x,y,s,turn,f,f2)=>{g.save();g.translate(x,y);g.rotate(turn);g.scale(s,s);
+  // Bubblegum is scattered with the emoji of whoever you're closest to; butterflies stand in for someone who has none
+  Bubblegum(g,o,col,dot,emo){if(emo.length){g.textAlign='center';g.textBaseline='middle';g.fillStyle='#2b0b3a';
+      [[915,150,190,.3],[150,425,140,-.35],[950,485,105,.2],[88,700,90,.4],[962,750,95,-.3],[130,1762,120,-.25],[955,1745,105,.35]].forEach(([x,y,s,t],i)=>{g.save();g.translate(x,y);g.rotate(t);g.font=`${s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;g.fillText(emo[i%emo.length],0,0);g.restore()});
+      g.setLineDash([3,18]);g.lineCap='round';g.lineWidth=6;g.strokeStyle='#fff0f5';for(const p of[[780,230,620,300,900,330,935,400],[180,500,260,600,60,590,92,640]]){g.beginPath();g.moveTo(p[0],p[1]);g.bezierCurveTo(...p.slice(2));g.stroke()}return}
+    const fly=(x,y,s,turn,f,f2)=>{g.save();g.translate(x,y);g.rotate(turn);g.scale(s,s);
       for(const k of[-1,1]){g.save();g.scale(k,1);g.fillStyle=f;g.beginPath();g.moveTo(4,-6);g.bezierCurveTo(30,-95,115,-105,108,-42);g.bezierCurveTo(104,-6,50,4,4,4);g.fill();
         g.beginPath();g.moveTo(4,6);g.bezierCurveTo(62,4,92,30,72,62);g.bezierCurveTo(50,92,12,60,4,14);g.fill();dot(68,-48,17,f2);dot(46,40,11,f2);
         g.strokeStyle='#2b0b3a';g.lineWidth=5;g.beginPath();g.moveTo(3,-34);g.quadraticCurveTo(14,-66,32,-72);g.stroke();dot(32,-72,6,'#2b0b3a');g.restore()}
@@ -713,14 +717,14 @@ const MOTIF={
     poly(1025,610,175,5,-Math.PI/2,o[2]);ring(1025,610,175,o[3]);poly(1025,610,67,5,Math.PI/2,o[2]);
     poly(1050,1890,190,6,0,o[0]);ring(1050,1890,165,o[1]);poly(1050,1890,165,3,-Math.PI/2,o[2]);poly(1050,1890,165,3,Math.PI/2,o[2]);
     g.globalAlpha=.5;g.lineWidth=2;for(const y of[330,760,1420,1600]){g.strokeStyle=o[3];g.beginPath();g.moveTo(0,y);g.bezierCurveTo(300,y-90,650,y+120,1080,y-40);g.stroke()}}};
-let shot=null,skin='Night',made=null,turn=0;
+let shot=null,skin='Bubblegum',made=null,turn=0;
 async function card(S){const F='"Alegreya Sans",Optima,Candara,sans-serif';try{await Promise.all([400,800].map(w=>document.fonts.load(w+' 40px "Alegreya Sans"')))}catch{}
   const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),{l,T,sv}=pickShot(),b=l[0],col=COL[b.p.t];
   const box=(x,y,w,h,r,f)=>{g.fillStyle=f;g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill()},dot=(x,y,r,f)=>{g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
   const text=(s,x,y,size,f,weight=800,max=W-140,align='left')=>{g.fillStyle=f;g.textAlign=align;g.textBaseline='alphabetic';let n=size;do g.font=`${weight} ${n}px ${F}`;while(g.measureText(s).width>max&&(n-=2)>16);g.fillText(s,x,y)};
   const ink=k=>{const[r,g,b]=[1,3,5].map(x=>parseInt(k.slice(x,x+2),16));return r*.3+g*.59+b*.11<125?'#ffffff':'#17191f'};
   box(0,0,W,H,0,S.b);
-  g.save();MOTIF[skin](g,S.o,col,dot);g.restore();g.globalAlpha=1;
+  g.save();MOTIF[skin](g,S.o,col,dot,b.p.i?b.p.i[0].split('/'):[]);g.restore();g.globalAlpha=1;
   if(sv){text('MY PHILPAPERS SURVEY',70,128,72,S.t,800,750);text('WRAPPED',70,232,106,S.a)}else{text('MY PHILSURVEY',70,148,100,S.t,800,720);text('Which philosopher are you?',73,222,52,S.a,800,700)}
   // only the survey card has a hottest take; without one, the rest sits lower to fill the space
   g.save();g.translate(0,sv?0:140);
