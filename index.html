@@ -158,7 +158,7 @@ details:not([open])>summary .ic .mv,details:not([open])>summary .ic .mv>*{animat
 <p><b>Traditions:</b> a philosopher can belong to several, so Kant counts for both German idealism and Kantianism. Claude chose who goes where, and some placings are debatable.</p>
 <p><b>How good the matching is:</b> Claude tested it by having made-up quiz takers answer the way a philosopher in the list would, but at random a quarter of the time. Among the major figures, the right name came up in the top 10 about 9 times in 10 with 20 questions, and 19 in 20 with 50. Among living philosophers it was a little over half, and about 7 in 10, before the “mostly guesses” people were added. The exact right name came first much less often, so treat the top few as a group. This shows that the quiz can find the right person in its own list, not that the list is right about them.</p>
 <p>Many of the questions come from the <a href="https://survey2020.philpeople.org/">2020 PhilPapers Survey</a> by David Bourget and David Chalmers, reworded in plainer language. The rest were written for this quiz, to cover traditions that the survey doesn't. This page isn't connected with PhilPapers.</p>
-<p><b>Portraits:</b> Claude drew each major figure and living philosopher, mostly from memory and some from photos, so a likeness can be well off. Most of the “mostly guesses” people have only an emoji. Each also has an emoji, on the other side of the badge. They are cartoons, and where nobody recorded what someone looked like, the face is conventional or invented. The line under your match is a paraphrase, not a quotation, unless it's in quotation marks. Everyone else shows an initial until theirs is added.</p>
+<p><b>Portraits:</b> Claude drew each major figure and living philosopher, mostly from memory and some from photos, so a likeness can be well off. Most of the “mostly guesses” people have only an emoji. Each also has an emoji, on the other side of the badge. They are cartoons, and where nobody recorded what someone looked like, the face is conventional or invented. The line under your match is a paraphrase, not a quotation, unless it's in quotation marks. Everyone else has an emoji.</p>
 <p>Your answers stay in this browser.</p></div></details>
 </div></section>
 <style>
@@ -720,8 +720,11 @@ const MOTIF={
     const star=(x,y,r,f)=>{g.fillStyle=f;g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,d=i%2?r*.28:r;g[i?'lineTo':'moveTo'](x+d*Math.sin(a),y-d*Math.cos(a))}g.fill()};
     for(let i=0;i<150;i++)dot((i*397+71)%1080,(i*i*53+i*211)%1920,1.5+i%3,'rgba(255,255,255,.45)');
     g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=3;
-    for(const C of[[[70,430],[165,372],[240,468],[190,575],[295,640]],[[800,330],[905,392],[1010,340],[985,520],[862,585],[905,392]],[[860,1650],[955,1590],[1020,1700],[915,1765],[860,1650]]]){
-      g.beginPath();C.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](x,y));g.stroke();C.forEach(([x,y],i)=>star(x,y,i%2?17:24,o[i%3]))}},
+    // real constellations, as they look from the ground: the Big Dipper, Orion and Cassiopeia. Stars, then the lines between them
+    for(const[P,J]of[[[[36,553],[98,497],[152,493],[217,482],[257,520],[340,470],[318,407]],[[0,1,2,3,6,5,4,3]]],
+      [[[919,330],[840,370],[958,387],[897,517,10],[914,506,10],[931,492,10],[869,640],[1000,617]],[[0,1,3,4,5,2,0],[3,6,7,5]]],
+      [[[1046,1724],[997,1765],[967,1712],[920,1716],[884,1665]],[[0,1,2,3,4]]]]){
+      g.beginPath();for(const l of J)l.forEach((n,k)=>g[k?'lineTo':'moveTo'](...P[n]));g.stroke();P.forEach(([x,y,r],i)=>star(x,y,r||(i%2?15:19),o[i%3]))}},
   Sunshine(g,o,col,dot){const x=960,y=130;for(let i=0;i<28;i+=2){g.globalAlpha=i%4?.45:.7;g.fillStyle=o[i%4?0:3];g.beginPath();g.moveTo(x,y);g.arc(x,y,2300,i*Math.PI/14,(i+1)*Math.PI/14);g.fill()}
     g.globalAlpha=1;dot(x,y,250,o[0]);dot(x,y,190,col);
     for(const[r,f]of[[210,o[1]],[150,o[0]],[90,o[3]]]){g.fillStyle=f;g.beginPath();g.arc(1080,1920,r,Math.PI,Math.PI*1.5);g.lineTo(1080,1920);g.fill()}},
