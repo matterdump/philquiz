@@ -21,10 +21,12 @@ If you use an AI tool, point it at this file first. Check what it writes, becaus
 |---|---|
 | A philosopher or their answers | `philosophers.json`, one line each |
 | Their extra answers for the survey quiz | `philpapers.json` |
+| The sources for their answers | `tools/answers/sources.md` (57 major figures so far) |
 | The first quiz's questions | `index.html`, search for `let QS=[` |
 | The survey quiz's questions | `index.html`, search for `const PQS=[` |
 | The list of traditions | `index.html`, search for `...TRF]=` |
 | The matching | `index.html`, between `/*CORE*/` and `/*END*/` |
+| A test of the matching, to run before and after changing it | `tools/answers/test-matching.py` |
 | The results card's styles and backgrounds | `index.html`, search for `const SKINS=` and `const MOTIF=` |
 | "How this works" | `index.html`, search for `id="about"` |
 | A portrait | `tools/portraits/`, never `index.html` |
