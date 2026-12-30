@@ -55,4 +55,5 @@ If the live page stays on an old version after a merge, push an empty commit.
 - **David Lewis** is drawn from a 1962 student photo, without his well-known big beard. A later photo would help.
 - **Suhrawardī** is invented, because Wikipedia has no portrait of him.
 - **al-Kindī and Democritus:** the pictures they were drawn from may not be of them.
-- About 250 major figures still have their first drawing. They're in `still-to-redraw.txt`. Many ancient and medieval ones have no real portrait.
+- **Mary Astell** still has her first drawing. Wikipedia's picture for her is an engraving from another book, not a portrait of her.
+- About 230 major figures still have their first drawing. They're in `still-to-redraw.txt`. Many ancient and medieval ones have no real portrait.
