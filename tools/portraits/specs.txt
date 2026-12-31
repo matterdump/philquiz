@@ -4,17 +4,10 @@ Zhu Xi:esgtSxW;Wang Yangming:esktSxN;Wang Fuzhi:esgtKx;Dai Zhen:eSktCx;T’oegye
 Feng Youlan:esglCxG;Mou Zongsan:eSg--xG;Liang Shuming:eBk--xG;Xiong Shili:eSwl-x
 Ogyū Sorai:euktxxk;Itō Jinsai:eukt-x
 Kang Youwei:esgz-sN
-Nāgārjuna:dBk--a;Candrakīrti:nBk--aj;Śāntideva:nBk--aN;Bhāviveka:dBk-Ca
-Dharmakīrti:nBk-Can;Śāntarakṣita:nBg-Ca
-Tsongkhapa:tBk-Fa;Longchenpa:tuko-a
+Nāgārjuna:dBk--a
 Hakuin:eBgs-hWn
 Nishida:eBg--sG;Tanabe:esg--sG;Watsuji:eskz-sG;Nishitani:esg--sGj
-Śaṅkara:nBk--a;Madhusūdana:nBgf-a;Śrīharṣa:nuks-a;Gauḍapāda:nBwl-a;Vācaspati Miśra:nuks-a;Maṇḍana Miśra:nSkz-a
-Rāmānuja:dBg--a;Madhva:nBk--aW;Bādarāyaṇa:dwwl-a
-Gaṅgeśa:nukz-a;Udayana:nSgs-a;Raghunātha:dukz-a;Uddyotakara:nSk--a;Kaṇāda:dugf-a;Akṣapāda Gautama:nuwl-a;Jayanta Bhaṭṭa:nuko-a
-Kumārila:nukf-a;Prabhākara:nuks-a;Jaimini:dugl-a
-Mahāvīra:nsk--a;Umāsvāti:nBg--a;Patañjali:nukf-a;Īśvarakṛṣṇa:dugf-a
-Abhinavagupta:nLkf-aj;Bhartṛhari:nugs-a;Kauṭilya:dBk--an
+Śaṅkara:nBk--a
 Vivekananda:nsk-Taj;Gandhi:dBkz-aGjN;Ambedkar:ns---sGW;Aurobindo:nLgf-a;K. C. Bhattacharyya:ns-z-sG
 al-Fārābī:tskfTx;al-Kindī:tskfTx;al-Rāzī:tsgfTx;Ibn Ṭufayl:tsksTx;al-Ṭūsī:tswlTx;Ibn al-Haytham:tskfTxj;Miskawayh:tsgsTx;Ibn Bājja:tsksTx
 Suhrawardī:tLkfTx;Mullā Ṣadrā:tskfTh;Mīr Dāmād:tsglTh
