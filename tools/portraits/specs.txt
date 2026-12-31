@@ -16,16 +16,12 @@ al-Ghazālī:tskfTxN;Ibn Khaldūn:tskoTx;Fakhr al-Rāzī:tskfTxW;Ibn Taymiyya:ts
 Iqbal:ts-z-s;al-Jabri:tSgz-sG;ʿAbduh:tsgfTx
 Ibn Gabirol:tskoTx;Gersonides:mskfCh;Saadya:tsgfTx;Halevi:tskfTx;Crescas:msglCh
 Buber:lSwf-s;Rosenzweig:lsk--sG
-Thales:mSgf-t;Pythagoras:mswlTt;Anaximander:mskf-t;Empedocles:mLkfxt;Heraclitus:mwgf-tn;Anaxagoras:mSgs-t;Anaximenes:mcks-t
-Parmenides:mSwl-t;Zeno of Elea:mcks-t;Xenophanes:mwwf-t
-Protagoras:mcgf-tk;Gorgias:mSwl-tj
-Cicero:mSg--t;Philo of Alexandria:tSgl-t;Plutarch:mcgs-t
-Diogenes:mwgf-ak;Aristippus:mcbs-tj
-Theophrastus:mSgf-t;Galen:tcks-t;Alexander of Aphrodisias:mcbf-t
-Democritus:mSgf-tj;Lucretius:msb--t;Zeno of Citium:tckf-tN;Chrysippus:mSgf-t;Seneca:mSg--tW;Epictetus:mcbf-a;Marcus Aurelius:mcbf-t
-Pyrrho:mcgs-t;Sextus Empiricus:mcbs-t;Carneades:mcgl-t;Arcesilaus:mcbs-t;Aenesidemus:tcks-t
-Plotinus:mSgf-tN;Porphyry:tcks-t;Proclus:mcgf-t;Iamblichus:tckl-t;Damascius:tSgf-t
-Origen:tSbf-h;Pseudo-Dionysius:msbfHh;Philoponus:tskfHh;Maximus the Confessor:mSwlHh;Gregory of Nyssa:tSbfxh;Plethon:mswlFx
+Pythagoras:mswlTt;Heraclitus:mwgf-tn
+Parmenides:mSwl-t
+Cicero:mSg--t
+Diogenes:mwgf-ak
+Democritus:mSgf-tj;Lucretius:msb--t;Zeno of Citium:tckf-tN;Seneca:mSg--tW;Epictetus:mcbf-a;Marcus Aurelius:mcbf-t
+Plotinus:mSgf-tN
 Boethius:msb--t;Anselm:lsg-Oh;Abelard:lsb-Oh;Eriugena:lLrsHh;Peter Lombard:lsg-Ch
 Albert the Great:lsg-Hh;Henry of Ghent:lsb-Cx;Grosseteste:lSwsCh;Marsilius of Padua:msk-Vx
 Duns Scotus:lsb-Oh;Bonaventure:msk-Vh;Roger Bacon:lSwlHh;Llull:mSwlHh;Ockham:lsb-OhN;Buridan:lsb-Cx
