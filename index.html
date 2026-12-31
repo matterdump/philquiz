@@ -61,7 +61,7 @@ body.start #sky{height:clamp(240px,44vh,460px)}body.end #sky{height:clamp(280px,
 #ops button.pp[aria-pressed=true]{background-color:var(--gold);background-image:linear-gradient(90deg,rgb(23 25 31/.1) var(--p),transparent var(--p))}
 #ops button.rm{display:grid;align-items:center}#ops .rm>*{grid-area:1/1;min-width:0}#ops .gh{visibility:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px}
 #ops small{display:block;font-size:13px;line-height:1.3;opacity:.65;font-weight:400}
-#ops em{font-style:normal;font-size:15px;font-weight:700;opacity:.75}
+#ops em{flex:none;font-style:normal;font-size:15px;font-weight:700;opacity:.75}
 #seqlink{text-align:center}#pp{font-size:13.5px;line-height:1.4;opacity:.75;margin:0}
 </style>
 <section id="ask" hidden><div class="in">
@@ -209,9 +209,13 @@ a.tomap{border:2.5px solid var(--edge);border-radius:14px;background:#6fe0c3;col
 .more{background:#6b1f7c;color:#fff6e2;border:2.5px solid var(--edge);border-radius:22px}
 #cmp{border-radius:22px;background:var(--panel)}
 /* who's that dot */
-#tip{z-index:6;background:var(--panel);color:var(--ink);border:2.5px solid var(--edge);border-radius:18px;padding:10px 12px;max-width:min(300px,92vw);pointer-events:auto;box-shadow:0 5px 0 var(--edge);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center}
+#tip{z-index:8;background:var(--panel);color:var(--ink);border:2.5px solid var(--edge);border-radius:18px;padding:10px 12px;max-width:min(300px,92vw);pointer-events:auto;box-shadow:0 5px 0 var(--edge);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center}
 #tip .face{width:62px;height:62px;display:block;border-radius:50%}#tip .face svg{display:block;width:100%;height:100%}#tip i.face{display:grid;place-items:center;font:800 30px/1 "Alegreya Sans",sans-serif;color:#2b1040;border:2.5px solid var(--edge)}
 #tip>a.tomap,#tip>button{grid-column:1/-1;text-align:center;margin-top:4px}#tip a.tomap{margin-top:4px}#tip>button{background:var(--ink);color:var(--bg);border-color:var(--edge)}
+/* the card for a dot: a small one when you point at it, and a big portrait once you click or tap it */
+#tip{font-size:16px}#tip b{font-size:20px}#tip a.tomap{font-size:16px}#tip.open .face{width:116px;height:116px}#tip.open i.face{font-size:52px}#tip.open b{font-size:22px}
+@media(min-width:900px){#tip{font-size:17.5px;max-width:400px;padding:12px 14px;gap:4px 14px}#tip b{font-size:21px}#tip a.tomap,#tip button{font-size:17.5px}#tip .face{width:92px;height:92px}#tip i.face{font-size:42px}
+#tip.open{--face:clamp(200px,12.5vw,250px);max-width:calc(var(--face) + 330px);padding:16px 18px;gap:6px 18px;grid-template-rows:1fr auto auto}#tip.open .face{width:var(--face);height:var(--face);grid-row:1/span 3}#tip.open i.face{width:130px;height:130px;font-size:64px}#tip.open b{font-size:27px;margin-bottom:3px}#tip.open>a.tomap,#tip.open>button{grid-column:2}#tip.open>span:not(.face){align-self:center}}
 /* on a phone, Make your card is all on the first screen: the gaps close up, the portrait is smaller, the survey line goes under the button, and the sky takes the room that's left (--need is measured in fit) */
 @media (max-width:600px){#end .in{padding-top:10px}#end .hero{gap:4px}#end #pic{zoom:.8}#end #card{margin-block:8px}#end #crowd{order:1}#end .acts{order:2}
 @supports (height:1svh){body.end #sky{height:clamp(170px,calc(100svh - var(--need,380px)),46svh)}}}
@@ -268,7 +272,7 @@ body.end{--f:clamp(17px,calc(.55vw + 10.5px),22px)}
 #end .tb{font-size:var(--f)}#end .tb button{font-size:calc(var(--f)*1.08)}#end .tb i{height:calc(var(--f)*.85)}
 #end summary.big{font-size:calc(var(--f)*1.3)}#end #mine button,#end #about{font-size:var(--f)}#end #mine span{font-size:calc(var(--f)*.92)}
 #end .stay .more .mbs #moreb{max-width:none}
-body.end #cap{font-size:calc(var(--f)*.9);bottom:4px}body.end #tip{font-size:calc(var(--f)*.9);max-width:380px}body.end #tip b{font-size:calc(var(--f)*1.1)}body.end #tip a.tomap,body.end #tip button{font-size:calc(var(--f)*.88)}}
+body.end #cap{font-size:calc(var(--f)*.9);bottom:4px}body.end #tip{font-size:var(--f)}body.end #tip b{font-size:calc(var(--f)*1.2)}body.end #tip a.tomap,body.end #tip button{font-size:var(--f)}body.end #tip.open b{font-size:calc(var(--f)*1.5)}}
 @media (max-width:899px){#far>:nth-child(n+4){display:none}}
 </style>
 </main>
@@ -1599,7 +1603,7 @@ let QS=[
 ["N", "What are people like by nature?", "Basically good", "Basically selfish, flawed or fallen", "Blank: circumstances shape us", "A mix, with potential either way", "There's no such thing as human nature"],
 ["cns", "What is consciousness?", "Something over and above the physical", "An illusion", "What a brain does, its function", "The brain itself", "A basic feature of everything"],
 ["sci", "Does science describe the world as it really is?", "Yes", "No, it's mainly a useful tool"],
-["wel", "What makes a life go well for someone?", "Feeling good", "Getting what they want", "Having things that are truly good, liked or not"],
+["wel", "What makes a life go well for someone?", "Having good or pleasurable experiences", "Having their desires met", "Having things like friendship, knowledge and achievement, however they feel about them"],
 ["exp", "Would you plug into a machine that gave you a perfect simulated life?", "Yes", "No"],
 ["F", "Can violence be justified in the cause of justice?", "Never", "Only in defence or as a last resort", "Yes, including revolution", "Politics is about power, not justice"],
 ["pid", "What makes you the same person over time?", "Your living body", "Your memories and personality", "Something further, like a soul"],
@@ -1669,7 +1673,7 @@ const PQS=[
 ["env","Does nature matter apart from its value to people?","No, it matters because of us","Yes, for its own sake"],
 ["imm","Would you choose to live forever?","Yes","No"],
 ["cns","What is consciousness?","Something over and above the physical","An illusion","What a brain does, its function","The brain itself","A basic feature of everything"],
-["wel","What makes a life go well for someone?","Feeling good","Getting what they want","Having things that are truly good, liked or not"],
+["wel","What makes a life go well for someone?","Having good or pleasurable experiences","Having their desires met","Having things like friendship, knowledge and achievement, however they feel about them"],
 ["upl","Your brain is replaced bit by bit with a computer copy of it. Do you survive?","Yes, I’d live on in the computer","No, that would be the end of me"],
 ["chin","A man who knows no Chinese follows a rule book and sends back perfect Chinese replies. Is anything there understanding Chinese?","Yes, something in there understands","No, nothing in there understands"],
 ["hard","Once we’ve explained everything the brain does, is there still a puzzle about why it feels like something?","Yes, there’s a further puzzle","No, that would be the whole story"],
@@ -1844,8 +1848,11 @@ function draw(){if(!W)return;const N=night(),ring=N?'#fff':'#2b1040',halo=N?'#15
 const spot=d=>{const q=top5.find(t=>t.e.p.x===d.p.x)||d;return[SX(q.x),SY(q.y)]};
 const YOU={p:{x:'you'},x:0,y:0};
 const near=(mx,my,max)=>!W?[]:[...dots,YOU].map(d=>{const[x,y]=spot(d);return[Math.hypot(x-mx,y-my),d.p.x]}).filter(e=>e[0]<max).sort((a,b)=>a[0]-b[0]).map(e=>e[1]);
-function tipAt(d){const t=$('tip');if(!d){t.hidden=true;return}const[x,y]=spot(d);t.hidden=x<-20||y<-20||x>W+20||y>H+20;if(t.hidden)return;const w=t.offsetWidth,h=t.offsetHeight;t.style.transform=`translate(${Math.max(6,Math.min(W-w-6,x-w/2))}px,${Math.max(4,y<H/2?y+(wideWin.matches?20:13):y-h-(wideWin.matches?20:13))}px)`}
-function tell(){const d=dots.find(e=>e.p.x===selX);if(selX==='you')$('tip').innerHTML='<i class="face" style="background:#ffd36b">🙂</i><span><b>You</b>'+(st.v==='end'?'You agree on everything.':'')+'</span>';if(d){const p=d.p;let more='';if(st.v==='end'){const l=shown(),n=l.findIndex(r=>r.p.x===selX),r=res.find(r=>r.p.x===selX);more=n<0?`<br>Not ranked. ${r&&r.of?`You agree on ${r.yes} of ${r.of}.`:'No answers in common.'}`:`<br>Number ${n+1} of ${l.length} for you. You agree on ${r.yes} of ${r.of}.`}const face=FACES.svg(p.n),btn=st.v==='end'&&pin&&shown().some(r=>r.p.x===selX)?'<button id="who">Compare answers</button>':'';$('tip').innerHTML=`${face?`<span class="face" aria-hidden="true">${face}</span>`:`<i class="face" style="background:${COL[p.t]}" aria-hidden="true">${initial(p)}</i>`}<span><b>${esc(nm(p))}</b>${esc(TR[p.t])}${p.l?', living':''}${p.u?' (mostly guesses)':''}${more}</span>${btn}${mapLink(p)}`}draw()}
+function tipAt(d){const t=$('tip');if(!d){t.hidden=true;return}const[x,y]=spot(d);t.hidden=x<-20||y<-20||x>W+20||y>H+20;if(t.hidden)return;const w=t.offsetWidth,h=t.offsetHeight,g=wideWin.matches?20:13,mid=Math.max(6,Math.min(W-w-6,x-w/2));let l=mid,m=y<H/2||y-h-g<4?y+g:y-h-g;
+  // beside the dot where there's room, since the map is wide and low. It can hang over the page below, but never covers the dot
+  if(wideWin.matches&&(x+g+w+6<=W||x-g-w>=6)){l=x+g+w+6<=W?x+g:x-g-w;m=Math.max(6,Math.min(H+20-h,y-h/2))}
+  t.style.transform=`translate(${l}px,${m}px)`}
+function tell(){const d=dots.find(e=>e.p.x===selX);$('tip').classList.toggle('open',pin);if(selX==='you')$('tip').innerHTML='<i class="face" style="background:#ffd36b">🙂</i><span><b>You</b>'+(st.v==='end'?'You agree on everything.':'')+'</span>';if(d){const p=d.p;let more='';if(st.v==='end'){const l=shown(),n=l.findIndex(r=>r.p.x===selX),r=res.find(r=>r.p.x===selX);more=n<0?`<br>Not ranked. ${r&&r.of?`You agree on ${r.yes} of ${r.of}.`:'No answers in common.'}`:`<br>Number ${n+1} of ${l.length} for you. You agree on ${r.yes} of ${r.of}.`}const face=FACES.svg(p.n),btn=st.v==='end'&&pin&&shown().some(r=>r.p.x===selX)?'<button id="who">Compare answers</button>':'';$('tip').innerHTML=`${face?`<span class="face" aria-hidden="true">${face}</span>`:`<i class="face" style="background:${COL[p.t]}" aria-hidden="true">${initial(p)}</i>`}<span><b>${esc(nm(p))}</b>${esc(TR[p.t])}${p.l?', living':''}${p.u?' (mostly guesses)':''}${more}</span>${btn}${mapLink(p)}`}draw()}
 const at=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
 let tapped=[];
 cv.addEventListener('click',e=>{if(drag?.was){drag=null;return}const[x,y]=at(e),again=pin&&tapAt&&Math.hypot(tapAt[0]-x,tapAt[1]-y)<10&&tapped.includes(selX),l=again?tapped:near(x,y,26).slice(0,6);

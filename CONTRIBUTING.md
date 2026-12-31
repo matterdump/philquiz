@@ -90,6 +90,7 @@ Each answer is the number of the option, then a letter for where it came from. `
 - You can't swap your match. Getting who you get is part of the fun.
 - On the results page and on both cards, the buttons go Major figures, Living, Everyone.
 - The map of dots can be dragged, and zoomed with the wheel, a pinch or its buttons. It leans a little after the mouse, and zooms in a little on a dot you point at or tap. It must never stop someone scrolling the page: the wheel zooms in only when the page is at its top, and one finger moves the map up or down only once it's zoomed in. People who ask for less motion don't get the leaning or the zoom on pointing.
+- Pointing at a dot shows a small card, and clicking or tapping it shows a bigger one with a large portrait. A card never covers its own dot, and on a wide screen its words are the same size as the page's normal text, or bigger.
 - Keep "How this works" honest and up to date with any change to the matching or the answers.
 
 ## Rules for the results card
