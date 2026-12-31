@@ -9,12 +9,11 @@ Hakuin:eBgs-hWn
 Nishida:eBg--sG;Tanabe:esg--sG;Watsuji:eskz-sG;Nishitani:esg--sGj
 Śaṅkara:nBk--a
 Vivekananda:nsk-Taj;Gandhi:dBkz-aGjN;Ambedkar:ns---sGW;Aurobindo:nLgf-a;K. C. Bhattacharyya:ns-z-sG
-al-Fārābī:tskfTx;al-Kindī:tskfTx;al-Rāzī:tsgfTx;Ibn Ṭufayl:tsksTx;al-Ṭūsī:tswlTx;Ibn al-Haytham:tskfTxj;Miskawayh:tsgsTx;Ibn Bājja:tsksTx
-Suhrawardī:tLkfTx;Mullā Ṣadrā:tskfTh;Mīr Dāmād:tsglTh
-al-Ghazālī:tskfTxN;Ibn Khaldūn:tskoTx;Fakhr al-Rāzī:tskfTxW;Ibn Taymiyya:tskfTxn;al-Ashʿarī:tsksTx;Ibn Ḥazm:tsksTx;al-Māturīdī:tsgfTx
-ʿAbd al-Jabbār:tsglTx;Ibn ʿArabī:tswfTx;Shah Walī Allāh:nskfTx
+al-Fārābī:tskfTx;al-Kindī:tskfTx
+Suhrawardī:tLkfTx
+al-Ghazālī:tskfTxN;Ibn Khaldūn:tskoTx
+Ibn ʿArabī:tswfTx
 Iqbal:ts-z-s;al-Jabri:tSgz-sG;ʿAbduh:tsgfTx
-Ibn Gabirol:tskoTx;Gersonides:mskfCh;Saadya:tsgfTx;Halevi:tskfTx;Crescas:msglCh
 Buber:lSwf-s;Rosenzweig:lsk--sG
 Pythagoras:mswlTt;Heraclitus:mwgf-tn
 Parmenides:mSwl-t
