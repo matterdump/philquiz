@@ -76,7 +76,7 @@ body.start #sky{height:clamp(240px,44vh,460px)}body.end #sky{height:clamp(280px,
 </div></section>
 <style>
 #end .in{display:grid;gap:30px;padding-block:26px 44px}.hero{display:grid;gap:8px;justify-items:center;text-align:center}.hero h1{font-size:clamp(38px,8vw,64px)}.hero p{max-width:60ch}.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
-.cols{display:grid;gap:34px 44px}.lead{display:grid;gap:inherit}
+.cols{display:grid;gap:34px 44px}.lead,.stay{display:grid;gap:inherit}
 .head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between;margin-bottom:10px}.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:7px;overflow:hidden}.seg button{border:0;border-radius:0;padding:6px 13px;font-size:16px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #find{width:100%;min-height:44px;border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:0 12px;font-size:16px;margin-bottom:6px}
 details.p{border-top:1px solid var(--line)}details.p summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 8px;align-items:baseline;padding:11px 0}details.p summary::-webkit-details-marker{display:none}
@@ -147,8 +147,8 @@ details:not([open])>summary .ic .mv,details:not([open])>summary .ic .mv>*{animat
 #cmp{border:2px solid var(--ink);border-radius:10px;padding:14px 16px 0;margin-bottom:30px;scroll-margin-top:12px}#cmp .head{margin:0 0 4px;align-items:center;flex-wrap:nowrap}#cmp h2{font-size:22px}#cmpx{flex:none}#cmp details.p{border-top:0}
 </style>
 <section id="end" hidden><div class="in">
-<div class="lead"><div class="hero"><p class="soft" id="h0">You're closest to</p><div id="pic" hidden></div><h1 id="h1" tabindex="-1" style="outline:none"></h1><p id="why" class="why" hidden></p><p id="h2" class="soft"></p><p id="crowd" hidden></p><button id="card" hidden>Make your card</button><dialog id="cbox" aria-label="Your results card"><img id="cimg" alt="Your results card"><div id="who" role="group" aria-label="Which philosophers the card shows" hidden><button data-w="major">Major figures</button><button data-w="living">Living</button><button data-w="all">Everyone</button></div><div id="skins" role="group" aria-label="Card style"></div><div class="row"><button id="cclose">Close</button><button id="cshare" hidden>Share</button><button id="csave">Save this card</button></div></dialog><div class="acts"><button id="other"></button><button id="again">Start again</button></div></div>
-<div class="more" id="more"><p id="moret"></p><div class="mbs"><button id="moreb"></button></div></div></div>
+<div class="lead"><div class="stay"><div class="hero"><p class="soft" id="h0">You're closest to</p><div id="pic" hidden></div><h1 id="h1" tabindex="-1" style="outline:none"></h1><p id="why" class="why" hidden></p><p id="h2" class="soft"></p><p id="crowd" hidden></p><button id="card" hidden>Make your card</button><dialog id="cbox" aria-label="Your results card"><img id="cimg" alt="Your results card"><div id="who" role="group" aria-label="Which philosophers the card shows" hidden><button data-w="major">Major figures</button><button data-w="living">Living</button><button data-w="all">Everyone</button></div><div id="skins" role="group" aria-label="Card style"></div><div class="row"><button id="cclose">Close</button><button id="cshare" hidden>Share</button><button id="csave">Save this card</button></div></dialog><div class="acts"><button id="other"></button><button id="again">Start again</button></div></div>
+<div class="more" id="more"><p id="moret"></p><div class="mbs"><button id="moreb"></button></div></div></div></div>
 <div class="cols"><div>
 <section id="cmp" aria-label="Comparison" hidden><div class="head"><h2>Your answers compared</h2><button id="cmpx">Close</button></div><div id="cmpr"></div></section>
 <div class="head" id="lh"><h2 id="lt">Your nearest philosophers</h2><div class="seg" id="seg" role="group" aria-label="Which philosophers to show"></div></div>
@@ -227,7 +227,7 @@ body.start #sky{height:clamp(180px,36vh,380px)}#start .in{gap:10px}#start h1{fon
 .p b{font-size:18px}details.p summary{padding:8px 0}#seg button{min-height:44px;font-size:17px}.more{padding:16px}.more .mbs #moreb{min-height:56px;font-size:20px}}
 @media (min-width:900px) and (max-height:1000px) and (pointer:fine){
 body.ask #sky{height:100%}
-body.end #sky{height:clamp(150px,calc(100vh - var(--need,420px)),40vh)}}
+body.end #sky{height:clamp(190px,calc(100vh - var(--need,420px)),40vh)}}
 /* with a mouse, the question starts at the top and its type grows with the window's height: --u is the size of an answer */
 @media (min-width:900px) and (pointer:fine){
 #ask{--u:clamp(16px,min(2.55vh,1.4vw),23px)}
@@ -238,14 +238,33 @@ body.end #sky{height:clamp(150px,calc(100vh - var(--need,420px)),40vh)}}
 #ask #pp{font-size:calc(var(--u)*.8);line-height:1.3}#ask .dbl{font-size:calc(var(--u)*.95);min-height:calc(var(--u)*1.8)}
 #ask .foot button{font-size:var(--u);min-height:calc(var(--u)*2.5)}#ask #next{font-size:calc(var(--u)*1.1)}}
 /* results on a wide screen: your match on the left, staying in view while you scroll the nearest philosophers on the right
-   (by its lower edge if it's taller than the window: --lead is its height, measured in fit).
+   (by its lower edge if it's taller than the window: --lead is its height, measured in fit). .stay moves inside .lead, which is as
+   tall as that list, so it stops above the next row.
    Under them, traditions beside furthest. Those two match in height: five furthest rows, and traditions spaced to suit */
 @media (min-width:900px){
-#end .in{max-width:1280px;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}#end .in>*{grid-column:1/-1}
-#end .in>.lead{grid-column:1;align-self:start;position:sticky;top:min(12px,calc(100vh - var(--lead,0px) - 16px))}#end .in>.lead:has(+.cols[hidden]){grid-column:1/-1}
+#end .in{max-width:1800px;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}#end .in>*{grid-column:1/-1}
+#end .in>.lead{grid-column:1;align-content:start}#end .stay{position:sticky;top:min(12px,calc(100vh - var(--lead,0px) - 16px))}#end .in>.lead:has(+.cols[hidden]){grid-column:1/-1}
 #end .cols{display:contents}#end .cols>div:first-child{grid-column:2}
 #end .pair{grid-column:1/-1;grid-template-columns:subgrid;column-gap:28px}#end .pair>div{display:flex;flex-direction:column}
-#end .tb{flex:1;grid-auto-rows:minmax(min-content,3em);align-content:start}}
+#end .tb{flex:1;grid-auto-rows:minmax(min-content,2.6em);align-content:start}
+#end .stay .hero{padding-top:28px;gap:10px}#end .stay #pic{zoom:1.65;margin-bottom:6px}#end .stay h1{font-size:54px}#end .stay .hero p{font-size:18px}
+#end .stay #card{max-width:500px;margin-block:12px 8px;padding:17px;font-size:25px}#end .stay .acts button{font-size:20px;padding:12px 22px}
+#end .stay .won{max-width:460px;padding:14px 20px;gap:18px}#end .stay .won small{font-size:15px}#end .stay .won b{font-size:20px}
+#end .stay .more p{font-size:18px}#end .stay .more #moreb{min-height:66px;font-size:23px}#end .stay .more #again{font-size:18px;min-height:48px}}
+@media (min-width:900px) and (max-height:800px){#end .stay .hero{padding-top:18px;gap:5px}#end .stay #pic{zoom:1.35;margin-bottom:0}#end .stay h1{font-size:46px}#end .stay .hero p{font-size:17px;line-height:1.3}#end .stay #card{margin-block:8px;padding:13px;font-size:23px}}
+@media (min-width:900px) and (min-height:1001px){#end .stay #pic{zoom:2}#end .stay h1{font-size:58px}body.end #sky{height:clamp(240px,calc(100vh - var(--need,700px)),460px)}}
+@media (min-width:900px) and (max-height:660px){#end .stay .hero{padding-top:12px}#end .stay #pic{zoom:1.12}#end .stay h1{font-size:42px}}
+/* and the type grows with the window: --f is the size of ordinary text, 17px in a small window, 19 on most laptops, 21 on a full-size screen */
+@media (min-width:900px){
+body.end{--f:clamp(17px,calc(.55vw + 10.5px),22px)}
+#end h2{font-size:calc(var(--f)*1.6)}#end #cmp h2{font-size:calc(var(--f)*1.4)}#end .soft,#end .stay .hero p,#end .stay .more p{font-size:var(--f)!important}
+#end #seg button{font-size:calc(var(--f)*1.25);min-height:calc(var(--f)*2.9)}#end #find,#end #mymap{font-size:calc(var(--f)*1.05);min-height:calc(var(--f)*2.6)}
+#end details.p summary{grid-template-columns:calc(var(--f)*2.1) minmax(0,1fr) auto}#end .p .r,#end .p .ag{font-size:var(--f)}#end .p b{font-size:calc(var(--f)*1.3)}#end .p .tr{font-size:var(--f)}#end .p .mb{height:8px}
+#end .d{padding-left:calc(var(--f)*2.1 + 8px)}#end .d h3{font-size:calc(var(--f)*1.1)}#end .d li,#end .d p{font-size:var(--f)}#end .d li span,#end .d li em{font-size:calc(var(--f)*.92)}
+#end .tb{font-size:var(--f)}#end .tb button{font-size:calc(var(--f)*1.08)}#end .tb i{height:calc(var(--f)*.85)}
+#end summary.big{font-size:calc(var(--f)*1.3)}#end #mine button,#end #about{font-size:var(--f)}#end #mine span{font-size:calc(var(--f)*.92)}
+#end .stay .more .mbs #moreb{max-width:none}
+body.end #cap{font-size:calc(var(--f)*.9);bottom:4px}body.end #tip{font-size:calc(var(--f)*.9);max-width:380px}body.end #tip b{font-size:calc(var(--f)*1.1)}body.end #tip a.tomap,body.end #tip button{font-size:calc(var(--f)*.88)}}
 @media (max-width:899px){#far>:nth-child(n+4){display:none}}
 </style>
 </main>
@@ -1735,10 +1754,12 @@ const night=()=>{const t=document.documentElement.dataset.theme;return t?t==='da
 function skyName(s){const w=s.split(' ');if(W>620||w.length<2||cx.measureText(s).width<96)return[s];let R=null,b=1e9;for(let i=1;i<w.length;i++){const r=[w.slice(0,i).join(' '),w.slice(i).join(' ')],m=Math.max(...r.map(t=>cx.measureText(t).width));if(m<b){b=m;R=r}}return R}
 function draw(){if(!W)return;const N=night(),ring=N?'#fff':'#2b1040',halo=N?'#150b26':'#ffe1a1',gold=N?'#ffd36b':'#d6336c',ink=N?'#fff':'#2b1040';const end=st.v==='end',X=x=>W/2+x*(W/2-10),Y=y=>H/2+y*(H/2-12);cx.clearRect(0,0,W,H);const in5=new Set(top5.map(t=>t.e.p.x));
   cx.globalAlpha=end?.42:.92;cx.lineWidth=.9;cx.strokeStyle='#2b104099';for(const d of dots){if(in5.has(d.p.x))continue;cx.fillStyle=COL[d.p.t];cx.beginPath();cx.arc(X(d.x),Y(d.y),1.9+(d.p.k||1)*.44,0,7);cx.fill();if(!N)cx.stroke()}const sd=dots.find(d=>d.p.x===selX);if(sd&&!in5.has(selX)){cx.globalAlpha=1;cx.fillStyle=COL[sd.p.t];cx.beginPath();cx.arc(X(sd.x),Y(sd.y),6,0,7);cx.fill();cx.lineWidth=2;cx.strokeStyle=ring;cx.stroke()}cx.globalAlpha=1;tipAt(selX==='you'?YOU:sd);
-  cx.font='700 16px "Alegreya Sans",sans-serif';cx.textAlign='center';cx.lineJoin='round';
+  // on a wide screen the names grow with the window, like the rest of the results. If there's no room for "You" between the middle and the top name, it goes underneath
+  const wide=end&&W>=900,fs=wide?Math.max(18,Math.min(23,W*.0055+11.5)):16,g=fs-16,low=wide&&.6*(H/2-12)<2*fs+31;
+  cx.font=`700 ${fs}px "Alegreya Sans",sans-serif`;cx.textAlign='center';cx.lineJoin='round';
   for(const t of top5){cx.strokeStyle=gold;cx.globalAlpha=.75;cx.lineWidth=t.n?1.2:2.6;cx.beginPath();cx.moveTo(X(0),Y(0));cx.lineTo(X(t.x),Y(t.y));cx.stroke();cx.globalAlpha=1}
-  for(const t of top5){const x=X(t.x),y=Y(t.y);cx.fillStyle=COL[t.e.p.t];cx.beginPath();cx.arc(x,y,t.n?8:11,0,7);cx.fill();cx.lineWidth=2;cx.strokeStyle=ring;cx.stroke();const R=skyName(nm(t.e.p)),w=Math.max(...R.map(n=>cx.measureText(n).width))/2+4,lx=Math.max(w,Math.min(W-w,x)),ly=y+(t.n?25:29);cx.lineWidth=5;cx.strokeStyle=halo;R.forEach((n,k)=>cx.strokeText(n,lx,ly+k*17));cx.fillStyle=t.n?ink:gold;R.forEach((n,k)=>cx.fillText(n,lx,ly+k*17))}
-  cx.fillStyle=gold;cx.beginPath();cx.arc(X(0),Y(0),end?9:7,0,7);cx.fill();cx.lineWidth=5;cx.strokeStyle=halo;const uy=Y(0)-(end?14:13);if(selX==='you'){cx.lineWidth=2;cx.strokeStyle=ring;cx.stroke();cx.lineWidth=5;cx.strokeStyle=halo}cx.strokeText('You',X(0),uy);cx.fillText('You',X(0),uy)}
+  for(const t of top5){const x=X(t.x),y=Y(t.y);cx.fillStyle=COL[t.e.p.t];cx.beginPath();cx.arc(x,y,t.n?8:11,0,7);cx.fill();cx.lineWidth=2;cx.strokeStyle=ring;cx.stroke();const R=skyName(nm(t.e.p)),w=Math.max(...R.map(n=>cx.measureText(n).width))/2+4,lx=Math.max(w,Math.min(W-w,x)),ly=y+(t.n?25:29)+g;cx.lineWidth=5;cx.strokeStyle=halo;R.forEach((n,k)=>cx.strokeText(n,lx,ly+k*(17+g)));cx.fillStyle=t.n?ink:gold;R.forEach((n,k)=>cx.fillText(n,lx,ly+k*(17+g)))}
+  cx.fillStyle=gold;cx.beginPath();cx.arc(X(0),Y(0),end?9:7,0,7);cx.fill();cx.lineWidth=5;cx.strokeStyle=halo;const uy=low?Y(0)+fs+9:Y(0)-(end?14:13);if(selX==='you'){cx.lineWidth=2;cx.strokeStyle=ring;cx.stroke();cx.lineWidth=5;cx.strokeStyle=halo}cx.strokeText('You',X(0),uy);cx.fillText('You',X(0),uy)}
 // tap or point at a dot to see who it is; tapping the same spot again steps through dots that sit close together
 const spot=d=>{const q=top5.find(t=>t.e.p.x===d.p.x)||d;return[W/2+q.x*(W/2-10),H/2+q.y*(H/2-12)]};
 const YOU={p:{x:'you'},x:0,y:0};
@@ -1954,8 +1975,8 @@ $('cshare').hidden=!canShare()||apple;$('cshare').onclick=()=>{if(made)navigator
 $('csave').onclick=async()=>{if(!made)return;const file=cardFile();
   if(apple&&canShare()){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
   const a=document.createElement('a');a.href=URL.createObjectURL(made);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);$('csave').textContent='Check your downloads';setTimeout(()=>$('csave').textContent='Save this card',3000)};
-// how much room the result needs, from the bottom of the sky to just under Make your card
-const fit=()=>{const c=$('card');if(st.v==='end'&&!c.hidden)$('sky').style.setProperty('--need',Math.ceil(c.getBoundingClientRect().bottom-$('sky').getBoundingClientRect().bottom+14)+'px');if(st.v==='end')document.querySelector('.lead').style.setProperty('--lead',document.querySelector('.lead').offsetHeight+'px')};{const o=new ResizeObserver(fit);o.observe(document.querySelector('.hero'));o.observe(document.querySelector('.lead'))}
+// how much room the result needs, from the bottom of the sky to just under Make your card. Measured from .lead, because .stay moves when the page is scrolled
+const fit=()=>{const c=$('card');if(st.v==='end'&&!c.hidden)$('sky').style.setProperty('--need',Math.ceil(c.getBoundingClientRect().bottom-document.querySelector('.stay').getBoundingClientRect().top+document.querySelector('.lead').getBoundingClientRect().top-$('sky').getBoundingClientRect().bottom+14)+'px');if(st.v==='end')document.querySelector('.stay').style.setProperty('--lead',document.querySelector('.stay').offsetHeight+'px')};{const o=new ResizeObserver(fit);o.observe(document.querySelector('.hero'));o.observe(document.querySelector('.stay'))}
 function end(){if(!PH){$('card').hidden=true;pic(null);$('h0').textContent='';$('h1').textContent=bad?'The philosophers didn’t load':'One moment…';$('h2').textContent=bad?'Your answers are saved. Reload the page to see your result.':'';for(const s of document.querySelectorAll('.cols,#more'))s.hidden=true;return}
   for(const s of document.querySelectorAll('.cols,#more'))s.hidden=false;res=score(PH,st.mode,st.ans,st.dbl);
   $('seg').innerHTML=[['major','Major figures'],['living','Living'],['all','Everyone'],...(view[0]==='t'?[[view,TR[+view.slice(1)]]]:[])].map(([k,t])=>`<button data-v="${k}" aria-pressed="${view===k}">${t}</button>`).join('');
