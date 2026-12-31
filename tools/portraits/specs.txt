@@ -21,11 +21,10 @@ Cicero:mSg--t
 Diogenes:mwgf-ak
 Democritus:mSgf-tj;Lucretius:msb--t;Zeno of Citium:tckf-tN;Seneca:mSg--tW;Epictetus:mcbf-a;Marcus Aurelius:mcbf-t
 Plotinus:mSgf-tN
-Boethius:msb--t;Anselm:lsg-Oh;Abelard:lsb-Oh;Eriugena:lLrsHh;Peter Lombard:lsg-Ch
-Albert the Great:lsg-Hh;Henry of Ghent:lsb-Cx;Grosseteste:lSwsCh;Marsilius of Padua:msk-Vx
-Duns Scotus:lsb-Oh;Bonaventure:msk-Vh;Roger Bacon:lSwlHh;Llull:mSwlHh;Ockham:lsb-OhN;Buridan:lsb-Cx
-Suárez:msgoOh;Molina:msg-Ch;Vitoria:msk-Oh;Las Casas:mSw-Oh
-Meister Eckhart:lsb-Hh;Nicholas of Cusa:lsg-Cx;Simone Weil:lwk--rGF
+Boethius:msb--t;Anselm:lsg-Oh;Abelard:lsb-Oh
+Ockham:lsb-OhN
+Suárez:msgoOh;Vitoria:msk-Oh;Las Casas:mSw-Oh
+Simone Weil:lwk--rGF
 Machiavelli:msk--hkN;Erasmus:lsg-Vh;Thomas More:lsb-Vx;Bodin:msgfCc;Pico:lLr-Vx;Bruno:msksHh;Ficino:lLg-Cx
 Luther:lsb-VhW;Calvin:lsblCcN;Jonathan Edwards:lWg--cn
 Malebranche:lLg--cN;Du Châtelet:lubxxdF;Wolff:lWw--v;Mendelssohn:msk--vG;Baumgarten:lWw--v
@@ -72,16 +71,15 @@ Rawls:lpg--sN;H. L. A. Hart:lwg--s;Dworkin:lSw--sG;Berlin:lBk--sGW;Raz:lSwf-nG
 Anscombe:lug--nFn;Murdoch:lbg--dF;MacIntyre:lSw--nG;Philippa Foot:lbw--dF
 R. M. Hare:lSw--sG;Frankfurt:lSwf-sG;Judith Jarvis Thomson:lbw--dGF;Mackie:lsg--sG;Bernard Williams:lpg--nk;Derek Parfit:lwwx-nN
 Kelsen:lSw--sG
-Christine de Pizan:lub-DdF;Iris Marion Young:lbg--dFj;Harding:lbw--dF;Astell:lubxDdF
+Iris Marion Young:lbg--dFj;Harding:lbw--dF;Astell:lubxDdF
 Darwin:lSwl-s;Spencer:lSwm-s;Emerson:lpb--vN;Thoreau:lpbm-v
 Peirce:lpgf-s;William James:lSbf-s;Dewey:lpgz-sG;Rorty:lpw--sn;Santayana:mBkz-s;Addams:lug--dF;George Herbert Mead:lSgf-sG;C. I. Lewis:lSgz-s
-Zera Yacob:kswfDx;Amo:kW k--v;Hountondji:ksg--nG;Wiredu:ksg--sG;Mudimbe:ksgs-sG;Gyekye:kSg--xG;Kagame:ksk--hG;Oruka:kakz-s
+Amo:kW k--v;Hountondji:ksg--nG;Wiredu:ksg--sG;Mudimbe:ksgs-sG;Gyekye:kSg--xG;Kagame:ksk--hG;Oruka:kakz-s
 Fanon:ksk--s;C. L. R. James:ksw--sG;Senghor:kBk--sG;Césaire:kSg--sG;Glissant:ksgz-n;Blyden:ksgf-v
 Du Bois:nBgo-sn;Douglass:kwgf-vn;M. L. King:ksk z-s;Alain Locke:ks---sG
 Anna Julia Cooper:nug--dF;bell hooks:kck--dGFj
 Freire:mSwf-nG;Gutiérrez:tpw--hG;Dussel:mpwf-n
 Sor Juana:mkk-DhF;Mariátegui:mpk--s;Bello:lsg--v;Vasconcelos:mSgz-sG;Zea:mpg--sG;Anzaldúa:tsk--nFj;Martí:mpkz-s
-Nezahualcóyotl:nLk-Yx
 Solovyov:lLgl-s;Dostoevsky:lSbl-s;Tolstoy:lSwl-xn;Berdyaev:lLgo-sV;Bakhtin:lSwf-sG
 Charles Taylor:lswz-n;Spivak:nbg--dGFj;Badiou:lpw--n;Chomsky:lpg--nG;McDowell:lSg--nG;van Fraassen:lpwf-n;Thomas Nagel:lSw--nG;Kymlicka:lpb--n;Peter Singer:lSg--nG;Amartya Sen:npw--sG;Scanlon:lSw--sG;Judith Butler:lpg--sF;Haraway:lcw--dGFj;Gilligan:lbg--dFj;Nussbaum:lby--dFj;Pateman:lbw--dGF;MacKinnon:lLg--sF;Wynter:nag--dFj;Angela Davis:nag--rFj;Patricia Hill Collins:kag--dGFj;Tu Weiming:esg--sG;Tenzin Gyatso (14th Dalai Lama):eBg--aGj;Vandana Shiva:nug--dF;Nasr:mswl-s;Taylor Carman:lsb--n;Steven Crowell:lsg--sG;Martin Hägglund:lsb--n;Meillassoux:lsk--s;Markus Gabriel:lpbm-n;Maurizio Ferraris:mSg--sG;Ray Brassier:mBks-n;André Comte-Sponville:lsg--nj;John Perry:lSw--sG;Swinburne:lpw--s;Hartry Field:lSgs-nG;van Inwagen:lSws-sG;Patricia Churchland:lbw--dFj;Paul Churchland:lpw--nG;Priest:lSwl-nGj;Horgan:lpg--sG;Yablo:lcg--nG;Kitcher:lSgs-sG;David Chalmers:lLwu-ju;Timothy Williamson:lSg--sG;David Papineau:lpw--nG;Dupré:lpg--nG;Galen Strawson:lcg--n;Michael Tye:lSg--n;Carruthers:lsg--sG;Stump:lbg--dGF;Wolterstorff:lSw--sG;Colin McGinn:lsg--n;Michael Devitt:lSw--nG;Jesse Prinz:lsb--nj;Neil Levy:lBbs-nG;Nathan Salmón:msg--sG;Peter Unger:lSwf-n;Barry Loewer:lzg--g;Barry Smith (ontologist):lSwf-sG;Kent Bach:lSg--n;Edouard Machery:lsb--n;Eric Schwitzgebel:lpbs-nGj;Alexander Bird:lsg--s;James Ladyman:lLbs-n;Alex Rosenberg:lSws-nG;JC Beall:lBbf-nj;Christopher Hitchcock:lpg--nG;Mohan Matthen:nSg--sG;Roy Sorensen:lpg--nG;Berit Brogaard:lLy--dF;Owen Flanagan:lpw--nj;Derk Pereboom:lsg--sG;Paul Thagard:lSws-nG;Duncan Pritchard:lBbs-nj;Jerrold Levinson:lSg--sG;Georges Rey:lpw--nG;Kris McDaniel:lpbf-n;Graham Oppy:lSgs-nG;Richard Dawkins:lpw--n;Jennifer Hornsby:lbg--dF;Michael Weisberg:lsb--sG;Agustín Rayo:mpks-n;Carrie Jenkins:lLr--dGF;Susanna Schellenberg:lLy--dF;Sarah Moss:lLb--dFj;R. A. Briggs:lsb--nG;John Greco:msg--sG;Sanford Goldberg:lBkf-nG;Katalin Farkas:lbb--dF;Angela Mendelovici:mLk--dF;Philip Goff:lsr--nj;Jakob Hohwy:lsy--n;Joseph Levine:lSgf-nG;David Wallace:lpbs-nG;Jenann Ismael:mLk--dF;Oliver Pooley:lsb--n;Brian Leftow:lSgf-sG;Alexander Pruss:lsbf-n;Edward Feser:lpkf-n;Gonzalo Rodriguez-Pereyra:mpk--sG;Ned Markosian:msg--nj;Catarina Dutilh Novaes:mck--dFj;Jeffrey King:lSg--n;Zoltán Gendler Szabó:lsgs-nG;Dominic McIver Lopes:msk--nG;Massimo Pigliucci:mBbs-nG;A. C. Grayling:lLw--sG;Sam Harris:lpk--nn;Michael P. Lynch:lsg--nG;Béatrice Longuenesse:lbg--dF;William Lane Craig:lpgs-sn;Dean Zimmerman:lsb--nG;James Hawthorne:lcgf-n;Robert Pippin:lSws-sG;Christian Coseru:lsks-n;Julian Baggini:lBks-nG;Raymond Tallis:lSwf-s;Arif Ahmed:nsk--sG;Colin Allen:lsg--nG;Ned Hall:lsb--n;Kristie Miller:lsy--dF;Yitzhak Melamed:lsks-nG;Bence Nanay:lpb--n;Matthew McGrath:lsb--nj;Wolfgang Spohn:lSwf-nG;David Sosa:mpk--sG;Robert Hanna:lLgf-n;Lawrence Shapiro:lSgs-nG;Maudemarie Clark:lbg--dGF;Randolph Clarke:lsg--sG;Robert Rupert:lsb--nG;Jonathan Cohen:lsk--nG;Branden Fitelson:lBbs-nG;Jeremy Fantl:lsbs-n;Howard Robinson:lSws-sG;Andrew Chignell:lpb--nj;William Seager:lSwf-nG;Anya Plutynski:lbb--dF;David Danks:lsbs-nG;Geoffrey Hellman:lSwf-sG;Robert Williams:lsb--n;Manuel García-Carpintero:mSgs-sG;Alastair Norcross:lBks-nj;Torbjörn Tännsjö:lpw--nG;Michael Huemer:mpk--nG;Jason Brennan:lsb--nj;Philip Pettit:lSwf-sG;Peter Vallentyne:lSgf-nG;Kok-Chor Tan:epk--sG;Blackburn:lSw--sj;Korsgaard:lbg--dF;Elizabeth Anderson:lsg--dGF;Railton:lSgf-sG;Allen Wood:lSwf-sG;Susan Wolf:lbg--dFj;David Enoch:mBks-nG;MacAskill:lsbs-nj;Nancy Fraser:lcg--dGF;David Brink:lsg--s;Thomas Hurka:lSg--sG;Roger Crisp:lsg--sG;Fred Feldman:lSwf-nG;Shelly Kagan:lSgf-nG;Ralph Wedgwood:lsb--sG;Frances Kamm:lcb--dF;Gary Watson:lSw--sG;Chandran Kukathas:npg--sG;Rosalind Hursthouse:lsw--dGF;Alice Crary:lLb--dF;Thaddeus Metz:lBbs-nG;Dale Jamieson:lSwf-nG;Lori Gruen:lcg--dF;Gary Francione:lpg--sG;Mark Greenberg:lsk--nG;Brian Leiter:lsg--sG;John Finnis:lpw--s;Douglas Portmore:lsb--nG;Mark C. Murphy:lsb--sG;Wlodek Rabinowicz:lSwf-sG;Chris Heathwood:lsb--nj;James Dreier:lSgf-nG;George Sher:lSwf-sG;Andrews Reath:lsg--sG;Cheshire Calhoun:lsg--dGF;Sally Haslanger:lsg--dGFj;Sara Ahmed:nck--dGF;Cornel West:kago-sGj
 Joseph Heath:lik--sju
