@@ -1,4 +1,4 @@
-150 major figures not yet redrawn from a picture (many ancient and medieval ones have no real portrait):
+149 major figures not yet redrawn from a picture (many ancient and medieval ones have no real portrait):
 
 Mozi
 Xunzi
@@ -132,7 +132,6 @@ Henry of Ghent
 Robert Grosseteste
 Ramon Llull
 Marsilius of Padua
-Marsilio Ficino
 Hans Blumenberg
 Alexander Baumgarten
 Samuel Pufendorf
