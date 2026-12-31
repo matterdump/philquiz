@@ -36,7 +36,7 @@ The quiz page says more under "How this works, and how far to trust it". The qui
 | `art.js` | Animated pictures for the answers. Switched off for now. |
 | `tools/portraits/` | The scripts that draw the portraits. See its README. |
 | `tools/answers/` | The sources for the answers that have been looked up, and a test of the matching. |
-| `checks/` | `scan-sensitive.sh`. Run it before every commit. |
+| `checks/` | `scan-sensitive.sh`: run it before every commit. `proposed.sh`: lists the changes that visitors have proposed to the map. |
 | `LICENSE.md`, `LICENSES/` | What others may do with the quiz. |
 
 There's nothing to install or build. To try it on your own computer, run `python3 -m http.server 8765 --bind 127.0.0.1` in this folder and open http://127.0.0.1:8765/. Opening `index.html` directly won't work, because the page has to load the two data files.
