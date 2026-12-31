@@ -79,13 +79,15 @@ Each answer is the number of the option, then a letter for where it came from. `
 
 - **Closest to you:** the score is halfway between plain weighted agreement and a version that treats every answer as odds. A school's usual view counts as likely, not certain, and a blank is filled by how the person's school tends to answer.
 - **Don't blank out the answers that are only a school's view.** When that was tried in a simulation, thinly documented philosophers almost never came up.
+- **How sure someone is:** the bar runs from 0 to 100 and starts at 50, where it changes nothing. In the odds half it sets how likely the answer isn't their settled view (80% for a guess, 25% in the middle, 5% when certain). In the agreement half, and for "Furthest from you", it sets the weight (half, 1, double). Stronger settings gave more variety but found the right person less often when people's sureness had nothing to do with their real views.
 - **Furthest from you:** ranks people by how opposed their answers are (`const APART`). How far apart two answers are is an AI's judgement, so corrections are welcome.
-- Run `python3 tools/answers/test-matching.py` before and after any change to the matching, and put both results in the pull request.
+- Run `python3 tools/answers/test-matching.py` before and after any change to the matching, and put both results in the pull request. It shows how often the quiz finds the right person, and how varied the first places are.
 
 ## Rules for how it behaves
 
 - It moves on only when you press Next. Back and "None of these, or not sure" are always there, and swiping back goes to the last question.
 - Going back never loses an answer, even one picked without pressing Next. The exception is changing an answer from the results, where the button says Cancel.
+- The "How sure are you?" bar is on every question and never has to be touched: it starts in the middle, and Next works without it. On a phone it takes no more height than the box it replaced, so Next stays within reach. It rests when the answer is "None of these, or not sure".
 - Survey results show only after you've answered, so they don't steer you.
 - You can't swap your match. Getting who you get is part of the fun.
 - On the results page and on both cards, the buttons go Major figures, Living, Everyone.
