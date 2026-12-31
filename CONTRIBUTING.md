@@ -35,6 +35,7 @@ If you use an AI tool, point it at this file first. Check what it writes, becaus
 | The list of traditions | `index.html`, search for `...TRF]=` |
 | The matching | `index.html`, between `/*CORE*/` and `/*END*/` |
 | A test of the matching, to run before and after changing it | `tools/answers/test-matching.py` |
+| The map of dots | `index.html`, search for `// the field of dots` |
 | The results card's styles and backgrounds | `index.html`, search for `const SKINS=` and `const MOTIF=` |
 | "How this works" | `index.html`, search for `id="about"` |
 | A portrait | `tools/portraits/`, never `index.html` |
@@ -84,9 +85,11 @@ Each answer is the number of the option, then a letter for where it came from. `
 ## Rules for how it behaves
 
 - It moves on only when you press Next. Back and "None of these, or not sure" are always there, and swiping back goes to the last question.
+- Going back never loses an answer, even one picked without pressing Next. The exception is changing an answer from the results, where the button says Cancel.
 - Survey results show only after you've answered, so they don't steer you.
 - You can't swap your match. Getting who you get is part of the fun.
-- On the results page, the buttons go Major figures, Living, Everyone.
+- On the results page and on both cards, the buttons go Major figures, Living, Everyone.
+- The map of dots can be dragged, and zoomed with the wheel, a pinch or its buttons. It leans a little after the mouse, and zooms in a little on a dot you point at or tap. It must never stop someone scrolling the page: the wheel zooms in only when the page is at its top, and one finger moves the map up or down only once it's zoomed in. People who ask for less motion don't get the leaning or the zoom on pointing.
 - Keep "How this works" honest and up to date with any change to the matching or the answers.
 
 ## Rules for the results card
@@ -94,6 +97,7 @@ Each answer is the number of the option, then a letter for where it came from. `
 - Five styles, each with its own background: Night (constellations), Sunshine (sunrise), Bubblegum (the philosopher's emoji), Ocean (ripples) and Marble (geometry). Bubblegum is the default.
 - No words in the backgrounds, and no scores.
 - The closest philosopher goes at the top, then the top five and the traditions, then the quiz's address in large type.
+- Both cards come in three versions: Major figures, Living and Everyone.
 - The first quiz's card is called "My Philosophy Wrapped".
 - The survey card is called "My PhilPapers Survey Wrapped" and has "My hottest take", the answer that the fewest philosophers share.
 

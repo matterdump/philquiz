@@ -16,7 +16,7 @@ S=[('aristotle','Marble',0,['Aristotle','Galen','Chrysippus','Zeno of Citium','S
 ('singer','Sunshine',1,['Peter Singer','Kang Youwei','Śāntideva','Dōgen','Godwin'],['Mahāyāna','Zen','Yogācāra and Buddhist logic','Madhyamaka','Analytic ethics and political philosophy'],[5,'External world','skepticism']),
 ('wollstonecraft','Sunshine',0,['Wollstonecraft','ʿAbduh','Gyekye','Condillac','Reid'],['Modern Islamic thought','British moralists and Scottish Enlightenment','Classical liberalism','African philosophy','The Enlightenment'],None)]
 h=open(ROOT+'/index.html',encoding='utf-8').read()
-a="// the survey quiz's card comes in two versions";assert h.count(a)==1
+a="// both quizzes' cards come in three versions";assert h.count(a)==1
 h=h.replace(a,"window.__mk=async(sk,sv,N,T,H)=>{const by=n=>{const p=PH0.find(p=>p.n===n);if(!p)throw Error('no '+n);return{p}},t=n=>{const i=TR.indexOf(n);if(i<0)throw Error('no '+n);return{t:i}};__shot={sv:!!sv,l:N.map(by),T:T.map(t)};__hot=H&&{pct:H[0],topic:H[1],said:H[2]};skin=sk;return(await card(SKINS[sk])).toDataURL()};let __shot=null,__hot=null;\n"+a)
 h=h.replace("function pickShot(){","function pickShot(){if(__shot)return __shot;").replace("function hottest(){","function hottest(){if(__hot)return __hot;")
 h=h.replace('</head>','<style>'+css+'</style></head>') if '</head>' in h else h.replace('<body','<style>'+css+'</style><body',1)

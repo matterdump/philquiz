@@ -18,7 +18,7 @@ a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .won{text-decoration:none;display:flex;align-items:center;gap:14px;margin:12px auto;max-width:420px;padding:10px 14px;border:1px solid #ffd36b;border-radius:12px;background:#17191f;color:#f3f1eb;text-align:left}
 #cbox{border:0;border-radius:18px;padding:12px;width:min(92vw,420px);max-height:96vh;background:var(--bg);color:var(--ink)}#cbox::backdrop{background:#000b}
-#who{display:flex;gap:8px;margin-top:10px}#who[hidden]{display:none}#who button{flex:1;padding:9px;border:2px solid var(--line);border-radius:10px;background:none;color:inherit;font:700 15px "Alegreya Sans",sans-serif;cursor:pointer}#who button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+#who{display:flex;gap:8px;margin-top:10px}#who[hidden]{display:none}#who button{flex:1;padding:9px;border:2px solid var(--line);border-radius:10px;background:none;color:inherit;font:700 15px "Alegreya Sans",sans-serif;cursor:pointer}#who button:disabled{opacity:.4;cursor:default}#who button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 #cimg{display:block;height:min(60vh,660px);aspect-ratio:9/16;max-width:100%;margin:0 auto;border-radius:12px;object-fit:contain}
 #skins{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}#skins button{border:2px solid var(--line);border-bottom:6px solid var(--a);border-radius:10px;padding:6px 9px;font:700 14px "Alegreya Sans",sans-serif;cursor:pointer}#skins button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
 #cbox .row{display:flex;gap:10px}#cbox .row button{padding:12px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit;font:700 17px "Alegreya Sans",sans-serif;cursor:pointer}#csave{flex:1;background:#ffd36b!important;color:#17191f!important;border-color:#ffd36b!important}
@@ -30,13 +30,13 @@ a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(-
 @media(prefers-reduced-motion:reduce){.won span{animation:none}}
 </style></head><body>
 <style>
-#sky{background:var(--night);color:#e8eaf0;position:relative;height:clamp(150px,27vh,340px)}#sky canvas{display:block;width:100%;height:calc(100% - 28px)}#sky canvas{cursor:pointer;-webkit-tap-highlight-color:transparent}#tip{position:absolute;left:0;top:0;width:max-content;max-width:min(250px,86vw);background:#fff;color:#17191f;border-radius:7px;padding:8px 12px;font-size:15px;line-height:1.25;box-shadow:0 2px 14px #000a;pointer-events:none}#tip b{display:block;font-size:18px;font-weight:800;line-height:1.15}a.tomap{display:inline-block;border:1px solid currentColor;border-radius:7px;padding:7px 13px;font-size:16px;font-weight:700;line-height:1.25;color:inherit;text-decoration:none}a.tomap[hidden]{display:none}a.tomap:hover{text-decoration:underline;text-underline-offset:3px}#tip a.tomap{pointer-events:auto;display:block;margin-top:6px;font-size:14px;padding:5px 9px}#tip button{pointer-events:auto;display:block;margin-top:6px;background:#17191f;color:#fff;border-color:#17191f;font-weight:700;font-size:15px;padding:6px 12px}
+#sky{background:var(--night);color:#e8eaf0;position:relative;height:clamp(150px,27vh,340px)}#sky canvas{display:block;width:100%;height:calc(100% - 28px)}#sky canvas{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#tip{position:absolute;left:0;top:0;width:max-content;max-width:min(250px,86vw);background:#fff;color:#17191f;border-radius:7px;padding:8px 12px;font-size:15px;line-height:1.25;box-shadow:0 2px 14px #000a;pointer-events:none}#tip b{display:block;font-size:18px;font-weight:800;line-height:1.15}a.tomap{display:inline-block;border:1px solid currentColor;border-radius:7px;padding:7px 13px;font-size:16px;font-weight:700;line-height:1.25;color:inherit;text-decoration:none}a.tomap[hidden]{display:none}a.tomap:hover{text-decoration:underline;text-underline-offset:3px}#tip a.tomap{pointer-events:auto;display:block;margin-top:6px;font-size:14px;padding:5px 9px}#tip button{pointer-events:auto;display:block;margin-top:6px;background:#17191f;color:#fff;border-color:#17191f;font-weight:700;font-size:15px;padding:6px 12px}
 #cap{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:14px;color:#b9c0cd;text-shadow:0 0 5px #0d1016,0 0 5px #0d1016;pointer-events:none;padding:0 16px}
 body.start #sky{height:clamp(240px,44vh,460px)}body.end #sky{height:clamp(280px,46vh,460px)}body.end #why{display:none}
 @media(min-width:900px){body.ask main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:100vh}body.ask #sky{height:100%;min-height:100vh}body.ask #ask{align-self:start;width:100%}}
 </style>
 <main>
-<div id="sky"><button id="theme" type="button"></button><canvas id="cv" role="img" aria-label="Philosophers shown as dots around you. Closer dots agree with you more."></canvas><p id="cap">Closer means you agree. Tap a dot to see who.</p><div id="tip" role="status" hidden></div></div>
+<div id="sky"><button id="theme" type="button"></button><canvas id="cv" role="img" aria-label="Philosophers shown as dots around you. Closer dots agree with you more."></canvas><p id="cap">Closer means you agree. Tap a dot to see who<span class="wd">, or drag and zoom</span>.</p><div id="zoom" role="group" aria-label="Move the map of dots"><button id="zall" type="button" aria-label="Show the whole map" title="Show the whole map" hidden>⤢</button><button id="zout" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="zin" type="button" aria-label="Zoom in" title="Zoom in">+</button></div><div id="tip" role="status" hidden></div></div>
 <style>
 #start .in{display:grid;gap:14px;text-align:center;justify-items:center}#start p{max-width:56ch}#start #intro{max-width:none;text-wrap:balance}#sample{margin:6px 0 0;display:grid;gap:6px;justify-items:center;perspective:900px}#sample button{padding:0;border:0;background:none;border-radius:16px;width:min(250px,70vw)}#sample img{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:16px;box-shadow:0 8px 26px #0006;transition:transform .23s ease-in}#sample figcaption{font-size:14px;color:var(--soft)}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,330px));grid-auto-rows:1fr;gap:10px;justify-content:center;width:100%}.two button{padding:12px 16px;line-height:1.25}.two .st{display:block;font-weight:800;margin-top:4px}.two b{display:block;font-size:20px;font-weight:800}.two span{font-size:15px;font-weight:500}
 /* on a wide screen the sample card has the right side of the page, top to bottom, and the dots and the start page share the left */
@@ -179,7 +179,7 @@ h1{letter-spacing:-.01em}.two span small{display:block;font-size:.8em;font-weigh
 h1,h2{color:var(--ink)}
 #theme{position:absolute;top:10px;right:10px;z-index:7;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:var(--panel);border:2.5px solid var(--edge);box-shadow:0 3px 0 var(--edge);font-size:22px;line-height:1}
 @media(max-width:899px),(pointer:coarse){#theme{position:fixed;top:max(10px,env(safe-area-inset-top))}}
-#sky{background:var(--sky);color:var(--ink);border-bottom:3px solid var(--edge)}#cap{color:var(--ink);text-shadow:0 0 5px var(--sky),0 0 5px var(--sky);font-weight:700}
+#sky{background:var(--sky);color:var(--ink);border-bottom:3px solid var(--edge)}#zoom{position:absolute;right:10px;bottom:32px;z-index:5;display:flex;gap:6px}#zoom button{width:38px;height:38px;min-height:0;padding:0;border-radius:50%;background:var(--panel);color:var(--ink);border:2.5px solid var(--edge);box-shadow:0 3px 0 var(--edge);font:800 22px/1 "Alegreya Sans",sans-serif;display:grid;place-items:center}#zoom button[hidden]{display:none}#zoom button:disabled{color:color-mix(in srgb,var(--ink) 35%,var(--panel));cursor:default}@media(max-width:899px){#cap .wd{display:none}}#cap{color:var(--ink);text-shadow:0 0 5px var(--sky),0 0 5px var(--sky);font-weight:700}
 #start h1{font-size:clamp(36px,8vw,62px)}
 .two button{border-radius:22px;color:#2b1040;background:#ffd36b}.two #bpp{background:#ff8fb1}.two button b{font-size:23px}.two button:hover{filter:brightness(1.06);border-color:var(--edge)}
 #sample button{box-shadow:none}#sample img{border:3px solid var(--edge)}
@@ -1803,37 +1803,80 @@ function place(r){ // angle = tradition, distance = how far down the ranking
   dots=r.map((e,n)=>{const an=from[e.p.t]+rnd(e.p.x)*cnt[e.p.t]/r.length*2*Math.PI,q=blank?rnd(e.p.x+999):n/r.length,rr=.17+.83*Math.sqrt(q),d=old.get(e.p.x)||{p:e.p,x:Math.cos(an)*1.25,y:Math.sin(an)*1.25};d.tx=Math.cos(an)*rr;d.ty=Math.sin(an)*rr;return d});
   top5=[];if(st.v==='end'){const l=shown().slice(0,5).map((e,n)=>({e,n}));l.sort((p,q)=>p.e.p.t-q.e.p.t||p.n-q.n);l.forEach((o,k)=>{const an=-Math.PI/2+k*2*Math.PI/l.length;top5.push({...o,x:Math.cos(an)*.56,y:Math.sin(an)*.6})})}
   kick()}
+// where the map is. cam is where you've put it (k: zoom, x and y: how far it's moved), lean is the little zoom towards a dot you point at or tap,
+// and now is what's on the screen, which eases towards whichever applies. drift is how far the map leans after the mouse, to show that it moves
+const cam={k:1,x:0,y:0},now={k:1,x:0,y:0},drift={x:0,y:0,tx:0,ty:0},ZMAX=8;let lean=null,rest=0,drag=null;
+const RX=()=>W/2-10-(hasMouse.matches&&!calm.matches?8:0),RY=()=>H/2-12-(hasMouse.matches&&!calm.matches?Math.min(6,H*.03):0);
+const hasMouse=matchMedia('(hover:hover) and (pointer:fine)');
+const SX=x=>W/2+x*RX()*now.k+now.x+drift.x,SY=y=>H/2+y*RY()*now.k+now.y+drift.y;
+// the map can go a little past its edge, but never out of sight
+const bound=c=>{const f=(v,s)=>{const m=s*(c.k-1)/2+s*.25;return Math.max(-m,Math.min(m,v))};c.x=f(c.x,W);c.y=f(c.y,H);return c};
+const moved=()=>cam.k>1.001||Math.abs(cam.x)+Math.abs(cam.y)>1;
+function zoomed(){$('zall').hidden=!moved()&&!lean?.pin;$('zout').disabled=!moved();$('zin').disabled=cam.k>=ZMAX-.01;cv.style.touchAction=cam.k>1.001?'none':'pan-y';kick()}
+// zoom in a little and keep the dot where it is on the screen
+function leanTo(x,pinned){const d=x==='you'?YOU:dots.find(d=>d.p.x===x);if(!d||(calm.matches&&!pinned))return;const[sx,sy]=spot(d),k=Math.min(ZMAX,cam.k+(pinned?.5:.25)),q=top5.find(t=>t.e.p.x===x)||d;
+  lean={...bound({k,x:sx-drift.x-W/2-q.x*RX()*k,y:sy-drift.y-H/2-q.y*RY()*k}),pin:pinned,sx,sy};zoomed()}
+function unlean(){clearTimeout(rest);if(lean){lean=null;zoomed()}}
+// moving the map by hand starts from what's on the screen
+function take(){clearTimeout(rest);Object.assign(cam,{k:now.k,x:now.x,y:now.y});lean=null}
+function zoomAt(k,sx,sy,at1){if(lean){Object.assign(cam,{k:lean.k,x:lean.x,y:lean.y});lean=null}clearTimeout(rest);k=Math.max(1,Math.min(ZMAX,k));const qx=sx-W/2-drift.x,qy=sy-H/2-drift.y,f=k/cam.k;
+  cam.x=qx-(qx-cam.x)*f;cam.y=qy-(qy-cam.y)*f;cam.k=k;if(k<1.001){cam.k=1;cam.x=cam.y=0}bound(cam);if(at1)Object.assign(now,cam);zoomed()}
+function whole(){lean=null;clearTimeout(rest);Object.assign(cam,{k:1,x:0,y:0});zoomed()}
+function glide(){const t=lean||cam,go=(o,k,v,r,e)=>{const d=v-o[k];if(calm.matches||Math.abs(d)<e){o[k]=v;return false}o[k]+=d*r;return true};
+  return[go(now,'k',t.k,.16,.001),go(now,'x',t.x,.16,.15),go(now,'y',t.y,.16,.15),go(drift,'x',drift.tx,.12,.1),go(drift,'y',drift.ty,.12,.1)].some(Boolean)}
 function kick(){if(!raf)raf=requestAnimationFrame(tick)}
-function tick(){raf=0;let mv=false;for(const d of dots){const dx=d.tx-d.x,dy=d.ty-d.y;if(calm.matches||Math.abs(dx)+Math.abs(dy)<.002){d.x=d.tx;d.y=d.ty}else{d.x+=dx*.13;d.y+=dy*.13;mv=true}}for(const[x,v]of swell){const t=x===selX||x===hovX?1:0,n=calm.matches||Math.abs(t-v)<.03?t:v+(t-v)*.28;n||t?swell.set(x,n):swell.delete(x)}draw();if(mv)kick()}
+function tick(){raf=0;let mv=glide();for(const d of dots){const dx=d.tx-d.x,dy=d.ty-d.y;if(calm.matches||Math.abs(dx)+Math.abs(dy)<.002){d.x=d.tx;d.y=d.ty}else{d.x+=dx*.13;d.y+=dy*.13;mv=true}}for(const[x,v]of swell){const t=x===selX||x===hovX?1:0,n=calm.matches||Math.abs(t-v)<.03?t:v+(t-v)*.28;n||t?swell.set(x,n):swell.delete(x)}draw();if(mv)kick()}
 const night=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
 // on a phone a long name goes on two lines, so that neighbours don't run into each other
 function skyName(s){const w=s.split(' ');if(W>620||w.length<2||cx.measureText(s).width<96)return[s];let R=null,b=1e9;for(let i=1;i<w.length;i++){const r=[w.slice(0,i).join(' '),w.slice(i).join(' ')],m=Math.max(...r.map(t=>cx.measureText(t).width));if(m<b){b=m;R=r}}return R}
-function draw(){if(!W)return;const N=night(),ring=N?'#fff':'#2b1040',halo=N?'#150b26':'#ffe1a1',gold=N?'#ffd36b':'#d6336c',ink=N?'#fff':'#2b1040';const end=st.v==='end',X=x=>W/2+x*(W/2-10),Y=y=>H/2+y*(H/2-12);cx.clearRect(0,0,W,H);
+function draw(){if(!W)return;const N=night(),ring=N?'#fff':'#2b1040',halo=N?'#150b26':'#ffe1a1',gold=N?'#ffd36b':'#d6336c',ink=N?'#fff':'#2b1040';const end=st.v==='end',X=SX,Y=SY,zs=Math.sqrt(now.k),off=(x,y)=>x<-20||y<-20||x>W+20||y>H+20;if(lean?.pin&&(!pin||selX!=='you'&&!dots.some(d=>d.p.x===selX)))unlean();cx.clearRect(0,0,W,H);
   // on a wide screen the dots are bigger, and the one under the pointer, or whose card is open, swells
-  const wd=wideWin.matches,sw=x=>swell.get(x)||0,dr=d=>(1.9+(d.p.k||1)*.44)*(wd?1.4:1);if(!wd)swell.clear();else{for(const x of[selX,hovX])if(x!==null&&!swell.has(x))swell.set(x,0);for(const[x,v]of swell)if(v!==(x===selX||x===hovX?1:0)){kick();break}}
+  const wd=wideWin.matches,sw=x=>swell.get(x)||0,dr=d=>(1.9+(d.p.k||1)*.44)*(wd?1.4:1)*zs;if(!wd)swell.clear();else{for(const x of[selX,hovX])if(x!==null&&!swell.has(x))swell.set(x,0);for(const[x,v]of swell)if(v!==(x===selX||x===hovX?1:0)){kick();break}}
   const in5=new Set(top5.map(t=>t.e.p.x));
-  cx.globalAlpha=end?.42:.92;cx.lineWidth=.9;cx.strokeStyle='#2b104099';for(const d of dots){if(in5.has(d.p.x))continue;cx.fillStyle=COL[d.p.t];cx.beginPath();cx.arc(X(d.x),Y(d.y),dr(d),0,7);cx.fill();if(!N)cx.stroke()}const sd=dots.find(d=>d.p.x===selX);for(const d of wd?dots.filter(d=>swell.has(d.p.x)):sd?[sd]:[]){if(in5.has(d.p.x))continue;const v=sw(d.p.x);cx.globalAlpha=1;cx.fillStyle=COL[d.p.t];cx.beginPath();cx.arc(X(d.x),Y(d.y),wd?dr(d)+(10.5-dr(d))*v:6,0,7);cx.fill();cx.lineWidth=wd?2*v:2;cx.strokeStyle=ring;if(cx.lineWidth&&(!wd||v>.1))cx.stroke()}cx.globalAlpha=1;tipAt(selX==='you'?YOU:sd);
+  cx.globalAlpha=end?.42:.92;cx.lineWidth=.9;cx.strokeStyle='#2b104099';for(const d of dots){if(in5.has(d.p.x)||off(X(d.x),Y(d.y)))continue;cx.fillStyle=COL[d.p.t];cx.beginPath();cx.arc(X(d.x),Y(d.y),dr(d),0,7);cx.fill();if(!N)cx.stroke()}const sd=dots.find(d=>d.p.x===selX);for(const d of wd?dots.filter(d=>swell.has(d.p.x)):sd?[sd]:[]){if(in5.has(d.p.x))continue;const v=sw(d.p.x);cx.globalAlpha=1;cx.fillStyle=COL[d.p.t];cx.beginPath();cx.arc(X(d.x),Y(d.y),wd?dr(d)+(Math.max(10.5,dr(d)+3)-dr(d))*v:Math.max(6,dr(d)+2),0,7);cx.fill();cx.lineWidth=wd?2*v:2;cx.strokeStyle=ring;if(cx.lineWidth&&(!wd||v>.1))cx.stroke()}cx.globalAlpha=1;tipAt(selX==='you'?YOU:sd);
   // on a wide screen the names grow with the window, like the rest of the results. If there's no room for "You" between the middle and the top name, it goes underneath
-  const wide=end&&W>=900,fs=wide?Math.max(18,Math.min(23,W*.0055+11.5)):16,g=fs-16,low=wide&&.6*(H/2-12)<2*fs+36;
+  const wide=end&&W>=900,fs=wide?Math.max(18,Math.min(23,W*.0055+11.5)):16,g=fs-16,low=wide&&.6*RY()*now.k<2*fs+36;
   cx.font=`700 ${fs}px "Alegreya Sans",sans-serif`;cx.textAlign='center';cx.lineJoin='round';
   for(const t of top5){cx.strokeStyle=gold;cx.globalAlpha=.75;cx.lineWidth=t.n?1.2:2.6;cx.beginPath();cx.moveTo(X(0),Y(0));cx.lineTo(X(t.x),Y(t.y));cx.stroke();cx.globalAlpha=1}
-  for(const t of top5){const x=X(t.x),y=Y(t.y);cx.fillStyle=COL[t.e.p.t];cx.beginPath();const e5=wd?2+5*sw(t.e.p.x):0;cx.arc(x,y,(t.n?8:11)+e5,0,7);cx.fill();cx.lineWidth=2;cx.strokeStyle=ring;cx.stroke();const R=skyName(nm(t.e.p)),w=Math.max(...R.map(n=>cx.measureText(n).width))/2+4,lx=Math.max(w,Math.min(W-w,x)),ly=y+(t.n?25:29)+g+e5;cx.lineWidth=5;cx.strokeStyle=halo;R.forEach((n,k)=>cx.strokeText(n,lx,ly+k*(17+g)));cx.fillStyle=t.n?ink:gold;R.forEach((n,k)=>cx.fillText(n,lx,ly+k*(17+g)))}
+  for(const t of top5){const x=X(t.x),y=Y(t.y);cx.fillStyle=COL[t.e.p.t];cx.beginPath();const e5=wd?2+5*sw(t.e.p.x):0;cx.arc(x,y,(t.n?8:11)+e5,0,7);cx.fill();cx.lineWidth=2;cx.strokeStyle=ring;cx.stroke();const R=skyName(nm(t.e.p)),w=Math.max(...R.map(n=>cx.measureText(n).width))/2+4,lx=Math.max(w,Math.min(W-w,x))+Math.min(0,x)+Math.max(0,x-W),ly=y+(t.n?25:29)+g+e5;cx.lineWidth=5;cx.strokeStyle=halo;R.forEach((n,k)=>cx.strokeText(n,lx,ly+k*(17+g)));cx.fillStyle=t.n?ink:gold;R.forEach((n,k)=>cx.fillText(n,lx,ly+k*(17+g)))}
   cx.fillStyle=gold;cx.beginPath();const ey=wd?1.5+4*sw('you'):0;cx.arc(X(0),Y(0),(end?9:7)+ey,0,7);cx.fill();cx.lineWidth=5;cx.strokeStyle=halo;const uy=low?Y(0)+fs+9+ey:Y(0)-(end?14:13)-ey;if(selX==='you'){cx.lineWidth=2;cx.strokeStyle=ring;cx.stroke();cx.lineWidth=5;cx.strokeStyle=halo}cx.strokeText('You',X(0),uy);cx.fillText('You',X(0),uy)}
 // tap or point at a dot to see who it is; tapping the same spot again steps through dots that sit close together
-const spot=d=>{const q=top5.find(t=>t.e.p.x===d.p.x)||d;return[W/2+q.x*(W/2-10),H/2+q.y*(H/2-12)]};
+const spot=d=>{const q=top5.find(t=>t.e.p.x===d.p.x)||d;return[SX(q.x),SY(q.y)]};
 const YOU={p:{x:'you'},x:0,y:0};
 const near=(mx,my,max)=>!W?[]:[...dots,YOU].map(d=>{const[x,y]=spot(d);return[Math.hypot(x-mx,y-my),d.p.x]}).filter(e=>e[0]<max).sort((a,b)=>a[0]-b[0]).map(e=>e[1]);
-function tipAt(d){const t=$('tip');if(!d){t.hidden=true;return}t.hidden=false;const[x,y]=spot(d),w=t.offsetWidth,h=t.offsetHeight;t.style.transform=`translate(${Math.max(6,Math.min(W-w-6,x-w/2))}px,${Math.max(4,y<H/2?y+(wideWin.matches?20:13):y-h-(wideWin.matches?20:13))}px)`}
+function tipAt(d){const t=$('tip');if(!d){t.hidden=true;return}const[x,y]=spot(d);t.hidden=x<-20||y<-20||x>W+20||y>H+20;if(t.hidden)return;const w=t.offsetWidth,h=t.offsetHeight;t.style.transform=`translate(${Math.max(6,Math.min(W-w-6,x-w/2))}px,${Math.max(4,y<H/2?y+(wideWin.matches?20:13):y-h-(wideWin.matches?20:13))}px)`}
 function tell(){const d=dots.find(e=>e.p.x===selX);if(selX==='you')$('tip').innerHTML='<i class="face" style="background:#ffd36b">🙂</i><span><b>You</b>'+(st.v==='end'?'You agree on everything.':'')+'</span>';if(d){const p=d.p;let more='';if(st.v==='end'){const l=shown(),n=l.findIndex(r=>r.p.x===selX),r=res.find(r=>r.p.x===selX);more=n<0?`<br>Not ranked. ${r&&r.of?`You agree on ${r.yes} of ${r.of}.`:'No answers in common.'}`:`<br>Number ${n+1} of ${l.length} for you. You agree on ${r.yes} of ${r.of}.`}const face=FACES.svg(p.n),btn=st.v==='end'&&pin&&shown().some(r=>r.p.x===selX)?'<button id="who">Compare answers</button>':'';$('tip').innerHTML=`${face?`<span class="face" aria-hidden="true">${face}</span>`:`<i class="face" style="background:${COL[p.t]}" aria-hidden="true">${initial(p)}</i>`}<span><b>${esc(nm(p))}</b>${esc(TR[p.t])}${p.l?', living':''}${p.u?' (mostly guesses)':''}${more}</span>${btn}${mapLink(p)}`}draw()}
 const at=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
-cv.addEventListener('click',e=>{const[x,y]=at(e),l=near(x,y,26).slice(0,6);if(!l.length){selX=null;pin=false}else{const again=pin&&tapAt&&Math.hypot(tapAt[0]-x,tapAt[1]-y)<10;selX=again?l[(l.indexOf(selX)+1)%l.length]:l[0];pin=true}tapAt=[x,y];tell()});
+let tapped=[];
+cv.addEventListener('click',e=>{if(drag?.was){drag=null;return}const[x,y]=at(e),again=pin&&tapAt&&Math.hypot(tapAt[0]-x,tapAt[1]-y)<10&&tapped.includes(selX),l=again?tapped:near(x,y,26).slice(0,6);
+  if(!l.length){selX=null;pin=false}else{selX=again?l[(l.indexOf(selX)+1)%l.length]:l[0];pin=true}tapAt=[x,y];tapped=l;clearTimeout(rest);if(pin&&!(again&&lean?.pin))leanTo(selX,true);tell()});
 // with a mouse, the card waits a moment before changing, so there's time to reach its button
 let hov=0;const settle=()=>{clearTimeout(hov);hov=0};
 const hover=n=>{settle();if(n===selX)return;if(selX===null){selX=n;tell();return}hov=setTimeout(()=>{if(pin)return;selX=n;n===null?draw():tell()},320)};
-cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const n=near(...at(e),14)[0]??null;if(n!==hovX){hovX=n;draw()}if(!pin)hover(n)});
-cv.addEventListener('pointerleave',e=>{if(hovX!==null){hovX=null;draw()}if(e.pointerType==='mouse'&&!pin&&selX!==null&&!$('tip').contains(e.relatedTarget))hover(null)});
+const point=n=>{if(n!==hovX){hovX=n;clearTimeout(rest);if(n!==null&&!pin&&!lean)rest=setTimeout(()=>{if(hovX===n&&!pin&&!drag)leanTo(n,false)},140);draw()}cv.style.cursor=n===null?'':'pointer'};
+const still=()=>{drift.tx=drift.ty=0;kick()};
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||drag)return;const[x,y]=at(e);
+  if(!calm.matches){drift.tx=(x/W*2-1)*Math.min(14,W*.025);drift.ty=(y/H*2-1)*Math.min(10,H*.04);kick()}
+  if(lean&&!lean.pin&&Math.hypot(x-lean.sx,y-lean.sy)>48){unlean();hovX=null}
+  const n=near(x,y,14)[0]??null;point(n);if(!pin)hover(n)});
+cv.addEventListener('pointerleave',e=>{if(drag)return;still();clearTimeout(rest);cv.style.cursor='';const kept=$('tip').contains(e.relatedTarget);if(hovX!==null){hovX=null;draw()}if(!kept&&lean&&!lean.pin)unlean();if(e.pointerType==='mouse'&&!pin&&selX!==null&&!kept)hover(null)});
+// drag to move the map, and pinch or use the wheel to zoom. On a touch screen that hasn't zoomed in, swiping up or down over the map still scrolls the page
+const held=new Map(),mid=()=>{const[a,b]=[...held.values()];return b?{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,d:Math.hypot(a[0]-b[0],a[1]-b[1])||1}:{x:a[0],y:a[1],d:0}};
+cv.addEventListener('mousedown',e=>e.preventDefault());
+cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button)return;if(!held.size)drag=null;held.set(e.pointerId,at(e));if(held.size>2)return;drag={...mid(),was:!!drag?.was,sx:mid().x,sy:mid().y};if(held.size===2){take();drag.was=true}});
+cv.addEventListener('pointermove',e=>{if(!held.has(e.pointerId)||!drag||held.size>2)return;held.set(e.pointerId,at(e));const m=mid();
+  if(!drag.was){if(Math.hypot(m.x-drag.sx,m.y-drag.sy)<(e.pointerType==='mouse'?4:8)||(e.pointerType==='touch'&&cam.k<1.001&&Math.abs(m.y-drag.sy)>Math.abs(m.x-drag.sx)))return;drag.was=true;take();settle();if(!pin)selX=null;hovX=null;try{cv.setPointerCapture(e.pointerId)}catch{}cv.style.cursor='grabbing'}
+  cam.x+=m.x-drag.x;cam.y+=m.y-drag.y;if(m.d&&drag.d)zoomAt(cam.k*m.d/drag.d,m.x,m.y,true);else{bound(cam);Object.assign(now,cam);zoomed()}Object.assign(drag,m)});
+// the click that ends a drag comes just after this, and must not count as a tap
+const drop=e=>{if(!held.delete(e.pointerId))return;if(held.size){if(drag)Object.assign(drag,mid());return}cv.style.cursor='';{const[x,y]=at(e);if(x<0||y<0||x>W||y>H)still()}if(!drag?.was||e.type!=='pointerup')drag=null;else{const d=drag;setTimeout(()=>{if(drag===d)drag=null})}};
+for(const t of['pointerup','pointercancel'])addEventListener(t,drop);
+for(const t of['touchstart','touchmove'])cv.addEventListener(t,e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+// the wheel zooms in when the page is already at its top, and out again until the whole map shows. Otherwise it scrolls the page, and it never changes over in the middle of a turn
+let spun=0,spins=false;cv.addEventListener('wheel',e=>{const t=e.timeStamp;if(t-spun>220)spins=e.deltaY<0?scrollY<2:cam.k>1.001;spun=t;if(!spins&&!e.ctrlKey)return;e.preventDefault();
+  const dy=Math.max(-120,Math.min(120,e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?120:1)));if(dy)zoomAt(cam.k*Math.exp(-dy*(e.ctrlKey?.01:.0025)),...at(e))},{passive:false});
+{const by=f=>()=>{const d=pin&&(selX==='you'?YOU:dots.find(d=>d.p.x===selX)),s=d&&spot(d);zoomAt((lean||cam).k*f,...(s&&s[0]>0&&s[0]<W&&s[1]>0&&s[1]<H?s:[W/2,H/2]))};$('zin').onclick=by(1.6);$('zout').onclick=by(1/1.6);$('zall').onclick=()=>{selX=null;pin=false;whole();draw()}}
 $('tip').addEventListener('pointerenter',settle);
-$('tip').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pin&&e.relatedTarget!==cv)hover(null)});
+$('tip').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pin&&e.relatedTarget!==cv){hover(null);if(lean&&!lean.pin)unlean()}});
 // light or dark
 {const b=$('theme'),mark=()=>{const n=night();b.textContent=n?'☀️':'🌙';b.setAttribute('aria-label',n?'Switch to light mode':'Switch to dark mode');b.title=b.getAttribute('aria-label')};mark();
  b.onclick=()=>{const t=night()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('philo-theme',t)}catch{}mark();draw()};
@@ -1850,7 +1893,7 @@ document.addEventListener('click',e=>{if(cmpX===null)return;const c=$('cmp'),t=e
   if(c.contains(t))e.preventDefault();
   if(c.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING&&!c.contains(t))hold(t,uncompare);
   else{const up=c.getBoundingClientRect().top<0;uncompare();if(up)$('lh').scrollIntoView({block:'start'})}},true);
-const ro=new ResizeObserver(()=>{const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);draw()});ro.observe(cv);
+const ro=new ResizeObserver(()=>{const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);bound(cam);if(lean)bound(lean);Object.assign(now,lean?{k:lean.k,x:lean.x,y:lean.y}:cam);zoomed();draw()});ro.observe(cv);
 document.fonts?.ready.then(()=>draw());
 
 const fits=p=>view==='all'||(view==='major'?p.g===1:view==='living'?p.l:p.t===+view.slice(1)||(p.b||[]).includes(+view.slice(1)));
@@ -1866,14 +1909,14 @@ function step(o){if(!nav)return;try{const q=placeOf(o),was=history.state?.q;if(!
 function seed(){try{history.scrollRestoration='manual';const s=history.state,q=placeOf();if(s?.q)history.replaceState({q,prev:s.prev},'');else{history.replaceState({q:{...q,v:'start'},prev:null},'');if(q.v!=='start')history.pushState({q,prev:'start'},'')}}catch{}nav=true}
 // go to a step: back to it if it's the last one, otherwise on to it
 function to(o,f){try{if(history.state?.prev===keyFor(placeOf(o)))return history.back()}catch{}f()}
-addEventListener('popstate',e=>{const q=e.state?.q;if(!q||!nav)return;if($('cbox').open)$('cbox').close();if(keyFor({...q,c:0})===keyFor(placeOf()))return;
+addEventListener('popstate',e=>{const q=e.state?.q;if(!q||!nav)return;if($('cbox').open)$('cbox').close();if(keyFor({...q,c:0})===keyFor(placeOf()))return;keep();
   nav=false;const same=isPP(q.m)===isPP(st.mode),was=st.v;
   if(q.v!=='start'){if(!same){const s=saved(q.m);document.querySelectorAll('.won').forEach(e=>e.remove());view='major';$('find').value='';st=s?{...s}:{v:'start',mode:q.m,i:0,ans:{},dbl:{}}}
     if(st.mode!==q.m||!same){st.mode=q.m;use()}
     const none=!Object.keys(st.ans).length;st.edit=!!q.e;st.i=q.i;if(none&&(q.v==='end'||q.i)){st.i=0;st.edit=false;show('start')}else if(q.v==='ask'&&was==='ask'&&same){save();recalc();steady(()=>ask(true))}else{show(q.v);scrollTo(0,0)}}
   else{st.edit=false;show('start');scrollTo(0,0)}
   nav=true});
-function show(v){const was=st.v;window.ART?.stop();uncompare();$('ask').style.minHeight='';st.v=v;document.body.className=v;$('start').hidden=v!=='start';$('ask').hidden=v!=='ask';$('end').hidden=v!=='end';selX=null;pin=false;picX=null;if(v!=='start'||was!=='end')save();if(v==='start')marks();if(v==='ask')ask();if(v==='end')end();recalc();if(v==='end')scrollTo(0,0);step()}
+function show(v){const was=st.v;window.ART?.stop();uncompare();$('ask').style.minHeight='';st.v=v;document.body.className=v;$('start').hidden=v!=='start';$('ask').hidden=v!=='ask';$('end').hidden=v!=='end';selX=null;pin=false;picX=null;if(v!==was)whole();if(v!=='start'||was!=='end')save();if(v==='start')marks();if(v==='ask')ask();if(v==='end')end();recalc();if(v==='end')scrollTo(0,0);step()}
 // questions that have a sequence of thought experiments on the Philosomap: question, then the sequence's key there
 const SEQ={tro:'trolley',foot:'trolley',exp:'experience',tel:'teleport',upl:'teleport',pid:'bodyswap',fw:'black',vag:'heap',newc:'newcomb',chin:'room',abo:'violinist',anl:'barns',cns:'mary',hard:'mary',comp:'ship',sleep:'beauty',V:'pond'};
 function ask(focus){const q=QS[st.i],k=q[0];$('seqlink').hidden=!SEQ[k];if(SEQ[k])$('seqlink').href=MAP+'#seq='+SEQ[k];$('no').textContent=st.edit?'Changing an answer':`Question ${nthQ(st.i)} of ${qCount()}`;$('pb').style.width=(st.edit?100:(nthQ(st.i)-1)/qCount()*100)+'%';$('qt').textContent=q[1];choice=st.ans[k]??null;draws();$('next').disabled=choice===null;$('ops').innerHTML=[...q.slice(2).map((o,n)=>[n+1,o]),[0,'None of these, or not sure']].map(([v,o])=>`<button data-o="${v}" aria-pressed="${choice===v}">${esc(o)}</button>`).join('');survey();$('dbl').checked=!!st.dbl[k];$('back').textContent=st.edit?'Cancel':'Back';$('peek').hidden=st.edit||Object.values(st.ans).filter(Boolean).length<10;if(focus)$('qt').focus({preventScroll:true});step()}
@@ -1896,6 +1939,9 @@ function pick(o){choice=o;draws();$('next').disabled=false;document.querySelecto
 // nothing moves on until Next, so there's time to say that a question matters
 // a new question can be shorter than the last: hold the height so the page doesn't slide under your thumb
 function steady(f){const A=$('ask');A.style.minHeight=A.offsetHeight+'px';f();if($('qt').getBoundingClientRect().top<0)$('no').scrollIntoView()}
+// leaving a question any other way (Back, a swipe, seeing results so far, closing the page) keeps what's picked on it. Changing one from the results is the exception: Back is Cancel there
+function keep(){if(st.v!=='ask'||st.edit||choice===null)return;const k=QS[st.i][0],d=$('dbl').checked;if(st.ans[k]===choice&&!!st.dbl[k]===d)return;st.ans[k]=choice;if(d)st.dbl[k]=1;else delete st.dbl[k];save();recalc()}
+addEventListener('pagehide',keep);document.addEventListener('visibilitychange',()=>{if(document.hidden)keep()});
 function next(){if(choice===null)return;const k=QS[st.i][0];st.ans[k]=choice;if($('dbl').checked)st.dbl[k]=1;else delete st.dbl[k];recalc();save();if(st.edit){to({v:'end',e:false},()=>{st.edit=false;show('end')});return}if(stepQ(st.i,1)>=st.mode)show('end');else{st.i=stepQ(st.i,1);save();steady(()=>ask(true))}}
 // links to the Philosomap. OFF: people in the quiz who have no entry there. ALIAS: names the map writes differently
 const MAP='https://matterdump.github.io/philosomap/',ALIAS={"Paul Grice": "Grice", "J. N. Mohanty": "Mohanty", "Alex Rosenberg": "Rosenberg", "Hillel Steiner": "Steiner"},OFF=new Set(["Ge Hong","Euclid","Apuleius","Elias","David the Invincible","Hippocrates","Umar Khayyam","Polqar","Alberic of Paris","Philip the Chancellor","Lambert of Auxerre","Richard the Sophister","James of Viterbo","Simon of Faversham","Radulphus Brito","Francis of Marchia","Crathorn","Kilvington","Marsilius of Inghen","Pseudo-Scotus","Alyngton","Johannes Sharpe","Penbygull","Petrarch","Gianfrancesco Pico","Copernicus","Agrippa","Cardano","Gómez Pereira","Taurellus","Della Porta","Paracelsus","Desgabets","Le Grand","Kepler","Sturm","Rehberg","Alexander von Humboldt","Fechner","Yorck","Trotsky","Boyle","George Eliot","Orwell","Clavijero","Paz","Michael Devitt","Nathan Salmón","Barry Smith (ontologist)","Kent Bach","John Heil","Alexander Bird","Christopher Hitchcock","Mohan Matthen","Roy Sorensen","Berit Brogaard","Georges Rey","Kris McDaniel","Michael Weisberg","Agustín Rayo","Carrie Jenkins","Susanna Schellenberg","R. A. Briggs","John Greco","Sanford Goldberg","Katalin Farkas","Angela Mendelovici","Jakob Hohwy","Oliver Pooley","Brian Leftow","Alexander Pruss","Edward Feser","Gonzalo Rodriguez-Pereyra","Ned Markosian","Catarina Dutilh Novaes","Jeffrey King","Zoltán Gendler Szabó","Dominic McIver Lopes","Massimo Pigliucci","A. C. Grayling","Sam Harris","Michael P. Lynch","Joseph Shieber","James Hawthorne","David Brink","Fred Feldman","Ralph Wedgwood","Thomas Hill Jr.","Peter Vallentyne","Chandran Kukathas","Alastair Norcross","Alice Crary","Lori Gruen","Gary Francione","Mark Greenberg","Christian Coseru","Tenzin Gyatso (14th Dalai Lama)","André Comte-Sponville","Maurizio Ferraris","Taylor Carman","Steven Crowell","Julian Baggini","Raymond Tallis","Lynne Rudder Baker","Arif Ahmed","Colin Allen","Ned Hall","Kristie Miller","Yitzhak Melamed","Bence Nanay","Matthew McGrath","Wolfgang Spohn","David Sosa","Robert Hanna","Lawrence Shapiro","Maudemarie Clark","Randolph Clarke","Peter Machamer","Robert Rupert","Jonathan Cohen","Branden Fitelson","Jeremy Fantl","Howard Robinson","Andrew Chignell","William Seager","Anya Plutynski","David Danks","Geoffrey Hellman","Robert Williams","Adam Morton","Manuel García-Carpintero","Douglas Portmore","Mark C. Murphy","Wlodek Rabinowicz","Torbjörn Tännsjö","Chris Heathwood","James Dreier","George Sher","Andrews Reath","Cheshire Calhoun","Kok-Chor Tan"]);
@@ -2012,20 +2058,21 @@ async function card(S){const F='"Alegreya Sans",Optima,Candara,sans-serif';try{a
 // the survey's question names that are too long to sit beside the heading
 const TOPIC={eat:'Eating animals',ans:'Analytic/synthetic',hard:'Hard problem',grnd:'Intentionality',args:'Theist arguments',fine:'Fine-tuning',psr:'Sufficient reason',hge:'Gene engineering',polm:'Political method',hist:'History of philosophy',found:'Foundations of maths',skep:'Skepticism'};
 function hottest(){let best=null;for(const q of QS.slice(0,st.mode)){const u=st.ans[q[0]],r=PPX[q[0]],o=u>0&&r&&r[2][u-1];if(o&&(!best||o[0]<best.pct))best={pct:o[0],topic:TOPIC[q[0]]||r[1].split(/[:(?]/)[0].trim(),said:o[1]}}return best}
-// the survey quiz's card comes in three versions; the other quiz's follows the list you're looking at
+// both quizzes' cards come in three versions. The first quiz's opens on a tradition if that's the list you're looking at
 let who='major';
-function pickShot(){if(!shot.sv)return shot;const inn=p=>who==='all'||(who==='living'?p.l:p.g===1),r=shownAll().filter(r=>inn(r.p));
-  return{sv:true,l:r.slice(0,5),T:traditions(res.filter(r=>inn(r.p))),label:{living:'Of living philosophers, I’m closest to',all:'Of everyone, I’m closest to'}[who]||'Of the major figures, I’m closest to'}}
+const inCard=(p,w)=>w==='all'||(w==='living'?p.l:w==='major'?p.g===1:fits(p));
+function pickShot(){if(who[0]==='t')return shot;const r=shownAll().filter(r=>inCard(r.p,who));
+  return{sv:shot.sv,l:r.slice(0,5),T:traditions(res.filter(r=>inCard(r.p,who))),label:{living:'Of living philosophers, I’m closest to',all:'Of everyone, I’m closest to'}[who]||'Of the major figures, I’m closest to'}}
 // drawn as soon as a colour is picked, so that Save can hand it to the share sheet at once
 async function paint(name){skin=name;made=null;const me=++turn;$('csave').disabled=true;for(const b of $('skins').children)b.setAttribute('aria-pressed',b.textContent===name);
   const c=await card(SKINS[name]),blob=await new Promise(r=>c.toBlob(r,'image/png'));if(me!==turn)return false;const old=$('cimg').src;made=blob;$('cimg').src=URL.createObjectURL(blob);URL.revokeObjectURL(old);await $('cimg').decode().catch(()=>{});if(me!==turn)return false;$('csave').disabled=false;return true}
 $('skins').innerHTML=Object.entries(SKINS).map(([k,S])=>`<button style="background:${S.b};color:${S.t};--a:${S.a}">${k}</button>`).join('');
 $('skins').onclick=e=>{const b=e.target.closest('button');if(b)paint(b.textContent)};
-$('card').onclick=()=>{who=view==='living'||view==='all'?view:'major';$('who').hidden=!shot.sv;mark();
+$('card').onclick=()=>{who=view==='living'||view==='all'||(!shot.sv&&view[0]==='t')?view:'major';$('who').hidden=false;mark();
   // the box opens once the new card is drawn, so the last one is never seen in it
   paint(skin).then(ok=>{if(ok&&st.v==='end'&&!$('cbox').open){$('cbox').showModal();step({c:true})}})};
 $('cbox').addEventListener('close',()=>{try{if(history.state?.q?.c)history.back()}catch{}});
-const mark=()=>{for(const b of $('who').children)b.setAttribute('aria-pressed',b.dataset.w===who)};
+const mark=()=>{const l=shownAll();for(const b of $('who').children){b.setAttribute('aria-pressed',b.dataset.w===who);b.disabled=!l.some(r=>inCard(r.p,b.dataset.w))}};
 $('who').onclick=e=>{const b=e.target.closest('button');if(b){who=b.dataset.w;mark();paint(skin)}};$('cclose').onclick=()=>$('cbox').close();
 // Android's share sheet has nowhere to save a picture, so Save downloads it there; an iPhone's sheet does ("Save Image")
 const cardFile=()=>new File([made],`my-${shot?.sv?'philpapers-survey':'philosophy'}-wrapped-${skin.toLowerCase()}.png`,{type:'image/png'}),apple=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -2062,8 +2109,8 @@ function end(){if(!PH){feat=mine=null;$('home').hidden=true;$('card').hidden=tru
   $('mine').innerHTML=QS.slice(0,st.mode).map((q,j)=>q[0]in st.ans?`<li><button data-j="${j}"><span>${esc(q[1])}</span>${esc(said(q,st.ans[q[0]]))+(sv&&st.ans[q[0]]>0?` · ${PPX[q[0]][2][st.ans[q[0]]-1][0]}% of philosophers`:'')}${st.dbl[q[0]]?' (counts double)':''}</button></li>`:'').join('')}
 const begin=m=>{document.querySelectorAll('.won').forEach(e=>e.remove());st.mode=m;use();st.i=0;st.ans={};st.dbl={};st.edit=false;view='major';show('ask');scrollTo(0,0);$('qt').focus({preventScroll:true})};
 const done=s=>s.v==='end'||(s.mode===50?QS0.every(q=>DROP.has(q[0])||q[0]in s.ans):Object.keys(s.ans).length>=s.mode);
-// back into a quiz where you left it, or start it
-function enter(m){const s=saved(m);if(!s||!Object.keys(s.ans).length)return begin(m);document.querySelectorAll('.won').forEach(e=>e.remove());st={...s,edit:false};use();view='major';$('find').value='';show(done(s)?'end':'ask');scrollTo(0,0)}
+// back into a quiz where you left it, or start it. After going back through the questions, that's the first one you haven't answered
+function enter(m){const s=saved(m);if(!s||!Object.keys(s.ans).length)return begin(m);document.querySelectorAll('.won').forEach(e=>e.remove());st={...s,edit:false};use();if(!done(s)&&QS[st.i][0]in st.ans){const i=QS.findIndex((q,j)=>j<st.mode&&!skipQ(j)&&!(q[0]in st.ans));if(i>=0)st.i=i}view='major';$('find').value='';show(done(s)?'end':'ask');scrollTo(0,0)}
 function marks(){for(const[id,m]of[['bwho',20],['bpp',40]]){const s=saved(m),n=s?Object.keys(s.ans).length:0,e=$(id).querySelector('.st');e.hidden=!n;e.textContent=n?(done(s)?'See your result':'Carry on where you left off'):''}}
 // sample cards on the start page, made with the quiz's own card maker: one spins round into the next, taking the two quizzes in turn
 {const S=[['confucius','Confucius'],['singer','Peter Singer, from the PhilPapers Survey quiz'],['nietzsche','Friedrich Nietzsche'],['russell','Bertrand Russell, from the PhilPapers Survey quiz'],['aristotle','Aristotle'],['beauvoir','Simone de Beauvoir'],['lewis','David Lewis, from the PhilPapers Survey quiz'],['wollstonecraft','Mary Wollstonecraft'],['hume','David Hume, from the PhilPapers Survey quiz'],['laozi','Laozi']],box=$('sample'),img=box.querySelector('img');let at=0,busy=false,timer=0;
@@ -2075,8 +2122,8 @@ function marks(){for(const[id,m]of[['bwho',20],['bpp',40]]){const s=saved(m),n=s
  box.querySelector('button').onclick=spin;wait()}
 $('bwho').onclick=()=>enter(20);$('bpp').onclick=()=>enter(40);$('other').onclick=()=>{const m=isPP(st.mode)?20:40,s=saved(m);if(s&&Object.keys(s.ans).length)enter(m);else begin(m)};
 $('ops').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.o)};$('next').onclick=next;
-$('back').onclick=()=>{if(st.edit)to({v:'end',e:false},()=>{st.edit=false;show('end')});else if(st.i)to({i:stepQ(st.i,-1)},()=>{st.i=stepQ(st.i,-1);save();steady(()=>ask(true))});else to({v:'start'},()=>show('start'))};
-$('peek').onclick=()=>show('end');
+$('back').onclick=()=>{keep();if(st.edit)to({v:'end',e:false},()=>{st.edit=false;show('end')});else if(st.i)to({i:stepQ(st.i,-1)},()=>{st.i=stepQ(st.i,-1);save();steady(()=>ask(true))});else to({v:'start'},()=>show('start'))};
+$('peek').onclick=()=>{keep();show('end')};
 $('moreb').onclick=()=>{st.mode=isPP(st.mode)?100:50;st.i=Math.max(0,QS.findIndex(q=>!(q[0]in st.ans)&&(isPP(st.mode)||!DROP.has(q[0]))));show('ask');scrollTo(0,0)};
 let topped=false,later=0;$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(later);const v=b.dataset.v,swap=()=>{view=v;end();recalc()};
  // on a wide screen the new person is already in view beside the list
