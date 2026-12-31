@@ -1,18 +1,13 @@
 # name:skin hair colour beard hat wear flags
-Mencius:esklSx;Xunzi:esgtSxn;Dong Zhongshu:esklSx;Wang Chong:eskt-x
-Zhu Xi:esgtSxW;Wang Yangming:esktSxN;Zhang Zai:esklSx;Cheng Yi:esgtSxn;Lu Jiuyuan:esksSx;Wang Fuzhi:esgtKx;Dai Zhen:eSktCx;T’oegye:esgtSx;Chŏng Yagyong:esktSx;Li Zhi:eSgt-x;Shao Yong:esglKx;Zhou Dunyi:esktSxj;Huang Zongxi:esgtSx;Cheng Hao:esktSxj;Yulgok:esksSx
+Mencius:esklSx
+Zhu Xi:esgtSxW;Wang Yangming:esktSxN;Wang Fuzhi:esgtKx;Dai Zhen:eSktCx;T’oegye:esgtSx;Chŏng Yagyong:esktSx;Li Zhi:eSgt-x;Huang Zongxi:esgtSx
 Feng Youlan:esglCxG;Mou Zongsan:eSg--xG;Liang Shuming:eBk--xG;Xiong Shili:eSwl-x
-Wang Bi:esk-Kx;Guo Xiang:esktKx
-Mozi:tskfCx;Gongsun Long:esktKxk
-Han Fei:esktKxn;Shang Yang:esksSxn
 Ogyū Sorai:euktxxk;Itō Jinsai:eukt-x
 Kang Youwei:esgz-sN
-Buddhaghosa:nBk--a
-Nāgārjuna:dBk--a;Candrakīrti:nBk--aj;Śāntideva:nBk--aN;Jizang:eBk--a;Bhāviveka:dBk-Ca;Sengzhao:eBk--aN
-Xuanzang:eBk--aj;Asaṅga:tBk--a;Vasubandhu:tBgs-a;Dignāga:nBk-Ca;Dharmakīrti:nBk-Can;Śāntarakṣita:nBg-Ca
+Nāgārjuna:dBk--a;Candrakīrti:nBk--aj;Śāntideva:nBk--aN;Bhāviveka:dBk-Ca
+Dharmakīrti:nBk-Can;Śāntarakṣita:nBg-Ca
 Tsongkhapa:tBk-Fa;Longchenpa:tuko-a
-Zhiyi:eBg--aW;Fazang:eBk--a;Wŏnhyo:ewko-aj;Linji:eBkf-an;Dōgen:eBk--hN;Huineng:nBk--aj;Zongmi:eBk--a;Hakuin:eBgs-hWn;Chinul:eBk--a
-Kūkai:eBk--a;Shinran:eBg--h
+Hakuin:eBgs-hWn
 Nishida:eBg--sG;Tanabe:esg--sG;Watsuji:eskz-sG;Nishitani:esg--sGj
 Śaṅkara:nBk--a;Madhusūdana:nBgf-a;Śrīharṣa:nuks-a;Gauḍapāda:nBwl-a;Vācaspati Miśra:nuks-a;Maṇḍana Miśra:nSkz-a
 Rāmānuja:dBg--a;Madhva:nBk--aW;Bādarāyaṇa:dwwl-a
