@@ -25,6 +25,7 @@ Before changing anything, run `python3 mkjs.py` and then `python3 cmp.py`. It mu
 | `allpdf.py` | Makes "All portraits.pdf" from the quiz's index.html. |
 | `fonts/` | Alegreya Sans, for the sample cards. Its licence is `OFL.txt`. |
 | `still-to-redraw.txt` | The major figures who still have an original drawing. |
+| `invented.txt` | Whose face is invented, or shown only by custom. Change it whenever you redraw one of them. |
 
 ## Drawing someone
 
@@ -52,8 +53,7 @@ If the live page stays on an old version after a merge, push an empty commit.
 
 ## Portraits that could be better
 
-- **David Lewis** is drawn from a 1962 student photo, without his well-known big beard. A later photo would help.
-- **Suhrawardī** is invented, because Wikipedia has no portrait of him.
-- **al-Kindī and Democritus:** the pictures they were drawn from may not be of them.
+- **Ancient and medieval figures** follow the bust, icon, manuscript, statue or later painting that usually stands for them. Where there is none, the face is a plausible one for their time and place, and the name is in `invented.txt`. If a real likeness turns up, redraw them and take the name off.
 - **Mary Astell** still has her first drawing. Wikipedia's picture for her is an engraving from another book, not a portrait of her.
-- About 140 major figures still have their first drawing. They're in `still-to-redraw.txt`. Many ancient and medieval ones have no real portrait.
+- Fourteen modern major figures still have their first drawing. They're in `still-to-redraw.txt`.
+- About forty modern people have no portrait, only an emoji, because no photo was found.

@@ -1,137 +1,5 @@
-147 major figures not yet redrawn from a picture (many ancient and medieval ones have no real portrait):
+14 modern major figures not yet redrawn from a picture:
 
-Mozi
-Xunzi
-Han Fei
-Dong Zhongshu
-Wang Bi
-Zhang Zai
-Cheng Yi
-Lu Jiuyuan
-Shang Yang
-Shao Yong
-Gongsun Long
-Wang Chong
-Guo Xiang
-Zhou Dunyi
-Cheng Hao
-Yulgok
-Zhiyi
-Xuanzang
-Fazang
-Linji
-Wŏnhyo
-Kūkai
-Shinran
-Dōgen
-Huineng
-Asaṅga
-Vasubandhu
-Dignāga
-Dharmakīrti
-Tsongkhapa
-Candrakīrti
-Śāntideva
-Buddhaghosa
-Jizang
-Zongmi
-Longchenpa
-Bhāviveka
-Chinul
-Śāntarakṣita
-Sengzhao
-Gaṅgeśa
-Mahāvīra
-Patañjali
-Rāmānuja
-Bhartṛhari
-Kumārila Bhaṭṭa
-Udayana
-Abhinavagupta
-Madhva
-Raghunātha Śiromaṇi
-Kauṭilya
-Madhusūdana Sarasvatī
-Prabhākara Miśra
-Uddyotakara
-Kaṇāda
-Akṣapāda Gautama
-Śrīharṣa
-Jaimini
-Bādarāyaṇa
-Umāsvāti
-Īśvarakṛṣṇa
-Gauḍapāda
-Vācaspati Miśra
-Jayanta Bhaṭṭa
-Maṇḍana Miśra
-Mullā Ṣadrā
-Abū Bakr al-Rāzī
-Solomon ibn Gabirol
-Ibn Ṭufayl
-Fakhr al-Rāzī
-Naṣīr al-Dīn al-Ṭūsī
-Ibn Taymiyya
-Mohammed Abed al-Jabri
-al-Ashʿarī
-Ibn al-Haytham
-Gersonides
-Miskawayh
-Ibn Ḥazm
-Mīr Dāmād
-Saadya Gaon
-Ibn Bājja
-Judah Halevi
-Hasdai Crescas
-Shah Walī Allāh
-ʿAbd al-Jabbār
-al-Māturīdī
-Thales
-Chrysippus
-Anaximander
-Empedocles
-Protagoras
-Theophrastus
-Pyrrho
-Philo of Alexandria
-Sextus Empiricus
-Origen
-Porphyry
-Proclus
-Pseudo-Dionysius
-John Philoponus
-Zeno of Elea
-Plutarch
-Galen
-Xenophanes
-Anaxagoras
-Gorgias
-Carneades
-Iamblichus
-Anaximenes
-Aristippus
-Arcesilaus
-Aenesidemus
-Maximus the Confessor
-Damascius
-Gregory of Nyssa
-Alexander of Aphrodisias
-George Gemistos Plethon
-John Duns Scotus
-John Scotus Eriugena
-Albert the Great
-Bonaventure
-Roger Bacon
-Meister Eckhart
-John Buridan
-Christine de Pizan
-Nicholas of Cusa
-Luis de Molina
-Peter Lombard
-Henry of Ghent
-Robert Grosseteste
-Ramon Llull
-Marsilius of Padua
 Hans Blumenberg
 Alexander Baumgarten
 Samuel Pufendorf
@@ -140,10 +8,9 @@ Anne Conway
 Mary Astell
 Bernard Mandeville
 C. I. Lewis
-Zera Yacob
 Anton Wilhelm Amo
 Paulin Hountondji
 Kwame Gyekye
 Alexis Kagame
 Henry Odera Oruka
-Nezahualcóyotl
+Mohammed Abed al-Jabri

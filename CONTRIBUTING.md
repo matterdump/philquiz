@@ -110,9 +110,10 @@ An emoji stands for the person's idea and shouldn't insult them. Two that look r
 
 ## Rules for portraits
 
-Every major figure and living philosopher has a flat-colour cartoon. How to draw one is in `tools/portraits/README.md`.
+Nearly everyone has a flat-colour cartoon. How to draw one is in `tools/portraits/README.md`.
 
 - **A real likeness.** Hair shape and face shape come first.
+- **Nobody recorded their face?** Use the bust, icon or picture that usually stands for them. If there is none, draw a plausible person of their time and place, and add the name to `tools/portraits/invented.txt`.
 - **Everyone in the same style:** the same simple head, dot eyes and nose. Nobody should look more realistic than the rest.
 - No lips that look like lipstick, and no harsh white lines on dark hair.
 - **Smoking only for people famous for it.** There are eleven: Russell, Sartre, Althusser and Derrida (pipes); Freud, Lacan and Marcuse (cigars); Camus, Barthes, Baudrillard and Arendt (cigarettes). Don't add others.
