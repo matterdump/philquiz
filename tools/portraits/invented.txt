@@ -1,6 +1,6 @@
-Ancient, medieval and early figures whose faces are not from a likeness. Keep this list honest when you redraw someone.
+Figures, mostly ancient and medieval, whose faces are not from a likeness. Keep this list honest when you redraw someone.
 
-INVENTED: nobody recorded what they looked like, or no picture was found, so the face is a plausible one for their time and place (144):
+INVENTED: nobody recorded what they looked like, or no picture was found, so the face is a plausible one for their time and place (148):
 
 Wang Chong
 Guo Xiang
@@ -38,7 +38,11 @@ Damascius
 Eriugena
 Henry of Ghent
 Marsilius of Padua
+Baumgarten
+Conway
+Astell
 Zera Yacob
+Amo
 Yang Zhu
 Shen Buhai
 Shen Dao
@@ -147,7 +151,7 @@ Johannes Sharpe
 Penbygull
 Gundissalinus
 
-DOUBTFUL OR BY CUSTOM: shown the way temples, stories or later pictures show them, or from a picture that was doubtful or could not be opened (24):
+DOUBTFUL OR BY CUSTOM: shown the way temples, stories or later pictures show them, or from a picture that was doubtful or could not be opened (25):
 
 Asaṅga
 Dignāga
@@ -156,6 +160,7 @@ Bādarāyaṇa
 al-Kindī
 Democritus
 Buridan
+Mandeville
 Dahui
 Dolpopa
 Yājñavalkya

@@ -24,7 +24,7 @@ Before changing anything, run `python3 mkjs.py` and then `python3 cmp.py`. It mu
 | `smoke.py` | Runs through the survey quiz. Good result: a name and a line of text, then `['none', 10] []`. Needs the server. |
 | `allpdf.py` | Makes "All portraits.pdf" from the quiz's index.html. |
 | `fonts/` | Alegreya Sans, for the sample cards. Its licence is `OFL.txt`. |
-| `still-to-redraw.txt` | The major figures who still have an original drawing. |
+| `still-to-redraw.txt` | Everyone who still has the plain hair of the first drawings, and why. |
 | `invented.txt` | Whose face is invented, or shown only by custom. Change it whenever you redraw one of them. |
 
 ## Drawing someone
@@ -35,7 +35,7 @@ Before changing anything, run `python3 mkjs.py` and then `python3 cmp.py`. It mu
 3. **New hair, hats, beards or clothes** are lines like `if(hair==='boole')s+=P("M…",hc)`. The face is a 400 × 400 drawing with the eyes near y=170 and the chin near y=283. Add hair above `if(hair==='thinslick')`, clothes above `if(wear==='rousseau')`, beards above `if(beard==='brush')` and hats above `if(hat==='panama')`.
 4. **Look at it** with `mkjs.py` and then `sheet.py`, and fix what's off.
 
-Options: `bg`, `skin` (l m t d n k e f, light to dark, not in strict order), `hair`/`hc`, `beard`/`bc`, `hat`/`hatc`, `wear`/`wc`, `shirt`, `cravat`, `tiep` (stripe, dots, leaf, open, bow), `tex` (tweed), `specs` (round, rect, oval, thin) with `wire` and `frame`, `o1` (rimless, pince, aviator, oversize, brow, low), `eyes`, `look`, `brow`, `thick`, `lids`, `aged` (1 or 2), `rosy`, `stick` (big ears), `long`, `wide`, `square`, `fem`, `mouth` (flat, smile, thin, wry, stern, pout, teeth, full), `smoke`, `extra`, `halo`, `hl` (a colour for the lines on dark hair, for the `quiff`, `colling`, `comte`, `bradh`, `cooperh`, `chis`, `kelsen` and `hayek` hair).
+Options: `bg`, `skin` (l m t d n k e f, light to dark, not in strict order), `hair`/`hc`, `beard`/`bc`, `hat`/`hatc`, `wear`/`wc`, `shirt`, `cravat`, `tiep` (stripe, dots, leaf, open, bow), `tex` (tweed), `specs` (round, rect, oval, thin) with `wire` and `frame`, `o1` (rimless, pince, aviator, oversize, brow, low), `eyes`, `look` (both pupils to one side; with `look2`, `look` moves only the eye on the left of the picture and `look2` the other, as for Sartre), `brow`, `thick`, `lids`, `aged` (1 or 2), `rosy`, `stick` (big ears), `long`, `wide`, `square`, `fem`, `mouth` (flat, smile, thin, wry, stern, pout, teeth, full), `smoke`, `extra`, `halo`, `hl` (a colour for the lines on dark hair, for the `quiff`, `colling`, `comte`, `bradh`, `cooperh`, `chis`, `kelsen` and `hayek` hair).
 
 Traps: `two()` draws a shape and its mirror image, so give it absolute coordinates only. Lower-case path letters leave stray lines. `shade(dark colour, more than 1.3)` comes out nearly white, so use a plain colour instead.
 
@@ -54,6 +54,6 @@ If the live page stays on an old version after a merge, push an empty commit.
 ## Portraits that could be better
 
 - **Ancient and medieval figures** follow the bust, icon, manuscript, statue or later painting that usually stands for them. Where there is none, the face is a plausible one for their time and place, and the name is in `invented.txt`. If a real likeness turns up, redraw them and take the name off.
-- **Mary Astell** still has her first drawing. Wikipedia's picture for her is an engraving from another book, not a portrait of her.
-- Fourteen modern major figures still have their first drawing. They're in `still-to-redraw.txt`.
+- **Mary Astell, Anne Conway, Alexander Baumgarten and Anton Wilhelm Amo** are invented: no real portrait of them was found. Wikipedia's pictures for Astell come from other books and paintings. Mandeville follows a painting that may not be him.
+- Eighty-four modern people still have the plain hair of the first drawings. They're in `still-to-redraw.txt`, with what each group is waiting for.
 - About forty modern people have no portrait, only an emoji, because no photo was found.
