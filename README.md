@@ -17,11 +17,11 @@ This repository is the only up-to-date copy of the quiz. Copies anywhere else ar
 
 ## How far to trust it
 
-There are 1,537 philosophers in the quiz: 497 major figures, 547 other living philosophers and 493 others.
+There are 1,537 philosophers in the quiz: 497 major figures, 546 other living philosophers and 494 others.
 
 - **Past philosophers:** the answers are an AI's reading of their work, and no specialist has checked them. Well over half are only the usual view of the person's school.
 - **189 living philosophers** have answers they made public or stated clearly in print.
-- **378 living philosophers are marked "mostly guesses".** Nobody has confirmed their answers. Don't quote them as anyone's real opinion.
+- **377 living philosophers, and Jonathan Lear, who died in 2025, are marked "mostly guesses".** Nobody has confirmed their answers. Don't quote them as anyone's real opinion.
 
 The quiz page says more under "How this works, and how far to trust it". The quiz isn't connected with PhilPapers.
 
